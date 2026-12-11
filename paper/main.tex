@@ -157,12 +157,12 @@ Two features of the epoch bootstrap in this note do the work. First, the predict
 variance of the adjacency
 and degree martingales is not of order $L$ but of order $L/(\eps\eta N)$: off the stopping
 region the discordant set is large, so each step reveals only a tiny amount of randomness,
-and thresholds of size $N^{1/4}\sqrt{\log N}$ fit comfortably inside the Gronwall budget
-$B_k=\gamma_s(k)p_0N\alpha$, whose minimum is of order $\sqrt N$. Second, the budget may
-grow: with $\gamma_s(k)=\gamma_0(1+\alpha)^{2k}$ and $\gamma_0$ exponentially small in
-$1/\eps_g$, the induction runs for $K\asymp\sqrt N$ epochs before $\gamma_s$ reaches
-$\gamma_{\max}$, and beyond $K$ the good-graph condition holds automatically once
-$\gamma\eps_g\ge1$.
+and thresholds of size $N^{1/4}\sqrt{\log N}$ fit comfortably inside the per-epoch Gronwall
+budget of Section~\ref{sec:schedule}, whose minimum is of order $\sqrt N$. Second, that
+budget is allowed to grow: the good-graph tolerance increases geometrically from a value
+exponentially small in the density floor, so the induction runs for $K\asymp\sqrt N$ epochs
+before the tolerance reaches its ceiling, and beyond $K$ the good-graph condition becomes
+automatic.
 
 \section{The shape of the argument}\label{sec:reduction}
 
@@ -184,8 +184,13 @@ and a state $s$ with edge density $p=p(s)$, the good-graph event is
 \]
 where $A(s)$ is the adjacency matrix and $J$ the all-ones matrix. This event is an
 auxiliary object of the proof; it is \emph{not} one of the terminal events $A_N,B_N,C_N$
-and should not be confused with them. The new content of this note is the epoch bootstrap:
-started from a good graph and outside a stopping region, $L$ consecutive steps---an
+and should not be confused with them. What the two inequalities buy is that the drift
+stays computable: while the graph is close to $pJ$ with uniform degrees, the
+discordant-adjacency and degree identities of Section~\ref{sec:epoch} hold with remainder
+$O((\gamma+N^{-1})pN)$, small enough for the per-epoch budget to absorb. The new content
+of this note is the epoch bootstrap:
+started from a good graph and outside a stopping region (absorption, sparsity, a nearly
+unanimous population, or a good-graph failure), $L$ consecutive steps---an
 \emph{epoch}---leave the good graph with small probability, with the explicit schedule of
 Section~\ref{sec:schedule}.
 
@@ -193,8 +198,9 @@ Section~\ref{sec:schedule}.
 exit estimate. Its exact interface, as used below and as proved in the Lean development,
 is the following. We write $\PP_s$ for the law of the chain started from the state $s$,
 $z_{\min}(s)$ for the minority opinion count and $p(s)=e(s)/\Binom{N}{2}$ for the edge
-density, with $e(s)$ the number of edges; a state lies near the boundary when
-$z_{\min}(s)\le\eta N$.
+density, with $e(s)$ the number of edges; a state lies near the consensus boundary when
+$z_{\min}(s)\le\eta N$, that is, when the minority opinion is held by at most $\eta N$
+participants.
 
 \begin{lemma}[Near-boundary exit]\label{lem:nearboundary}
 There are $C_b=C_b(q,\eps)$ and $N_0=N_0(q,\eps,\eta,\gamma,\gamma_t)$ such that for all
