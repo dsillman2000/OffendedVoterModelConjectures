@@ -247,7 +247,14 @@ theorem literal_conj_4_2_false :
   rw [hx] at hM1
   linarith
 
-/-! ### Proposition 3.3 ($\varepsilon$-consensus lower bound) -/
+/-! ### The minority-count analogue of Proposition 3.3
+
+EHS's Proposition 3.3 bounds $\mathbb{P}(C_N^\varepsilon)$ from below, where $C_N^\varepsilon$
+is $\varepsilon$-consensus: minority count at most $\varepsilon N$ *and* a largest component of
+size at least $(1-\varepsilon)N$. The results below are for the minority-count condition alone,
+which is a strictly larger event; they therefore do **not** establish Proposition 3.3. The
+deletion-count argument only needs the minority clause, so the bound here is the same, but
+the event is different. -/
 
 /-- Chebyshev bound for the upper binomial tail above $\lfloor c N^2 \rfloor$ when the
 number of trials is $\lfloor N^2 x \rfloor$ with $x < c / (1 - q)$. -/
@@ -306,15 +313,19 @@ theorem tendsto_binom_upper_tail_zero (q : ℝ) (hq0 : 0 < q) (hq1 : q < 1) {c x
           field_simp
           ring
 
-/-- **Proposition 3.3 (eventual lower bound).** For fixed $q \in (0,1)$, $\varepsilon \in (0, 1/2)$,
-and any sequence of initial opinion-1 sets on the complete graph, eventually
-$1 - S(\frac{q}{1-q}\varepsilon(1-\varepsilon)) - \delta \le \mathbb{P}(C_N^\varepsilon)$. -/
-theorem prop_3_3_eventually_ge (q : ℝ) (hq0 : 0 < q) (hq1 : q < 1)
+/-- **Minority-count lower bound (eventual).** For fixed $q \in (0,1)$,
+$\varepsilon \in (0, 1/2)$, and any sequence of initial opinion-1 sets on the complete graph,
+eventually $1 - S(\frac{q}{1-q}\varepsilon(1-\varepsilon)) - \delta$ is at most the probability
+that the terminal minority count is at most $\varepsilon N$.
+
+This is the minority-count part of the Proposition 3.3 argument; the paper's event also
+requires a largest component of size at least $(1-\varepsilon)N$. -/
+theorem minorityAtMostEps_eventually_ge (q : ℝ) (hq0 : 0 < q) (hq1 : q < 1)
     (ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1 / 2)
     (ones : ∀ N : ℕ, Finset (Fin N)) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ N : ℕ in Filter.atTop,
       1 - S (q / (1 - q) * (ε * (1 - ε))) - δ ≤
-        probEpsConsensus N q hq0.le hq1.le (ones N) ε := by
+        probMinorityAtMostEps N q hq0.le hq1.le (ones N) ε := by
   have h1q : 0 < 1 - q := by linarith
   set c : ℝ := ε * (1 - ε) with hc
   have hcpos : 0 < c := by nlinarith
@@ -410,7 +421,7 @@ theorem prop_3_3_eventually_ge (q : ℝ) (hq0 : 0 < q) (hq1 : q < 1)
   set n := ⌊(N : ℝ) ^ 2 * x1⌋₊
   set m := ⌊c * (N : ℝ) ^ 2⌋₊
   have hm_le : (m : ℝ) ≤ c * (N : ℝ) ^ 2 := Nat.floor_le (by positivity)
-  have hlow := probEpsConsensus_ge_one_sub_survProb_sub_binom (N := N) q hq0.le hq1.le
+  have hlow := probMinorityAtMostEps_ge_one_sub_survProb_sub_binom (N := N) q hq0.le hq1.le
     (ones N) ε n m hm_le hε0 hε1
   have hn_ge : ⌊((2 * ((N + 1) / 2) : ℕ) : ℝ) ^ 2 * x_walk⌋₊ ≤ n :=
     Nat.floor_mono hSc
@@ -423,20 +434,22 @@ theorem prop_3_3_eventually_ge (q : ℝ) (hq0 : 0 < q) (hq1 : q < 1)
     OffendedVoterModel.Foundations.RandomWalk.survProb_antitone (by linarith) (by linarith) ((N + 1) / 2) hn_ge
   linarith
 
-/-- **Proposition 3.3 ($\varepsilon$-consensus lower bound).** For fixed $q \in (0,1)$,
+/-- **Minority-count lower bound (liminf form).** For fixed $q \in (0,1)$,
 $\varepsilon \in (0, 1/2)$, and any sequence of initial opinion-1 sets on the complete graph,
-$1 - S(\frac{q}{1-q}\varepsilon(1-\varepsilon)) \le \liminf_N \mathbb{P}(C_N^\varepsilon)$. -/
-theorem prop_3_3 (q : ℝ) (hq0 : 0 < q) (hq1 : q < 1)
+$1 - S(\frac{q}{1-q}\varepsilon(1-\varepsilon)) \le \liminf_N \mathbb{P}(Z^{\min}_\infty \le \varepsilon N)$.
+
+Again the minority-count condition only; see the section note above. -/
+theorem minorityAtMostEps_liminf_ge (q : ℝ) (hq0 : 0 < q) (hq1 : q < 1)
     (ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1 / 2)
     (ones : ∀ N : ℕ, Finset (Fin N)) :
     1 - S (q / (1 - q) * (ε * (1 - ε))) ≤
-      Filter.liminf (fun N : ℕ => probEpsConsensus N q hq0.le hq1.le (ones N) ε)
+      Filter.liminf (fun N : ℕ => probMinorityAtMostEps N q hq0.le hq1.le (ones N) ε)
         Filter.atTop := by
   refine le_of_forall_pos_le_add fun δ hδ => ?_
-  have hev := prop_3_3_eventually_ge q hq0 hq1 ε hε0 hε1 ones hδ
+  have hev := minorityAtMostEps_eventually_ge q hq0 hq1 ε hε0 hε1 ones hδ
   have hbdd : IsBoundedUnder (· ≤ ·) atTop
-      (fun N : ℕ => probEpsConsensus N q hq0.le hq1.le (ones N) ε) :=
-    isBoundedUnder_of ⟨1, fun N : ℕ => probEpsConsensus_le_one q hq0.le hq1.le (ones N) ε⟩
+      (fun N : ℕ => probMinorityAtMostEps N q hq0.le hq1.le (ones N) ε) :=
+    isBoundedUnder_of ⟨1, fun N : ℕ => probMinorityAtMostEps_le_one q hq0.le hq1.le (ones N) ε⟩
   have := le_liminf_of_le hbdd.isCoboundedUnder_ge hev
   linarith
 

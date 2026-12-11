@@ -14,8 +14,9 @@ open Filter
 # The open conjectures, as propositions (EHS26)
 
 This module states Conjectures 4.1 and 4.2 of Eichhorn–Hermann–Seiler (with the
-corrected survival series `S`) as `Prop`-valued definitions. Nothing here asserts
-them: both remain **open**, and no axiom or `sorry` is used. Only the literal
+corrected survival series `S`) as `Prop`-valued definitions. Nothing here asserts them
+unconditionally: both remain **open**, and no axiom or `sorry` is used. A conditional
+proof is exported from `EpochConjecturesFinal.lean`; see the last paragraph below. Only the literal
 printed Conjecture 4.2 (with the typo series `b` and exponent `(j+1)^2`) is
 refuted; see `literal_conj_4_2_false` in `PartialResults`.
 

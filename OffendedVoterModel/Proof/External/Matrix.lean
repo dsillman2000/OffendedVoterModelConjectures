@@ -17,56 +17,38 @@ public section
 namespace OffendedVoterModel.Proof.External
 
 /-!
-# Cited external inputs: Matrix Freedman, Lieb concavity, Schur multiplier
+# The external input: a kernel-level matrix Freedman inequality
 
-These are **explicit `Prop` interfaces**, not axioms and not proofs. They record the
-statements we would consume from external Lean 4 developments, with links to the
-sources. Nothing here asserts the propositions; downstream theorems must take them as
-hypotheses.
+This file records the **single** external hypothesis of the development, as an explicit
+`Prop`-valued structure rather than an axiom. Nothing here asserts it; downstream theorems
+take it as a hypothesis.
 
-Sources (same Lean `v4.36.0` and mathlib rev `fc4f59e...` as this project):
+It is the finite-path-space (kernel-level) form of Tropp's matrix Freedman inequality. The
+passage from the published measure-theoretic statement
 
-* Matrix Freedman:
-  <https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Probability/Martingale/MatrixFreedman.lean>
-* Lieb concavity:
-  <https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Analysis/Matrix/LiebConcavity.lean>
-* General operator-norm Schur multiplier:
-  <https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Analysis/Matrix/HadamardProduct.lean>
-* Alternative Lieb/random-matrix development:
-  <https://github.com/YuanheZ/lean-stat-learning-theory/blob/d0f506f0a695018265dccb33bcb05e2f5ca1c876/SLT/RMT/Lieb.lean>
+  J. A. Tropp, *Freedman's inequality for matrix martingales*,
+  Electron. Commun. Probab. **16** (2011), 262--270,
 
-The external Matrix Freedman and Lieb files depend on the TauCeti library
-(<https://github.com/TauCetiProject/TauCeti>), so they are not imported here.
+to this finite-kernel form is the standard path-space construction: put the natural
+filtration on the finite path space, apply the matrix inequality to the terminal partial
+sum, and use the on-support bound on the cumulative conditional-square expectation. That
+passage is explained in the accompanying note; it is **not** formalized here, and no formal
+development of Tropp's theorem is imported. The Lean proof below is therefore conditional
+on this structure.
+
+Source for a formal statement of the measure-theoretic inequality (not imported: it depends
+on the TauCeti library):
+<https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Probability/Martingale/MatrixFreedman.lean>
 -/
-
-/-- **Matrix Freedman (external input).** The finite-horizon norm form of Tropp's
-Matrix Freedman inequality, with the predictable quadratic variation left abstract as
-`quadVar`. This mirrors
-`MeasureTheory.measureReal_exists_le_norm_sum_ge_and_quadVar_le` in
-`PaperLib/Probability/Martingale/MatrixFreedman.lean`; that file defines `quadVar` as
-`MeasureTheory.matrixPredictableQuadVar`. -/
-def MatrixFreedmanStatement : Prop :=
-  ∀ {Ω : Type*} (d : ℕ) [MeasurableSpace Ω]
-    [StandardBorelSpace Ω] {m0 : MeasurableSpace Ω} {μ : Measure Ω}
-    [IsProbabilityMeasure μ] {ℱ : Filtration ℕ m0}
-    (D : ℕ → Ω → Matrix (Fin d) (Fin d) ℝ)
-    (quadVar : ℕ → Ω → Matrix (Fin d) (Fin d) ℝ)
-    (R v t : ℝ) (N : ℕ),
-    (∀ k, StronglyMeasurable[ℱ (k + 1)] (D k)) →
-    (∀ k, ∀ᵐ ω ∂μ, (D k ω).IsSymm) →
-    0 ≤ R →
-    (∀ k, ∀ᵐ ω ∂μ, ‖D k ω‖ ≤ R) →
-    (∀ k, μ[D k | ℱ k] =ᵐ[μ] 0) →
-    0 ≤ t → 0 < v →
-    μ.real {ω | ∃ k ≤ N,
-        t ≤ ‖∑ j ∈ Finset.range k, D j ω‖ ∧ ‖quadVar k ω‖ ≤ v} ≤
-      2 * (d : ℝ) * Real.exp (-(t ^ 2 / 2) / (v + R * t / 3))
 
 /-- **Discrete matrix Freedman (kernel-level interface).** A path-space form of the
 Matrix Freedman inequality for a finite Markov kernel `K`, with Markov-step increments
 `Y n s t'`. This is the interface consumed by `EpochMartingales.lean`; it avoids
-measure-theoretic filtrations downstream. The measure-theoretic `MatrixFreedmanStatement`
-is the cited external source. -/
+measure-theoretic filtrations downstream.
+
+It is stated directly because the passage from Tropp's published theorem to this form is
+not formalized (see the module docstring). Every theorem downstream is conditional on this
+structure; it is the only external hypothesis of the development. -/
 structure DiscreteMatrixFreedmanStatement : Prop where
   /-- Apply the interface to a concrete increment family. -/
   apply : ∀ {α : Type} [Fintype α] [DecidableEq α] {d : ℕ}
@@ -83,24 +65,5 @@ structure DiscreteMatrixFreedmanStatement : Prop where
     OffendedVoterModel.Foundations.Probability.massOf (OffendedVoterModel.Foundations.Probability.pathPMF K L s0)
       {ω | t ≤ ‖∑ n : Fin L, Y n (ω (Fin.castSucc n)) (ω n.succ)‖}
       ≤ 2 * (d : ℝ) * Real.exp (-(t ^ 2) / (2 * (V + R * t / 3)))
-
-/-- **Lieb concavity (external input).** For symmetric real `H`, the map
-`P ↦ trace (exp (H + P))` is concave on positive-definite matrices. This mirrors
-`Matrix.concaveOn_trace_exp_add_cfc_log_real` and
-`Matrix.integral_trace_exp_add_le_real` in
-`PaperLib/Analysis/Matrix/LiebConcavity.lean`. -/
-def LiebConcavityStatement : Prop :=
-  ∀ {n : Type*} [Fintype n] [DecidableEq n] (H : Matrix n n ℝ),
-    H.IsSymm →
-      ConcaveOn ℝ {P : Matrix n n ℝ | P.PosDef}
-        (fun P => Matrix.trace (NormedSpace.exp (H + P)))
-
-/-- **General operator-norm Schur multiplier (external input).** The spectral-norm
-Hadamard bound `‖A ⊙ B‖ ≤ ‖A‖ ‖B‖`. This mirrors `Matrix.l2_opNorm_hadamard_le` in
-`PaperLib/Analysis/Matrix/HadamardProduct.lean`; the rank-one case is proved locally in
-`OffendedVoterModel/Proof/MatrixL2.lean`. -/
-def SchurOperatorNormStatement : Prop :=
-  ∀ {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
-    (A B : Matrix m n ℝ), ‖Matrix.hadamard A B‖ ≤ ‖A‖ * ‖B‖
 
 end OffendedVoterModel.Proof.External

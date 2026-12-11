@@ -1173,21 +1173,21 @@ theorem coupled_delGe_le_binom {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 
       nlinarith [mul_le_mul_of_nonneg_left ih1 hq0', mul_le_mul_of_nonneg_left ih0 h1q']
 
 /-- **Lower bound for $\varepsilon$-consensus (finite $N$).** Starting from the complete graph
-with arbitrary `ones`, `probEpsConsensus` is at least $1$ minus the walk survival probability
+with arbitrary `ones`, `probMinorityAtMostEps` is at least $1$ minus the walk survival probability
 and the binomial upper tail of deletions. -/
-theorem probEpsConsensus_ge_one_sub_survProb_sub_binom {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
+theorem probMinorityAtMostEps_ge_one_sub_survProb_sub_binom {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (ones : Finset (Fin N)) (ε : ℝ) (n m : ℕ)
     (hm : (m : ℝ) ≤ ε * (1 - ε) * (N : ℝ) ^ 2) (hε0 : 0 < ε) (hε1 : ε < 1 / 2) :
     1 - OffendedVoterModel.Foundations.RandomWalk.survProb N (1 - q) n ones.card -
       ∑ k ∈ Finset.Ico m (n + 1), OffendedVoterModel.Foundations.Probability.binomProb n (1 - q) k ≤
-    probEpsConsensus N q hq0 hq1 ones ε := by
+    probMinorityAtMostEps N q hq0 hq1 ones ε := by
   classical
   set c₀ := coupledStartFrom N ones
   set μ := OffendedVoterModel.Foundations.Probability.iterateKernel (coupledStep q hq0 hq1) n c₀
   set CE : Finset (Coupled N) := Finset.univ.filter
-    (fun c : Coupled N => c.1.IsAbsorbed ∧ EventCEps ε c.1)
+    (fun c : Coupled N => c.1.IsAbsorbed ∧ EventMinorityAtMostEps ε c.1)
   set AG : Finset (Coupled N) := Finset.univ.filter
-    (fun c : Coupled N => c.1.IsAbsorbed ∧ ¬ EventCEps ε c.1)
+    (fun c : Coupled N => c.1.IsAbsorbed ∧ ¬ EventMinorityAtMostEps ε c.1)
   set NA : Finset (Coupled N) := Finset.univ.filter
     (fun c : Coupled N => ¬ c.1.IsAbsorbed)
   have huniv : OffendedVoterModel.Foundations.Probability.massOf μ Finset.univ = 1 := OffendedVoterModel.Foundations.Probability.massOf_univ μ
@@ -1197,7 +1197,7 @@ theorem probEpsConsensus_ge_one_sub_survProb_sub_binom {N : ℕ} (q : ℝ) (hq0 
     have hsub : Finset.univ ⊆ CE ∪ AG ∪ NA := by
       intro c _
       by_cases habs : c.1.IsAbsorbed
-      · by_cases heps : EventCEps ε c.1
+      · by_cases heps : EventMinorityAtMostEps ε c.1
         · exact Finset.mem_union_left _ (Finset.mem_union_left _
             (Finset.mem_filter.mpr ⟨Finset.mem_univ _, habs, heps⟩))
         · exact Finset.mem_union_left _ (Finset.mem_union_right _
@@ -1222,16 +1222,16 @@ theorem probEpsConsensus_ge_one_sub_survProb_sub_binom {N : ℕ} (q : ℝ) (hq0 
             OffendedVoterModel.Foundations.Probability.massOf μ NA := by
           unfold OffendedVoterModel.Foundations.Probability.massOf
           rw [Finset.sum_union hdisj2]
-  have hCE : OffendedVoterModel.Foundations.Probability.massOf μ CE ≤ probEpsConsensus N q hq0 hq1 ones ε := by
+  have hCE : OffendedVoterModel.Foundations.Probability.massOf μ CE ≤ probMinorityAtMostEps N q hq0 hq1 ones ε := by
     have h1 : OffendedVoterModel.Foundations.Probability.massOf μ CE ≤
         OffendedVoterModel.Foundations.Probability.massOf (chainPMF q hq0 hq1 (State.completeInit N ones) n)
-          (absCEps N ε) := by
+          (absMinorityAtMostEps N ε) := by
       rw [show State.completeInit N ones = c₀.1 from rfl,
         ← coupledChainFrom_fst_marginal q hq0 hq1 c₀ n, massOf_map_eq]
       apply OffendedVoterModel.Foundations.Probability.massOf_le_massOf
       intro c hc
-      simpa [CE, absCEps] using hc
-    exact le_trans h1 (probEpsConsensus_ge_chain q hq0 hq1 ones ε n)
+      simpa [CE, absMinorityAtMostEps] using hc
+    exact le_trans h1 (probMinorityAtMostEps_ge_chain q hq0 hq1 ones ε n)
   have hNA : OffendedVoterModel.Foundations.Probability.massOf μ NA ≤
       OffendedVoterModel.Foundations.RandomWalk.survProb N (1 - q) n ones.card := by
     exact coupled_notAbsorbed_le_survProb q hq0 hq1 n c₀ rfl
@@ -1248,7 +1248,7 @@ theorem probEpsConsensus_ge_one_sub_survProb_sub_binom {N : ℕ} (q : ℝ) (hq0 
       have hdel : c.1.zMin * (N - c.1.zMin) ≤ c.2.2.1 := by omega
       have hzmin_gt : ε * (N : ℝ) < (c.1.zMin : ℝ) := by
         have := hcAG'.2
-        unfold EventCEps at this
+        unfold EventMinorityAtMostEps at this
         linarith
       have hzmin_le : c.1.zMin ≤ N / 2 := by
         unfold State.zMin

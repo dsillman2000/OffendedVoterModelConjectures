@@ -433,14 +433,20 @@ theorem nonAbsorbed_tendsto_zero {N : ℕ} (q : ℝ) (hq0 : 0 < q) (hq1 : q < 1)
   classical
   exact ∑ s ∈ absDenseDisconnected N ε, terminalStatePMF q hq0 hq1 (State.balancedInit N) s
 
-/-- $\varepsilon$-consensus $C_N^\varepsilon$: minority count $Z^{\min} \le \varepsilon N$. -/
-@[expose] def EventCEps {N : ℕ} (ε : ℝ) (s : State N) : Prop :=
+/-- The minority-count condition of EHS's $\varepsilon$-consensus:
+$Z^{\min} \le \varepsilon N$.
+
+EHS (p. 4) additionally require a largest connected component of size at least
+$(1-\varepsilon)N$. Without that clause this event is strictly larger than their
+$C_N^\varepsilon$: a disconnected consensus with many components qualifies here and not
+there. -/
+@[expose] def EventMinorityAtMostEps {N : ℕ} (ε : ℝ) (s : State N) : Prop :=
   (s.zMin : ℝ) ≤ ε * (N : ℝ)
 
-/-- The absorbed states in $C_N^\varepsilon$. -/
-@[expose] noncomputable def absCEps (N : ℕ) (ε : ℝ) : Finset (State N) := by
+/-- The absorbed states satisfying the minority-count condition. -/
+@[expose] noncomputable def absMinorityAtMostEps (N : ℕ) (ε : ℝ) : Finset (State N) := by
   classical
-  exact Finset.univ.filter (fun s : State N => s.IsAbsorbed ∧ EventCEps ε s)
+  exact Finset.univ.filter (fun s : State N => s.IsAbsorbed ∧ EventMinorityAtMostEps ε s)
 
 /-- Dense connected consensus $C_N \cap \{D^{\min}_\infty \ge \kappa N\}$ (Theorem 3.4). -/
 @[expose] def EventCDense {N : ℕ} (κ : ℝ) (s : State N) : Prop :=
@@ -457,20 +463,21 @@ complete graph with initial opinion-1 set `ones`. -/
     (ones : Finset (Fin N)) (κ : ℝ) : ℝ :=
   ∑ s ∈ absCDense N κ, terminalStatePMF q hq0 hq1 (State.completeInit N ones) s
 
-/-- Probability of $\varepsilon$-consensus $C_N^\varepsilon$ in the terminal state, starting
-from the complete graph with initial opinion-1 set `ones`. -/
-@[expose] noncomputable def probEpsConsensus (N : ℕ) (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
+/-- Probability that the terminal state satisfies the minority-count condition, starting
+from the complete graph with initial opinion-1 set `ones`. This is the probability of a
+strictly larger event than EHS's $C_N^\varepsilon$. -/
+@[expose] noncomputable def probMinorityAtMostEps (N : ℕ) (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (ones : Finset (Fin N)) (ε : ℝ) : ℝ :=
-  ∑ s ∈ absCEps N ε, terminalStatePMF q hq0 hq1 (State.completeInit N ones) s
+  ∑ s ∈ absMinorityAtMostEps N ε, terminalStatePMF q hq0 hq1 (State.completeInit N ones) s
 
-/-- The chain's mass on absorbed $\varepsilon$-consensus states is below `probEpsConsensus`. -/
-theorem probEpsConsensus_ge_chain {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
+/-- The chain's mass on absorbed minority-count states is below `probMinorityAtMostEps`. -/
+theorem probMinorityAtMostEps_ge_chain {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (ones : Finset (Fin N)) (ε : ℝ) (n : ℕ) :
     OffendedVoterModel.Foundations.Probability.massOf (chainPMF q hq0 hq1 (State.completeInit N ones) n)
-      (absCEps N ε) ≤
-    probEpsConsensus N q hq0 hq1 ones ε := by
+      (absMinorityAtMostEps N ε) ≤
+    probMinorityAtMostEps N q hq0 hq1 ones ε := by
   classical
-  unfold probEpsConsensus
+  unfold probMinorityAtMostEps
   apply Finset.sum_le_sum
   intro s _
   let f : ℕ → ℝ := fun n => ((chainPMF q hq0 hq1 (State.completeInit N ones) n) s).toReal
@@ -490,10 +497,10 @@ theorem probEpsConsensus_ge_chain {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q �
   change ((chainPMF q hq0 hq1 (State.completeInit N ones) n) s).toReal ≤ sSup (f '' Set.univ)
   exact le_csSup hbdd hmem
 
-/-- `probEpsConsensus` is at most $1$. -/
-theorem probEpsConsensus_le_one {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
+/-- `probMinorityAtMostEps` is at most $1$. -/
+theorem probMinorityAtMostEps_le_one {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (ones : Finset (Fin N)) (ε : ℝ) :
-    probEpsConsensus N q hq0 hq1 ones ε ≤ 1 := by
+    probMinorityAtMostEps N q hq0 hq1 ones ε ≤ 1 := by
   classical
   let s₀ := State.completeInit N ones
   let f : State N → ℕ → ℝ := fun s n => ((chainPMF q hq0 hq1 s₀ n) s).toReal
@@ -519,15 +526,15 @@ theorem probEpsConsensus_le_one {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤
     have huniv := OffendedVoterModel.Foundations.Probability.massOf_univ (chainPMF q hq0 hq1 s₀ n)
     unfold OffendedVoterModel.Foundations.Probability.massOf at huniv
     linarith
-  have htend : ∀ s ∈ absCEps N ε,
+  have htend : ∀ s ∈ absMinorityAtMostEps N ε,
       Filter.Tendsto (f s) Filter.atTop (nhds (terminalStatePMF q hq0 hq1 s₀ s)) := by
     intro s hs
-    have habs : s.IsAbsorbed := (by simpa [absCEps] using hs : s.IsAbsorbed ∧ EventCEps ε s).1
+    have habs : s.IsAbsorbed := (by simpa [absMinorityAtMostEps] using hs : s.IsAbsorbed ∧ EventMinorityAtMostEps ε s).1
     apply tendsto_atTop_isLUB (hmono s habs)
     simpa [terminalStatePMF, f] using (isLUB_csSup (Set.range_nonempty (f s)) (hbdd s))
-  have htend_sum : Filter.Tendsto (fun n : ℕ => ∑ s ∈ absCEps N ε, f s n) Filter.atTop
-      (nhds (∑ s ∈ absCEps N ε, terminalStatePMF q hq0 hq1 s₀ s)) := by
-    have hsubset : ∀ t : Finset (State N), t ⊆ absCEps N ε →
+  have htend_sum : Filter.Tendsto (fun n : ℕ => ∑ s ∈ absMinorityAtMostEps N ε, f s n) Filter.atTop
+      (nhds (∑ s ∈ absMinorityAtMostEps N ε, terminalStatePMF q hq0 hq1 s₀ s)) := by
+    have hsubset : ∀ t : Finset (State N), t ⊆ absMinorityAtMostEps N ε →
         Filter.Tendsto (fun n : ℕ => ∑ s ∈ t, f s n) Filter.atTop
           (nhds (∑ s ∈ t, terminalStatePMF q hq0 hq1 s₀ s)) := by
       intro t ht
@@ -537,11 +544,11 @@ theorem probEpsConsensus_le_one {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤
         simp only [Finset.sum_insert ha]
         exact (htend a (ht (Finset.mem_insert_self a t))).add
           (ih (Finset.Subset.trans (Finset.subset_insert a t) ht))
-    exact hsubset (absCEps N ε) Finset.Subset.rfl
-  have hle_one : ∀ n : ℕ, ∑ s ∈ absCEps N ε, f s n ≤ 1 := by
+    exact hsubset (absMinorityAtMostEps N ε) Finset.Subset.rfl
+  have hle_one : ∀ n : ℕ, ∑ s ∈ absMinorityAtMostEps N ε, f s n ≤ 1 := by
     intro n
     have hle := OffendedVoterModel.Foundations.Probability.massOf_le_massOf
-      (chainPMF q hq0 hq1 s₀ n) (Finset.subset_univ (absCEps N ε))
+      (chainPMF q hq0 hq1 s₀ n) (Finset.subset_univ (absMinorityAtMostEps N ε))
     have huniv := OffendedVoterModel.Foundations.Probability.massOf_univ (chainPMF q hq0 hq1 s₀ n)
     unfold OffendedVoterModel.Foundations.Probability.massOf at hle huniv
     simpa [f] using le_trans hle (le_of_eq huniv)

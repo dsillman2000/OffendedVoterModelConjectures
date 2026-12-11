@@ -34,8 +34,9 @@ overloaded $Z \setminus \{x,y\}$ notation cannot be conflated. Derived quantitie
 * `EventA` / `EventB` / `EventC`: the paper's final-state classes $A_N$ (segregation),
   $B_N$ (disconnected consensus), $C_N$ (connected consensus) of Definition 2.1.
 
-Only this finite combinatorial layer is formalized; the stochastic dynamics and the paper's
-conjectures are not. Generic graph lemmas used here live in `OffendedVoterModel.Foundations.FinGraph`.
+This module is the finite combinatorial layer only; the stochastic dynamics and the
+conditional proof of the paper's conjectures live in `OffendedVoterModel/Proof/`. Generic
+graph lemmas used here live in `OffendedVoterModel.Foundations.FinGraph`.
 -/
 
 /-- A configuration of the offended voter model on $\Lambda_N = \mathrm{Fin}\,N$. The field
