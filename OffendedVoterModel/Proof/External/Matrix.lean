@@ -36,6 +36,14 @@ passage is explained in the accompanying note; it is **not** formalized here, an
 development of Tropp's theorem is imported. The Lean proof below is therefore conditional
 on this structure.
 
+Concretely, and matching Tropp's one-sided form: on this finite path space the increment at
+step `n+1` has conditional-square expectation equal to the kernel expectation in `apply`, so
+the hypothesis is the predictable quadratic variation `W_L` with no shift. Tropp's Theorem
+1.2 bounds the one-sided event `{exists k, lambda_max M_k >= t, |W_k| <= V}` by
+`d * exp(-(t^2)/(2 (V + R t / 3)))`; applying it to the martingale and to its negative and
+taking a union bound gives the `2d` norm form below, and the case `V = 0` follows by a
+limit.
+
 Source for a formal statement of the measure-theoretic inequality (not imported: it depends
 on the TauCeti library):
 <https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Probability/Martingale/MatrixFreedman.lean>
