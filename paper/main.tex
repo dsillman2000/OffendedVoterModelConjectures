@@ -204,7 +204,10 @@ $z_{\min}(s)\le\eta N$, that is, when the minority opinion is held by at most $\
 participants.
 
 \begin{lemma}[Near-boundary exit]\label{lem:nearboundary}
-There are $C_b=C_b(q,\eps)$ and $N_0=N_0(q,\eps,\eta,\gamma,\gamma_t)$ such that for all
+Let $0<q<1$, $0<\eps$ and $0<\eta$ satisfy
+$\eta\le e^{-2}$, $\eta\le1/16$ and $2\sqrt{\eta}\le\eps/32$, and let
+$\gamma,\gamma_t>0$ satisfy $\gamma+\gamma_t\le1/4$. There are
+$C_b=2+1536/(q\eps)$ and $N_0=N_0(q,\eps,\eta,\gamma,\gamma_t)$ such that for all
 $N\ge N_0$ and every state $s$ with
 \[
   \mathrm{GoodGraph}_N(\gamma,\gamma_t)(s),\qquad p(s)\ge\eps,
@@ -212,24 +215,33 @@ $N\ge N_0$ and every state $s$ with
 \]
 one has
 \[
-  \PP_s\bigl(D_N(\eps)\bigr)\le C_b\sqrt{\eta}+\mathrm{err}_{\partial}(N),
+  \PP_s\bigl(D_N(\eps)\bigr)\le C_b\sqrt{\eta}+3Ne^{-\eps N/32}.
 \]
-with $\mathrm{err}_{\partial}(N)\to0$.
 \end{lemma}
+The schedule of Section~\ref{sec:schedule} satisfies these hypotheses: its choice
+of $\eta$ gives $\eta\le e^{-2}$, $\eta\le1/16$ and $\sqrt{\eta}\le\eps/64$ (hence
+$2\sqrt{\eta}\le\eps/32$), and $\gamma_{\max}=\gamma_{t,\max}=\eta/64$ gives
+$\gamma+\gamma_t\le1/4$ at the envelope values used.
 
 The proof of Lemma~\ref{lem:nearboundary} is supplied in the Lean development rather than
 reproduced here; this note states its interface and explains its use in the
 $\mathrm{NDD}$ argument. The formal proof combines an entropy potential with deterministic
 deletion bridges and records the explicit value $C_b=2+1536/(q\eps)$, of which only the
-dependence $C_b=C_b(q,\eps)$ is used. The interface is
+dependence $C_b=C_b(q,\eps)$ is used, together with the explicit error term above.
+The estimate is
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L1565}{nearBoundaryExitProp\_eventually}
+in
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundaryExit.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundaryExit.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundaryExit.lean}{NearBoundaryExit.lean}
+(exit chain with entropy potential, coupled to the deletion-only chain).
+The interface is
 \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean\#L224}{NearBoundaryExitProp} in
 \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean}{EpochBootstrap.lean}, and
 the deterministic bridge is
 \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{nearBoundary\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{connected\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{of\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{deletions}
 in
 \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{NearBoundary.lean}. In the
-final assembly $\mathrm{err}_{\partial}$ is the same sequence $\mathrm{err}$ as in the
-epoch bound.
+final assembly this error term is absorbed into the error sequence $\mathrm{err}$ of
+the epoch bound.
 
 \paragraph{Assembly.} Parts B and C control the two ways the argument can fail: the first
 exit from the good graph is handled by the epoch bootstrap, the near-boundary part by
@@ -255,8 +267,10 @@ We use the scalar case $d=1$ as Freedman's inequality~\cite{Fre75}, and the matr
 adjacency martingale. The kernel form used by the epoch bootstrap follows from
 Theorem~\ref{thm:mf} by the standard path-space construction (write the kernel chain as
 a martingale with respect to its natural filtration and apply the matrix inequality at
-the sequence of stopping times); we state the kernel form as a corollary and use it
-without further comment. We also use the multiplicative Chernoff bound~\cite{Che52} for the
+the sequence of stopping times); we use this kernel form below. The derivation just
+described is part of the argument on paper; it is not formalized in Lean, where the
+kernel form is assumed directly as a hypothesis (see the Note on formalization).
+We also use the multiplicative Chernoff bound~\cite{Che52} for the
 binomial distribution and the elementary estimate $1+x\le e^x$.
 
 \section{The epoch bootstrap}\label{sec:epoch}
@@ -526,7 +540,8 @@ are outside the good graph at time $T$; the epoch bootstrap bounds it by $K\,\ma
 The second is the mass of paths that are not stopped at all by time $T$: such a path is
 still dense and not absorbed, so it has suffered at most $(1-\eps)\Binom N2$ deletions in
 $T$ active steps, and the number of deletions in $T$ steps is $\mathrm{Bin}(T,1-q)$. The
-third is the mass of paths that are near the boundary at time $T$; the boundary estimate
+third is the mass of paths whose first stopping event is a near-boundary entry,
+represented at time $T$ by the stopped chain freezing there; the boundary estimate
 of Lemma~\ref{lem:nearboundary} bounds its contribution by $C_b\sqrt\eta+\mathrm{err}$. Hence, for every $N$ large,
 \begin{equation}\label{eq:final}
   \PP_N(D_N(\eps))
@@ -622,7 +637,10 @@ expository and is not the route checked in Lean, where the same implication is f
 by a different route (survival probability plus a binomial tail). The correspondence
 confirming the typo is separate from the formal proof. The development is
 \texttt{sorry}-free and uses no axioms beyond Lean's standard foundational ones; its only
-external hypothesis is the matrix Freedman inequality of Theorem~\ref{thm:mf}. It is
+external hypothesis is the matrix Freedman inequality of Theorem~\ref{thm:mf}. The
+Lean chain starts from one fixed balanced labelling; invariance of the event
+probabilities under relabelling is used as a remark, not a separately formalized
+statement. It is
 public at \url{https://github.com/dsillman2000/OffendedVoterModelConjectures},
 with the paper modules in \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof}{Proof/} and the
 reusable lemmas in \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Foundations}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Foundations}{Foundations/};
@@ -634,7 +652,7 @@ the inventory is:
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{conj\_4\_1\_and\_4\_2\_of\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{freedman},
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{noDenseDisconnection\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{of\_freedman}, and
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{hMain\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{of\_freedman} (schedule level);
-\item only hypothesis: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L70}{External.DiscreteMatrix}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L70}{FreedmanStatement},
+\item only hypothesis: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L52}{External.DiscreteMatrix}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L52}{FreedmanStatement},
   stated in
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{External/};
   \texttt{\#print axioms} reports
