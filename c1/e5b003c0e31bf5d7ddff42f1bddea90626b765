@@ -1,0 +1,23 @@
+paper/main.tex
+  s_39040b841b1fae::t_203ae5e90ad5d6 7
+README.md
+  s_39040b841b1fae::t_9f081ffac965d1 40
+paper/fonts/OFL.txt
+  s_39040b841b1fae::t_a9410584176e1d 1-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c1e5b003c0e31bf5d7ddff42f1bddea90626b765",
+  "prompts": {},
+  "sessions": {
+    "s_39040b841b1fae": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d9a5c034dffeU1cFXtYT3DyHWY",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
