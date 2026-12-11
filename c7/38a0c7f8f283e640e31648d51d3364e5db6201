@@ -1,0 +1,32 @@
+.gitignore
+  s_39040b841b1fae::t_ede118f53038a1 3-5
+README.md
+  s_39040b841b1fae::t_feccc212c6eacc 39-41
+  s_39040b841b1fae::t_49a7c4f26a7cc9 10-12
+Makefile
+  s_39040b841b1fae::t_e11217f0dbb780 1-13
+paper/lualatex-math.lua
+  s_39040b841b1fae::t_9bae7f2456bd68 1-42
+paper/lualatex-math.sty
+  s_39040b841b1fae::t_d3941d612223fb 1-301
+paper/main.tex
+  s_39040b841b1fae::t_ab13b99864a7c8 1-703
+paper/wade.cls
+  s_39040b841b1fae::t_2a6a956418d758 1-209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c738a0c7f8f283e640e31648d51d3364e5db6201",
+  "prompts": {},
+  "sessions": {
+    "s_39040b841b1fae": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d9a5c034dffeU1cFXtYT3DyHWY",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
