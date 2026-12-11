@@ -5,6 +5,7 @@
 \setmainfont{Source Serif 4}[Path=fonts/, UprightFont=SourceSerif4-Regular.ttf, ItalicFont=SourceSerif4-Italic.ttf, BoldFont=SourceSerif4-Semibold.ttf, BoldItalicFont=SourceSerif4-SemiboldItalic.ttf]
 \setmathfont{STIX Two Math}
 \setmonofont{Roboto Mono}[Path=fonts/, UprightFont=RobotoMono-Regular.ttf, ItalicFont=RobotoMono-Italic.ttf, BoldFont=RobotoMono-Bold.ttf, BoldItalicFont=RobotoMono-BoldItalic.ttf, Scale=MatchLowercase]
+\newcommand{\codelink}[2]{\href{#1}{\texttt{#2}}}
 \subject{Closing Conjectures 4.1 and 4.2: a delta-note}
 \sender{David Sillman}
 \hypersetup{citecolor=crimson}
@@ -221,12 +222,12 @@ reproduced here; this note states its interface and explains its use in the
 $\mathrm{NDD}$ argument. The formal proof combines an entropy potential with deterministic
 deletion bridges and records the explicit value $C_b=2+1536/(q\eps)$, of which only the
 dependence $C_b=C_b(q,\eps)$ is used. The interface is
-\texttt{NearBoundaryExitProp} in
-\texttt{OffendedVoterModel/}\allowbreak\texttt{Proof/}\allowbreak\texttt{EpochBootstrap.lean}, and
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean\#L224}{NearBoundaryExitProp} in
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean}{EpochBootstrap.lean}, and
 the deterministic bridge is
-\texttt{nearBoundary\_}\allowbreak\texttt{connected\_}\allowbreak\texttt{of\_}\allowbreak\texttt{deletions}
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{nearBoundary\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{connected\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{of\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{deletions}
 in
-\texttt{OffendedVoterModel/}\allowbreak\texttt{Proof/}\allowbreak\texttt{NearBoundary.lean}. In the
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{NearBoundary.lean}. In the
 final assembly $\mathrm{err}_{\partial}$ is the same sequence $\mathrm{err}$ as in the
 epoch bound.
 
@@ -623,19 +624,19 @@ confirming the typo is separate from the formal proof. The development is
 \texttt{sorry}-free and uses no axioms beyond Lean's standard foundational ones; its only
 external hypothesis is the matrix Freedman inequality of Theorem~\ref{thm:mf}. It is
 public at \url{https://github.com/dsillman2000/OffendedVoterModelConjectures},
-with the paper modules in \texttt{OffendedVoterModel/}\allowbreak\texttt{Proof/} and the
-reusable lemmas in \texttt{OffendedVoterModel/}\allowbreak\texttt{Foundations/};
+with the paper modules in \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof}{Proof/} and the
+reusable lemmas in \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Foundations}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Foundations}{Foundations/};
 the inventory is:
 \begin{itemize}
 \item engine: Lean~4.36.0, mathlib revision \texttt{fc4f59e}, built with
   \texttt{lake build OffendedVoterModel};
-\item exported theorems, in the namespace \texttt{OffendedVoterModel.Proof}:
-  \texttt{conj\_4\_1\_and\_4\_2\_of\_\allowbreak freedman},
-  \texttt{noDenseDisconnection\_\allowbreak of\_freedman}, and
-  \texttt{hMain\_\allowbreak of\_freedman} (schedule level);
-\item only hypothesis: \texttt{External.DiscreteMatrix\allowbreak FreedmanStatement},
+\item exported theorems, in the namespace \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof}{OffendedVoterModel.Proof}:
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{conj\_4\_1\_and\_4\_2\_of\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{freedman},
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{noDenseDisconnection\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{of\_freedman}, and
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{hMain\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{of\_freedman} (schedule level);
+\item only hypothesis: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L70}{External.DiscreteMatrix}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L70}{FreedmanStatement},
   stated in
-  \texttt{OffendedVoterModel/}\allowbreak\texttt{Proof/}\allowbreak\texttt{External/};
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{External/};
   \texttt{\#print axioms} reports
   \texttt{[propext, Classical.choice, Quot.sound]}. The exported result is an implication
   from this hypothesis: assessing its application here requires checking that it matches
