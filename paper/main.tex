@@ -1,0 +1,703 @@
+\documentclass[11pt]{wade}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Source Serif 4}[Path=fonts/, UprightFont=SourceSerif4-Regular.ttf, ItalicFont=SourceSerif4-Italic.ttf, BoldFont=SourceSerif4-Semibold.ttf, BoldItalicFont=SourceSerif4-SemiboldItalic.ttf]
+\setmathfont{STIX Two Math}
+\subject{Closing Conjectures 4.1 and 4.2: a delta-note}
+\sender{David Sillman}
+\hypersetup{citecolor=crimson}
+\fancypagestyle{hf-general}{\fancyhf{}\fancyfoot[C]{\thepage}}
+\fancypagestyle{hf-first}{\fancyhf{}\fancyfoot[C]{\thepage}}
+\makeatletter\def\@date{}\makeatother
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Binom}[2]{\left(\genfrac{}{}{0pt}{}{#1}{#2}\right)}
+\def\C{\Binom}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+
+\title{Closing Conjectures 4.1 and 4.2 of\\ \emph{The Offended Voter Model}: a delta-note}
+\author{David Sillman\\[2pt]{\small Independent researcher $\cdot$ \href{https://www.dsillman.com}{www.dsillman.com}}\\[1pt]{\small This work was carried out with AI assistance; see Note on formalization.}}
+
+\begin{document}
+\maketitle
+\pagestyle{hf-general}
+
+\vspace{0.6em}
+\noindent Dear colleagues,
+
+\vspace{0.4em}
+It is a pleasure to send you this short note on your paper \emph{The offended voter
+model}~\cite{EHS26}. I am sending it for your assessment of a proposed conditional proof of
+your Conjectures~4.1 and~4.2---of the reduction to no dense disconnection
+(Definition~\ref{def:ndd} below) and of the additional quantitative estimates---and,
+separately, for your advice on how best to record the typographical correction you have
+confirmed in equation~(3.1) of~\cite{EHS26}. Subject to Tropp's matrix Freedman
+inequality~\cite{Tro11} in the form stated in Section~\ref{sec:tools}, the note proves
+Conjecture~4.1 and Conjecture~4.2 with the intended odd-mode series~$S$. The additional
+contribution is quantitative control of the good-graph epoch, including the near-boundary
+estimate it feeds; the model, the terminal events, the notation and absorption are yours,
+and the note is deliberately a delta.
+
+One clarification before we begin. The printed form of Conjecture~4.2 contains, through
+equation~(3.1), the exponent $(j+1)^2$. As you have kindly confirmed, this is a typo for
+the odd-mode exponent $(2j+1)^2$, and $S$ is the series you intended; all statements below
+refer to that corrected form. At $q=1/2$ the difference is explicit:
+$b(1/2)\approx0.10795509$ while $S(1/2)\approx0.10797704$. This is a correction to the
+printed formula, not a counterexample to your intended conjecture: the proof uses $S$
+throughout, and $b$ is introduced only to identify the typo.
+
+An \emph{epoch} below is one block of $L$ consecutive steps of the chain, with $L$ chosen
+later; the term is ours. The note is organized as a short paper so that each step can be
+checked on its own: Section~\ref{sec:reduction} sets out the three ingredients of the
+argument, Section~\ref{sec:tools} collects the tail inequalities,
+Sections~\ref{sec:epoch} and~\ref{sec:schedule} contain the epoch bootstrap and the
+explicit schedule, and Section~\ref{sec:assembly} assembles the $\delta$'s.
+Appendix~\ref{app:drift} records the explicit drift tolerances, which are otherwise the
+least readable part of the argument.
+
+\section{Statement of the result}
+
+Let $q\in(0,1)$ be the opinion-adoption probability of the offended voter model, and let
+$A_N$ (segregation), $B_N$ (disconnected consensus) and $C_N$ (connected consensus) be
+the terminal events of \cite[Definition~2.1]{EHS26}. Let
+\[
+  b(x)=\frac4\pi\sum_{j\ge 0}\frac{(-1)^j}{2j+1}
+  e^{-\frac{\pi^2}{2}(j+1)^2x}
+\]
+be the series printed in \cite[equation~(3.1)]{EHS26} and used there through $\beta$ in
+Conjecture~4.2, and let
+\[
+  S(x)=\frac4\pi\sum_{j\ge 0} s_j(x),
+  \qquad
+  s_j(x)=\frac{(-1)^j}{2j+1}\,e^{-\frac{\pi^2}{2}(2j+1)^2x},
+\]
+be the corrected series of odd Dirichlet modes, i.e.\ the series intended
+in~\cite{EHS26}; the printed exponent $(j+1)^2$ is a typo for $(2j+1)^2$. All statements
+below use $S$; the printed series $b$ is not the limit.
+
+Our $S$ is your $\beta$ with the confirmed exponent correction. We retain your terminal
+events from \cite[Definition~2.1]{EHS26} and use the active-step construction of
+\cite[Section~5]{EHS26}, with the driving sequences continued after absorption as in
+\cite[Remark~5.1]{EHS26}. The hitting-time normalization is $N^2$, as in
+\cite[equation~(3.1)]{EHS26}, and \cite[Lemma~6.1]{EHS26} supplies the corresponding
+interval statement, with the corrected survival function.
+
+We write $\PP_N$ for the law of the chain started from the balanced complete graph. The
+two conjectures are
+\begin{align*}
+  \text{4.1:}\quad & \PP_N(B_N)\longrightarrow 0,\\
+  \text{4.2 (corrected):}\quad & \PP_N(A_N)\longrightarrow S\!\left(\frac{q}{2(1-q)}\right).
+\end{align*}
+
+Both statements follow from the following property, which is what we prove.
+
+\begin{definition}[No dense disconnection]\label{def:ndd}
+For $q\in(0,1)$ and $\eps>0$, let $D_N(\eps)$ be the event that the terminal graph is
+disconnected and has at least $\eps\Binom{N}{2}$ edges. We say that \emph{no dense
+disconnection} holds, written $\mathrm{NDD}(q)$, if for every $\eps>0$
+\[
+  \PP_N\bigl(D_N(\eps)\bigr)\longrightarrow 0 .
+\]
+\end{definition}
+
+The implication from $\mathrm{NDD}(q)$ to the two conjectures is short, and we record it
+because it is the step an author will want to check first. Let $M=\Binom{N}{2}$ and let
+$H_N$ be the first time the opinion walk, started at $\lfloor N/2\rfloor$, hits $\{0,N\}$.
+Following the coupling of \cite[Section~5]{EHS26}, record the driving update and deletion
+marks as a tape---the extended sequences of \cite[Remark~5.1]{EHS26}, continued past
+absorption, so that $U_M$ is finite almost surely. In the notation of that remark,
+$S^{N,\rm op}_n$ and $S^{N,\rm del}_n$ count the update and deletion marks in the first $n$
+steps; let $n_j$ be the step of the $j$-th deletion mark and
+$U_j:=S^{N,\rm op}_{n_j-1}$, the number of update marks preceding it. Then
+$U_{\lfloor aM\rfloor}/N^2\to aq/(2(1-q))$ in probability
+and $\PP(H_N>N^2x)\to S(x)$. Fix $\eps\in(0,1)$ and set $j=\lfloor(1-\eps)M\rfloor$. On
+the common tape,
+\[
+  \{H_N>U_M\}\subseteq A_N,\qquad
+  A_N\subseteq D_N(\eps)\cup\{H_N>U_j\},\qquad
+  B_N\subseteq D_N(\eps)\cup\{U_j<H_N\le U_M\}.
+\]
+Writing $c=q/(2(1-q))$ and using $\mathrm{NDD}(q)$,
+\[
+  S(c)\le\liminf_{N}\PP(A_N)\le\limsup_{N}\PP(A_N)\le S((1-\eps)c),
+  \qquad
+  \limsup_{N}\PP(B_N)\le S((1-\eps)c)-S(c).
+\]
+Letting $\eps\downarrow0$ and using the continuity of $S$ gives Conjecture~4.1 and the
+corrected Conjecture~4.2. The contribution of this note is the proof of
+$\mathrm{NDD}(q)$.
+
+\begin{theorem}\label{thm:main}
+Assume Tropp's matrix Freedman inequality in the form stated in
+Section~\ref{sec:tools}. Then $\mathrm{NDD}(q)$ holds for every $q\in(0,1)$;
+consequently Conjecture~4.1 and the corrected Conjecture~4.2 hold.
+\end{theorem}
+
+We emphasize the logical status: the only external input is the matrix Freedman
+inequality, a standard and citable theorem~\cite{Tro11}. Everything else is proved, in this
+note or in the formalization it describes.
+
+\paragraph{Idea of the additional estimate.}
+Two features of the epoch bootstrap in this note do the work. First, the predictable
+variance of the adjacency
+and degree martingales is not of order $L$ but of order $L/(\eps\eta N)$: off the stopping
+region the discordant set is large, so each step reveals only a tiny amount of randomness,
+and thresholds of size $N^{1/4}\sqrt{\log N}$ fit comfortably inside the Gronwall budget
+$B_k=\gamma_s(k)p_0N\alpha$, whose minimum is of order $\sqrt N$. Second, the budget may
+grow: with $\gamma_s(k)=\gamma_0(1+\alpha)^{2k}$ and $\gamma_0$ exponentially small in
+$1/\eps_g$, the induction runs for $K\asymp\sqrt N$ epochs before $\gamma_s$ reaches
+$\gamma_{\max}$, and beyond $K$ the good-graph condition holds automatically once
+$\gamma\eps_g\ge1$.
+
+\section{The shape of the argument}\label{sec:reduction}
+
+We use three ingredients, labelled A, B and C for reference. The labels are ours; they do
+not correspond to sections of~\cite{EHS26}.
+
+\paragraph{Part A (absorption, from~\cite{EHS26}).} The chain is absorbed almost surely in
+finite time, and the terminal events $A_N,B_N,C_N$ are those of
+\cite[Definition~2.1]{EHS26}. We use only the existence of the terminal state.
+
+\paragraph{Part B (good graph and epoch bootstrap, this note).} For $\gamma,\gamma_t>0$
+and a state $s$ with edge density $p=p(s)$, the good-graph event is
+\[
+  \mathrm{GoodGraph}_N(\gamma,\gamma_t)(s):
+  \quad
+  \abs{\deg_v(s)-p(N-1)}\le \gamma_t pN \ \ \forall v,
+  \quad
+  \norm{A(s)-pJ}\le \gamma pN ,
+\]
+where $A(s)$ is the adjacency matrix and $J$ the all-ones matrix. This event is an
+auxiliary object of the proof; it is \emph{not} one of the terminal events $A_N,B_N,C_N$
+and should not be confused with them. The new content of this note is the epoch bootstrap:
+started from a good graph and outside a stopping region, $L$ consecutive steps---an
+\emph{epoch}---leave the good graph with small probability, with the explicit schedule of
+Section~\ref{sec:schedule}.
+
+\paragraph{Part C (near boundary, this note).} The second new ingredient is a near-boundary
+exit estimate. Its exact interface, as used below and as proved in the Lean development,
+is the following. We write $\PP_s$ for the law of the chain started from the state $s$,
+$z_{\min}(s)$ for the minority opinion count and $p(s)=e(s)/\Binom{N}{2}$ for the edge
+density, with $e(s)$ the number of edges; a state lies near the boundary when
+$z_{\min}(s)\le\eta N$.
+
+\begin{lemma}[Near-boundary exit]\label{lem:nearboundary}
+There are $C_b=C_b(q,\eps)$ and $N_0=N_0(q,\eps,\eta,\gamma,\gamma_t)$ such that for all
+$N\ge N_0$ and every state $s$ with
+\[
+  \mathrm{GoodGraph}_N(\gamma,\gamma_t)(s),\qquad p(s)\ge\eps,
+  \qquad z_{\min}(s)\le\eta N,
+\]
+one has
+\[
+  \PP_s\bigl(D_N(\eps)\bigr)\le C_b\sqrt{\eta}+\mathrm{err}_{\partial}(N),
+\]
+with $\mathrm{err}_{\partial}(N)\to0$.
+\end{lemma}
+
+The proof of Lemma~\ref{lem:nearboundary} is supplied in the Lean development rather than
+reproduced here; this note states its interface and explains its use in the
+$\mathrm{NDD}$ argument. The formal proof combines an entropy potential with deterministic
+deletion bridges and records the explicit value $C_b=2+1536/(q\eps)$, of which only the
+dependence $C_b=C_b(q,\eps)$ is used. The interface is
+\texttt{NearBoundaryExitProp} in
+\texttt{OffendedVoterModel/}\allowbreak\texttt{Proof/}\allowbreak\texttt{EpochBootstrap.lean}, and
+the deterministic bridge is
+\texttt{nearBoundary\_}\allowbreak\texttt{connected\_}\allowbreak\texttt{of\_}\allowbreak\texttt{deletions}
+in
+\texttt{OffendedVoterModel/}\allowbreak\texttt{Proof/}\allowbreak\texttt{NearBoundary.lean}. In the
+final assembly $\mathrm{err}_{\partial}$ is the same sequence $\mathrm{err}$ as in the
+epoch bound.
+
+\paragraph{Assembly.} Parts B and C control the two ways the argument can fail: the first
+exit from the good graph is handled by the epoch bootstrap, the near-boundary part by
+Part~C, and the deletion tail by the binomial lower tail. The assembly is
+Section~\ref{sec:assembly}.
+
+\section{Tools}\label{sec:tools}
+
+We use three standard inequalities.
+
+\begin{theorem}[Matrix Freedman; Tropp~\cite{Tro11}]\label{thm:mf}
+Let $(M_n)_{n\ge0}$ be a martingale of self-adjoint $d\times d$ matrices with $M_0=0$,
+increments $X_n=M_n-M_{n-1}$, predictable quadratic variation
+$W_n=\sum_{k\le n}\E[X_k^2\mid\mathcal F_{k-1}]$, and uniformly bounded increments
+$\norm{X_k}\le R$. Then for every $t>0$ and $V>0$,
+\[
+  \PP\Bigl(\exists n:\ \norm{M_n}\ge t,\ \norm{W_n}\le V\Bigr)
+  \le 2d\,\exp\!\left(-\frac{t^2/2}{V+Rt/3}\right).
+\]
+\end{theorem}
+
+We use the scalar case $d=1$ as Freedman's inequality~\cite{Fre75}, and the matrix case for the
+adjacency martingale. The kernel form used by the epoch bootstrap follows from
+Theorem~\ref{thm:mf} by the standard path-space construction (write the kernel chain as
+a martingale with respect to its natural filtration and apply the matrix inequality at
+the sequence of stopping times); we state the kernel form as a corollary and use it
+without further comment. We also use the multiplicative Chernoff bound~\cite{Che52} for the
+binomial distribution and the elementary estimate $1+x\le e^x$.
+
+\section{The epoch bootstrap}\label{sec:epoch}
+
+Fix the epoch length $L$, a density floor $\eps_g\in(0,\eps)$, and a starting state
+$s_0$ with $\eps\le p(s_0)$. Let $\tau$ be the stopping time of the stopping region
+(absorption, sparsity, near boundary, or failure of $\mathrm{GoodGraph}$ at the outer
+envelope). One epoch is the stopped chain run for $L$ steps.
+
+\subsection{The A and D events}
+
+Let $A_n$ be the centred adjacency increment and $H_n$ the centred degree increment of
+the process. Both are martingale increments. Off the stopping region, the epoch
+bootstrap uses the sharp predictable-variance bounds, for $p\ge\eps$ and
+$L\le N^{3/2}$,
+\[
+  V_A:=\big\|\sum_{n<L}\E[A_n^2\mid\mathcal F_n]\big\|
+  \le \frac{80L}{\eps N\eta(1-\eta)},\qquad
+  V_D:=\sum_{n<L}\E[H_n^2\mid\mathcal F_n]
+  \le \frac{128L}{\eps N\eta(1-\eta)} .
+\]
+The derivation is short, and we recall it because the exact constants enter the schedule:
+per step the conditional second moment of the appropriate scalar (or matrix) functional is
+at most $20N/\abs{D}$ for the adjacency and $32N/\abs{D}$ for the degree, and off the
+stopping region the discordant set satisfies $\abs{D}\ge pN^2\eta(1-\eta)/4$, so the
+cumulative variation is at most $80L/(\eps N\eta(1-\eta))$ and
+$128L/(\eps N\eta(1-\eta))$ respectively. The increments obey $\norm{A_n}\le 8$ and $\abs{H_n}\le 2$. With
+\[
+  t_A=t_D=64\sqrt{\frac{\sqrt N\log N}{\eps\eta}},
+\]
+Theorem~\ref{thm:mf} and Freedman's inequality give
+\[
+  \PP(\text{$A$-event})\le \mathrm{err}_A:=2N\exp\!\left(-\frac{t_A^2}{2(V_A+8t_A/3)}\right),
+\]
+\[
+  \PP(\text{$D$-event})\le \mathrm{err}_D:=2N\exp\!\left(-\frac{t_D^2}{2(V_D+2t_D/3)}\right).
+\]
+These are the A and D events of the epoch bootstrap, with the constants fixed for the
+schedule below.
+
+\subsection{The drift event}
+
+We first name the quantities that drift. Let $\sigma\in\{\pm1\}^N$ be the spin vector,
+$\mu=N^{-1}\sum_v\sigma_v$, $\varphi=\sigma-\mu\mathbf1$, and
+$\Phi=\Pi_\perp\sigma\sigma^\top\Pi_\perp=\varphi\varphi^\top$, where
+$\Pi_\perp=I-N^{-1}J$. Write $A_D$ for the adjacency matrix of the discordant edges,
+$d=|E_D|$, and $E_A=A-p(J-I)$. Two identities, both proved in the Lean development, are
+what the tails below control. On a good graph,
+\[
+  A_D-\frac{d}{\binom N2}J
+  =-\frac p2\bigl(\Phi+\mu(\mathbf1\varphi^\top+\varphi\mathbf1^\top)\bigr)+E,
+  \qquad \norm{E}\le 4\Bigl(\gamma+\frac1N\Bigr)pN,
+\]
+and, row by row, with $\mathrm{discRowSum}_v$ the number of discordant edges at $v$ and
+$\mathbf1$ the all-ones vector,
+\[
+  \mathrm{discRowSum}_v-\frac{d}{\binom N2}(N-1)
+  =-\frac12pN\,\mu\varphi_v
+  +\frac12(E_A\mathbf1)_v-\frac12\sigma_v(E_A\sigma)_v
+  -\frac1{2N}\bigl(\mathbf1^\top E_A\mathbf1-\sigma^\top E_A\sigma\bigr).
+\]
+The first identity splits the discordant adjacency into the $\varphi\varphi^\top$ and
+matrix $\mu\varphi$ terms plus an error of order $(\gamma+N^{-1})pN$. The second splits
+the centred degree into the $\mu\varphi$ drift, a row term, and a global residual. The row
+term is controlled through the one-step Duhamel decomposition of $W_v=(E_A\varphi)_v$,
+whose homogeneous part is bounded by $64(1+\gamma_t)$; the scalar process $\mu$ itself
+accounts for the $\mu$-stability tail.
+
+The gated drift control therefore has two explicit tolerances $\Delta A$ and $\Delta d$,
+obtained from five Freedman tails: the $\varphi\varphi^\top$ tail, the matrix
+$\mu\varphi$ tail, the coordinate $\mu\varphi$ tail, the $\mu$-stability tail, and the
+uniform Duhamel tail. The exact expressions are
+$\Delta A=\Delta A(\gamma,\gamma_t,L,N,t_\varphi,t_\mu)$ and
+$\Delta d=\Delta d(\gamma,\gamma_t,L,N,t_{\mu c},t_W)$, recorded in Appendix~\ref{app:drift}.
+Each tail is of the form
+\[
+  2N\exp\!\left(-\frac{t^2}{2(V+Rt/3)}\right)
+  \quad\text{or}\quad
+  2\exp\!\left(-\frac{t^2}{2(V+Rt/3)}\right),
+\]
+with the variance and jump budgets of Table~\ref{tab:tails} and with the thresholds
+\[
+  t_\varphi=8\sqrt{V_\varphi\log N},\quad
+  t_\mu=8\sqrt{V_\mu\log N},\quad
+  t_{\mu c}=8\sqrt{V_{\mu c}\log N},\quad
+  t_W=8\sqrt{V_W\log N}.
+\]
+Two tails are matrix martingale bounds (the $\varphi\varphi^\top$ and matrix
+$\mu\varphi$ increments), one is a collection of scalar martingale bounds (the coordinate
+$\mu\varphi$), and two are scalar bounds built on deterministic perturbation estimates
+(the $\mu$-stability and Duhamel terms). The total drift error is
+\[
+  \mathrm{err}_{\rm drift}
+  =\mathrm{err}_\varphi+\mathrm{err}_{\mu}+\mathrm{err}_{\mu c}
+  +\mathrm{err}_{\rm stab}+\mathrm{err}_W .
+\]
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llll}
+\hline
+component & variance budget $V$ & jump budget $R$ & threshold \\
+\hline
+$\varphi\varphi^\top$ &
+$\frac{4096(1-q)^2}{q^2}\frac LN$ &
+$\frac{1-q}{2qN}(32\sqrt N+32)$ &
+$t_\varphi=8\sqrt{V_\varphi\log N}$ \\
+matrix $\mu\varphi$ &
+$\frac{4\rho^2(1-q)^2}{q^2}\frac LN$ &
+$\frac{1-q}{qN}\,2\sqrt N\,\rho$ &
+$t_\mu=8\sqrt{V_\mu\log N}$ \\
+coordinate $\mu\varphi$ &
+$\frac{\mu_c(1-q)^2L}{qN^3}$ &
+$\frac{1-q}{qN}\frac{14}{\eps\eta(1-\eta)}$ &
+$t_{\mu c}=8\sqrt{V_{\mu c}\log N}$ \\
+$\mu$-stability &
+$L(4/N)^2$ &
+$4/N$ &
+$\delta_\mu=8\sqrt{V_{\rm stab}\log N}$ \\
+Duhamel &
+$\frac{(64(1+\gamma_t))^2N}{q(1-q)}$ &
+$64(1+\gamma_t)$ &
+$t_W=8\sqrt{V_W\log N}$ \\
+\hline
+\end{tabular}
+\caption{The five components of the epoch drift error, with the variance and jump
+budgets used in the epoch bootstrap; $\rho=64(1+4q/(\eps\eta(1-\eta)))$ and
+$\mu_c=4096/(\eps\eta(1-\eta))^2$.}
+\label{tab:tails}
+\end{table}
+
+With these jump bounds, $Rt/V\to0$ in every row, so each Freedman exponent is asymptotic
+to $32\log N$ up to the union factors. This is what yields the polynomial rates
+$\mathrm{err}_A=O(N^{-2})$, $\mathrm{err}_D=O(N^{-1})$ and
+$\mathrm{err}_{\rm drift}=O(N^{-13})$ used in Section~\ref{sec:assembly}; in the
+coordinate row, for instance, $R=O(1/N)$ is essential, since $V=\Theta(N^{-3/2})$ there.
+
+\subsection{One epoch}
+
+\begin{proposition}[Epoch bootstrap]\label{prop:epoch}
+Let $0<\eps_g<\eps$, let $p_0=p(s_0)\ge\eps$, and let
+$\alpha=L/(\eps_g\Binom{N}{2})$. Suppose
+\[
+  \gamma_s(k+1)=\gamma_s(k)(1+\alpha)^2,\qquad
+  \gamma_{t,s}(k+1)=\gamma_{t,s}(k)(1+\alpha)^2,
+\]
+that $\gamma_s(k+1)\le 1/4$, and that the drift budgets
+\[
+  t_A+\Delta A+p_0\alpha\le \gamma_s(k)\,p_0\,N\,\alpha,
+  \qquad
+  t_D+\Delta d\le \gamma_{t,s}(k)\,p_0\,N\,\alpha
+\]
+hold at step $k$. Then from
+$\mathrm{GoodGraph}_N(\gamma_s(k),\gamma_{t,s}(k))(s_0)$ and outside the stopping
+region, one epoch lands outside
+$\mathrm{GoodGraph}_N(\gamma_s(k+1),\gamma_{t,s}(k+1))$ with probability at most
+$\mathrm{err}_A+\mathrm{err}_D+\mathrm{err}_{\rm drift}$.
+\end{proposition}
+
+The proof is deterministic: the A, D and drift events are excluded with the above
+probabilities. On their complement, the assumed drift budgets feed the Gronwall step
+(gated by the relative density drop $p_0\le p'(1+\alpha)$), which gives
+$\gamma_s(k)p_0N+\delta_A\le\gamma_s(k)(1+\alpha)^2p'N$ and the analogous
+$d$-inequality, hence the target good graph.
+
+\section{The schedule and the Gronwall budget}\label{sec:schedule}
+
+A word on the constants before the formulas: the values below---the $1024$ in $\eps_g$, the
+$3/5+2/5$ split, the $N^{3/8}$ envelope for the absolute terms---are Lean bookkeeping,
+chosen so that every inequality is checkable with room to spare. None of them is sharp,
+and none affects the limit; what the argument uses is only that $\eps_g$ is a sufficiently
+small quantity depending on $q,\eps,\eta$, that the proportional and absolute parts fit
+inside $B_k$, and that every absolute term is $o(\sqrt N)$.
+
+Set
+\[
+  \gamma_{\max}=\gamma_{t,\max}=\frac{\eta}{64},\qquad
+  \eps_g=\frac{\eps^{5/2}\eta(1-\eta)}{1024},\qquad
+  L=\lfloor N\sqrt N\rfloor,\qquad
+  \alpha=\frac{L}{\eps_g\Binom{N}{2}}.
+\]
+Choose
+\[
+  \gamma_0=\gamma_{\max}\exp\!\left(-\frac{4}{(1-q)\eps_g}-1\right),\qquad
+  K=\left\lfloor\frac{2\Binom{N}{2}}{(1-q)L}\right\rfloor,
+\]
+and define the schedule
+\[
+  \gamma_s(k)=
+  \begin{cases}
+    \gamma_0(1+\alpha)^{2k}, & k\le K,\\
+    1/\eps_g, & k>K,
+  \end{cases}
+  \qquad \gamma_{t,s}=\gamma_s .
+\]
+The growth phase satisfies $\gamma_s(K)\le \gamma_{\max}e^{-1}<\gamma_{\max}$, and
+$\alpha K\le 2/((1-q)\eps_g)$.
+
+The epoch length is $L=\lfloor N\sqrt N\rfloor$, and $K$ is chosen so that
+$KL\approx 2\Binom{N}{2}/(1-q)$; the rounding (floor versus ceiling) is absorbed by the
+$3/2$ slack in $KL\ge \frac32\Binom{N}{2}/(1-q)$ used below.
+
+The Gronwall budget at step $k$ is
+\[
+  B_k=\gamma_s(k)\,p_0\,N\,\alpha .
+\]
+Since $\gamma_s(k)\ge\gamma_0$, $p_0\ge\eps$ and $\Binom{N}{2}\le N^2/2$,
+\[
+  B_k\ge \frac{\gamma_0\eps\sqrt N}{2\eps_g}
+  =: B_{\min}.
+\]
+
+\subsection{The split of the drift tolerances}
+
+The tolerances split into a $\gamma$-proportional part and an absolute part. For
+$\Delta d$ the proportional part is
+\[
+  \Delta d_{\rm prop}
+  =\frac{8(1-q)\gamma_t L}{N\eta(1-\eta)}
+  +\frac{32(1-q)\left(2\gamma_t(2+\gamma_t)+\gamma\sqrt{2+\gamma_t}/\sqrt\eps\right)L}{\eps N\eta(1-\eta)}
+  +\frac{16(1-q)\gamma L}{N\eta(1-\eta)}.
+\]
+Using $L=\alpha\eps_g\Binom{N}{2}\le \alpha\eps_gN^2/2$, $p_0\ge\eps$,
+$(1+\alpha)^2\le 2$ and $\gamma_{t,s}=\gamma_s$, one obtains
+\[
+  \Delta d_{\rm prop}\le \frac{432(1-q)}{1024}\,B_k\le \frac35B_k .
+\]
+The constant $432/1024$ is the exact sum of the coefficients; $3/5$ is a convenient
+upper bound. The analogous split for $\Delta A$ gives
+\[
+  \Delta A_{\rm prop}\le \frac14B_k ,
+\]
+with a comfortable margin.
+
+The absolute parts and the thresholds are all $o(\sqrt N)$; explicitly, each of the
+finitely many terms is $O(N^{3/8})$, so
+\[
+  \Delta A_{\rm abs}+t_A\le C_A N^{3/8},\qquad
+  \Delta d_{\rm abs}+t_D\le C_d N^{3/8},
+\]
+for constants depending only on $q,\eps,\eta$. Since $B_{\min}=\Omega(\sqrt N)$, for
+large $N$
+\[
+  \Delta A_{\rm abs}+t_A\le \frac25B_k,\qquad
+  \Delta d_{\rm abs}+t_D\le \frac25B_k .
+\]
+For the adjacency budget the $1/4+2/5$ split leaves $7/20$ of $B_k$ for the term
+$p_0\alpha$; since $p_0\alpha/B_k=1/(\gamma_s(k)N)\le 1/(\gamma_0N)$, this holds once
+$\gamma_0N\ge 20/7$. The degree budget needs no such term. Combining the two halves gives
+the drift budgets
+\[
+  t_A+\Delta A+p_0\alpha\le B_k,\qquad
+  t_D+\Delta d\le B_k .
+\]
+
+
+\section{The final assembly}\label{sec:assembly}
+
+Let $T=K L$ and let $\mathrm{err}=\mathrm{err}_A+\mathrm{err}_D+\mathrm{err}_{\rm drift}$.
+The stopping argument runs the stopped kernel, which freezes on the stopping region
+(absorption, sparsity, near boundary, or failure of the good graph). The mass of
+$D_N(\eps)$ is then at most the sum of three terms. The first is the mass of paths that
+are outside the good graph at time $T$; the epoch bootstrap bounds it by $K\,\mathrm{err}$.
+The second is the mass of paths that are not stopped at all by time $T$: such a path is
+still dense and not absorbed, so it has suffered at most $(1-\eps)\Binom N2$ deletions in
+$T$ active steps, and the number of deletions in $T$ steps is $\mathrm{Bin}(T,1-q)$. The
+third is the mass of paths that are near the boundary at time $T$; the boundary estimate
+of Lemma~\ref{lem:nearboundary} bounds its contribution by $C_b\sqrt\eta+\mathrm{err}$. Hence, for every $N$ large,
+\begin{equation}\label{eq:final}
+  \PP_N(D_N(\eps))
+  \le K\,\mathrm{err}
+  +\sum_{k\le (1-\eps)\Binom{N}{2}}\PP\bigl(\mathrm{Bin}(KL,1-q)=k\bigr)
+  +C_b\sqrt\eta+\mathrm{err} .
+\end{equation}
+The three terms are estimated as follows.
+
+\paragraph{The epoch term.} The Freedman tails decay polynomially: the $A$ tail is
+$O(N^{-2})$, the drift tail is $O(N^{-13})$, and the degree tail is $O(N^{-1})$; hence
+$\mathrm{err}\le 3/N$ for large $N$. Since
+$K\le 2\sqrt N/(1-q)$,
+\[
+  K\,\mathrm{err}\le \frac{6}{(1-q)\sqrt N}\longrightarrow 0 .
+\]
+This is smaller than $\delta/4$ for all sufficiently large $N$.
+
+\paragraph{The binomial tail.} We have $KL\ge \frac32\Binom{N}{2}/(1-q)$ for large $N$.
+Write $\mu=KL(1-q)\ge\frac32\Binom{N}{2}$ for the binomial mean and
+$m=(1-\eps)\Binom{N}{2}$ for the threshold. The Chernoff bound~\cite{Che52} at $l=1/2$ (in the form
+obtained from $\E[e^{-lX}]\le e^{-l\mu+l^2\mu/2}$) gives
+\[
+  \sum_{k\le m}\PP\bigl(\mathrm{Bin}(KL,1-q)=k\bigr)
+  \le \exp\bigl(lm-\mu(l-l^2/2)\bigr)
+  =\exp\left(\frac m2-\frac{3\mu}{8}\right)
+  \le \exp\!\left(-\tfrac1{16}\Binom{N}{2}\right)\longrightarrow 0 ,
+\]
+since $m/2\le(1-\eps)\Binom{N}{2}/2$ and $3\mu/8\ge 9\Binom{N}{2}/16$, whose difference is
+$-\Binom{N}{2}\left(\frac1{16}+\frac\eps2\right)$. The three-halves bound is used only in this
+direct exponent route; the packaged multiplicative form $\PP(X\le\mu/2)\le e^{-\mu/8}$
+would instead need the stronger $KL\ge 2(1-\eps/4)\Binom{N}{2}/(1-q)$, which also holds
+eventually because $KL\to 2\Binom{N}{2}/(1-q)$. We keep the direct route since it covers
+all $\eps\in(0,1)$ with the weaker input.
+
+\paragraph{The boundary term and the choice of $\eta$.} Part~C gives
+$C_b\sqrt\eta+\mathrm{err}$. Given $\delta>0$, choose
+\[
+  \eta\le e^{-2},\qquad \eta\le \frac1{16},\qquad
+  \sqrt\eta\le\frac{\eps}{64},\qquad
+  C_b\sqrt\eta\le\frac\delta4 .
+\]
+Such an $\eta$ exists because $C_b$ is fixed once $q,\eps$ are fixed. Then
+$C_b\sqrt\eta\le\delta/4$ and, for large $N$, $\mathrm{err}\le\delta/4$.
+
+Combining the three estimates in \eqref{eq:final} gives
+\[
+  \PP_N(D_N(\eps))
+  \le \frac\delta4+\frac\delta4+\frac\delta2=\delta
+\]
+for all sufficiently large $N$. Hence $\PP_N(D_N(\eps))\to0$. Since $\eps>0$ was
+arbitrary, $\mathrm{NDD}(q)$ holds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The epoch bootstrap (Proposition~\ref{prop:epoch}), the schedule of
+Section~\ref{sec:schedule} and the assembly of this section prove
+$\mathrm{NDD}(q)$ modulo Theorem~\ref{thm:mf}. The formalized derivation then yields
+Conjecture~4.1 and the corrected Conjecture~4.2. The printed $(j+1)^2$ form is not used;
+Section~1 records the correction and its numerical size.
+\end{proof}
+
+\section{Remarks on what is essential and what is not}\label{sec:remarks}
+
+\paragraph{Essential ideas.}
+\begin{itemize}
+\item the good-graph invariant with the two parameters $\gamma,\gamma_t$ and the
+  relative Gronwall budget $B_k=\gamma_s(k)p_0N\alpha$;
+\item the sharp predictable variances $V_A,V_D=O(L/(\eps\eta N))$, which is what makes
+  the $N^{1/4}\sqrt{\log N}$ thresholds fit inside $B_{\min}=\Omega(\sqrt N)$;
+\item the two-phase schedule: growth $\gamma_s(k)=\gamma_0(1+\alpha)^{2k}$ up to $K$,
+  with $\gamma_0$ exponentially small in $1/\eps_g$, and the observation that beyond
+  $K$ the good-graph condition is automatic once $\gamma\eps_g\ge1$;
+\item the separation of scales $\eps_g\asymp\eps^{5/2}\eta(1-\eta)$, forced by the
+  drift terms $O(\gamma\sqrt{2+\gamma_t}/\sqrt\eps)$ and $O(\gamma/(\eps\eta))$;
+\item the near-boundary estimate of Lemma~\ref{lem:nearboundary}, used here as an
+  interface to the formalization.
+\end{itemize}
+
+\paragraph{Formalization artifacts.}
+\begin{itemize}
+\item the numerical constants $1024$, $768$, $1536$, $64$, $3/5$, $2/5$;
+\item the $N^{3/8}$ envelope for the absolute terms, used instead of the cleaner
+  $o(\sqrt N)$ absorption;
+\item the post-$K$ jump to $1/\eps_g$. Mathematically the induction stops at $K$;
+  the jump is only a device to keep the epoch statement uniform in $k$.
+\end{itemize}
+
+\section*{Note on formalization}
+\begingroup\raggedright
+
+The main argument above is formalized in Lean~4; the tape argument of Section~1 is
+expository and is not the route checked in Lean, where the same implication is formalized
+by a different route (survival probability plus a binomial tail). The correspondence
+confirming the typo is separate from the formal proof. The development is
+\texttt{sorry}-free and uses no axioms beyond Lean's standard foundational ones; its only
+external hypothesis is the matrix Freedman inequality of Theorem~\ref{thm:mf}. It is
+public at \url{https://github.com/dsillman2000/OffendedVoterModelConjectures},
+with the paper modules in \texttt{OffendedVoterModel/}\allowbreak\texttt{Proof/} and the
+reusable lemmas in \texttt{OffendedVoterModel/}\allowbreak\texttt{Foundations/};
+the inventory is:
+\begin{itemize}
+\item engine: Lean~4.36.0, mathlib revision \texttt{fc4f59e}, built with
+  \texttt{lake build OffendedVoterModel};
+\item exported theorems, in the namespace \texttt{OffendedVoterModel.Proof}:
+  \texttt{conj\_4\_1\_and\_4\_2\_of\_\allowbreak freedman},
+  \texttt{noDenseDisconnection\_\allowbreak of\_freedman}, and
+  \texttt{hMain\_\allowbreak of\_freedman} (schedule level);
+\item only hypothesis: \texttt{External.DiscreteMatrix\allowbreak FreedmanStatement},
+  stated in
+  \texttt{OffendedVoterModel/}\allowbreak\texttt{Proof/}\allowbreak\texttt{External/};
+  \texttt{\#print axioms} reports
+  \texttt{[propext, Classical.choice, Quot.sound]}. The exported result is an implication
+  from this hypothesis: assessing its application here requires checking that it matches
+  Theorem~\ref{thm:mf} and that the formal transition kernel and terminal events match
+  \cite{EHS26}. The axiom audit concerns the formal declarations; it does not by itself
+  establish those identifications.
+\end{itemize} The literature review and the
+iterative formalization were carried out with AI assistance: Gemini AI Chat and Academia
+Co-Scientist AI for the literature review, and Anomaly OpenCode (DeepSeek V4.1 Flash and
+Muse Ember 1.1) for the formalization, its review, and the preparation of this note. The
+mathematical content and its verification remain the responsibility of the author.
+\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem[Che52]{Che52}
+H.~Chernoff,
+\emph{A measure of asymptotic efficiency for tests of a hypothesis based on the sum of
+observations},
+Ann. Math. Statist. \textbf{23} (1952), 493--507.
+
+\bibitem[EHS26]{EHS26}
+R.~Eichhorn, F.~Hermann, and M.~Seiler,
+\emph{The offended voter model},
+Electron. J. Probab. \textbf{31} (2026), article no.~4, 1--28;
+\href{https://doi.org/10.1214/25-EJP1465}{doi:10.1214/25-EJP1465}.
+
+\bibitem[Fre75]{Fre75}
+D.~A.~Freedman,
+\emph{On tail probabilities for martingales},
+Ann. Probab. \textbf{3} (1975), 100--118.
+
+\bibitem[Tro11]{Tro11}
+J.~A.~Tropp,
+\emph{Freedman's inequality for matrix martingales},
+Electron. Commun. Probab. \textbf{16} (2011), 262--270;
+\href{https://doi.org/10.1214/ECP.v16-1624}{doi:10.1214/ECP.v16-1624}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{The explicit drift allowances}\label{app:drift}
+
+The tolerances $\Delta A$ and $\Delta d$ below are those used in the epoch bootstrap; they
+are assembled from the five tails of
+Table~\ref{tab:tails}. Write $L=L(N)$, $\gamma=\gamma_s(k)$ and
+$\gamma_t=\gamma_{t,s}(k)$, and let $t_\varphi,t_\mu,t_{\mu c},t_W$ be the thresholds
+of Table~\ref{tab:tails}. Then
+\begin{align*}
+  \Delta A&= \frac{12(1-q)}{q}+t_\varphi+2t_\mu \\
+  &\quad+\frac{16(1-q)L\,(\gamma+\gamma_t+N^{-1})}{N\eta(1-\eta)}
+   +\frac{16(1-q)L\,(1+\gamma_t)}{N^2\eta(1-\eta)} \\
+  &\quad+\frac{16(1-q)(1+\gamma_t)L}{\eps\eta(1-\eta)N^2}
+   +\frac{8(1-q)L}{N^2}
+   +\frac{16(1-q)(\gamma+N^{-1})L}{\eps\eta(1-\eta)N},
+\end{align*}
+and
+\begin{align*}
+  \Delta d&= \frac{4(1-q)}{q}+\frac{1-q}{q}\,t_{\mu c} \\
+  &\quad+\frac{8(1-q)\gamma_tL}{N\eta(1-\eta)}
+   +\frac{32(1-q)\left(2\gamma_t(2+\gamma_t)+\gamma\sqrt{2+\gamma_t}/\sqrt\eps\right)L}{\eps N\eta(1-\eta)} \\
+  &\quad+\frac{32(1-q)(2+\gamma_t)}{\eps q\eta(1-\eta)}
+   +\frac{512(1-q)(1+\gamma_t)L}{\eps N^2\eta(1-\eta)q}
+   +\frac{8(1-q)L\,t_W}{\eps N^2\eta(1-\eta)} \\
+  &\quad+\frac{8(1-q)(1+\gamma_t)L}{\eps\eta(1-\eta)N^2}
+   +\frac{4(1-q)L}{N^2}
+   +\frac{16(1-q)(\gamma+N^{-1})L}{N\eta(1-\eta)} .
+\end{align*}
+The $\gamma$- and $\gamma_t$-proportional terms are the ones estimated by
+$(3/5)B_k$ and $(1/4)B_k$ in Section~\ref{sec:schedule}; all remaining terms are
+$O(N^{3/8})$ and absorbed by the $2/5$ slack.
+
+\end{document}

@@ -7,9 +7,9 @@ A Lean 4 + mathlib formalization of a **conditional** proof of Conjectures 4.1 a
 > Electron. J. Probab. **31** (2026), article no. 4, 1–28, arXiv:2502.18619.
 
 The note this development accompanies is *Closing Conjectures 4.1 and 4.2 of The Offended
-Voter Model: a delta-note*. The development is written so that a reader of the paper can
-check it: every paper-level object below is named, and the two entry points are stated in
-the paper's terms.
+Voter Model: a delta-note*; its PDF is `paper/main.pdf` and its source `paper/main.tex`.
+The development is written so that a reader of the paper can check it: every paper-level
+object below is named, and the two entry points are stated in the paper's terms.
 
 ## Status, precisely
 
@@ -35,6 +35,9 @@ lake build
 
 The toolchain is pinned in `lean-toolchain` (Lean 4.36.0) and the mathlib revision in
 `lake-manifest.json`. Nothing outside mathlib is required.
+
+The note rebuilds with `make paper` (two LuaLaTeX passes; the class file and the Source
+Serif fonts it needs are in `paper/`). `make build` is `lake build`.
 
 ## Layout
 
