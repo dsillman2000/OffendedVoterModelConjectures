@@ -265,11 +265,14 @@ $\norm{X_k}\le R$. Then for every $t>0$ and $V>0$,
 
 We use the scalar case $d=1$ as Freedman's inequality~\cite{Fre75}, and the matrix case for the
 adjacency martingale. The kernel form used by the epoch bootstrap follows from
-Theorem~\ref{thm:mf} by the standard path-space construction (write the kernel chain as
-a martingale with respect to its natural filtration and apply the matrix inequality at
-the sequence of stopping times); we use this kernel form below. The derivation just
-described is part of the argument on paper; it is not formalized in Lean, where the
-kernel form is assumed directly as a hypothesis (see the Note on formalization).
+Theorem~\ref{thm:mf} by the standard path-space construction: on the finite path
+space the increment at step $n+1$ has conditional-square expectation equal to the
+kernel expectation, so the hypothesis is the predictable quadratic variation at
+time $L$; applying the one-sided form to the martingale and to its negative and
+taking the union bound gives the $2d$ norm bound, and $V=0$ follows by a limit.
+We use this kernel form below. The derivation just described is part of the
+argument on paper; it is not formalized in Lean, where the kernel form is assumed
+directly as a hypothesis (see the Note on formalization).
 We also use the multiplicative Chernoff bound~\cite{Che52} for the
 binomial distribution and the elementary estimate $1+x\le e^x$.
 
@@ -652,9 +655,16 @@ the inventory is:
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{conj\_4\_1\_and\_4\_2\_of\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{freedman},
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{noDenseDisconnection\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{of\_freedman}, and
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{hMain\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{of\_freedman} (schedule level);
-\item only hypothesis: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L52}{External.DiscreteMatrix}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L52}{FreedmanStatement},
+\item only hypothesis: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L60}{External.DiscreteMatrix}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L60}{FreedmanStatement},
   stated in
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{External/};
+  the measure-theoretic form of Theorem~\ref{thm:mf} is formalized in Google
+  DeepMind's \codelink{https://github.com/google-deepmind/formal-papers}{formal-papers}
+  repository (Apache-2.0, commit
+  \codelink{https://github.com/google-deepmind/formal-papers/commit/e40841e338ca701766205118b02a9f4339ceef94}{e40841e});
+  the two-sided norm form we assume is its corollary there. That development depends
+  on the TauCeti library and is not imported here, so the passage to the
+  finite-kernel statement remains on paper.
   \texttt{\#print axioms} reports
   \texttt{[propext, Classical.choice, Quot.sound]}. The exported result is an implication
   from this hypothesis: assessing its application here requires checking that it matches
