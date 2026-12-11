@@ -37,7 +37,7 @@ The toolchain is pinned in `lean-toolchain` (Lean 4.36.0) and the mathlib revisi
 `lake-manifest.json`. Nothing outside mathlib is required.
 
 The note rebuilds with `make paper` (two LuaLaTeX passes; the class file and the Source
-Serif fonts it needs are in `paper/`). `make build` is `lake build`.
+Serif and Roboto Mono fonts it needs are in `paper/`). `make build` is `lake build`.
 
 ## Layout
 
