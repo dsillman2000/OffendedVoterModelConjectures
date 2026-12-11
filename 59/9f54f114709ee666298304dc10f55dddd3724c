@@ -1,0 +1,29 @@
+OffendedVoterModel/Proof/Clock.lean
+  s_39040b841b1fae::t_763d9c3415cf3f 1176,1178,1183,1188,1190,1200,1225,1228,1233-1234,1251
+OffendedVoterModel/Proof/Conjectures.lean
+  s_39040b841b1fae::t_7ae42507fe4616 17-19
+OffendedVoterModel/Proof/Dynamics.lean
+  s_39040b841b1fae::t_22309ce7b4690a 436-443,446-447,449,466-469,471,473-474,477-478,480,500-501,503,529,532,535-537,547-548,551
+OffendedVoterModel/Proof/External/Matrix.lean
+  s_39040b841b1fae::t_2dd01579a1dc02 20,22-24,26-27,29-30,32-37,39-42,47-51
+OffendedVoterModel/Proof/PartialResults.lean
+  s_39040b841b1fae::t_f779ff05496b67 250-257,316-323,328,424,437,439-442,446,449,451-452
+OffendedVoterModel/Proof/State.lean
+  s_39040b841b1fae::t_e05739072927f2 37-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "599f54f114709ee666298304dc10f55dddd3724c",
+  "prompts": {},
+  "sessions": {
+    "s_39040b841b1fae": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d9a5c034dffeU1cFXtYT3DyHWY",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
