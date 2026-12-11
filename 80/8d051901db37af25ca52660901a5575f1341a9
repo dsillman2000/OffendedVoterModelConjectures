@@ -1,0 +1,227 @@
+.gitignore
+  s_39040b841b1fae::t_02230038fbafc9 1-2
+OffendedVoterModel/Foundations/FinGraph/Cut.lean
+  s_39040b841b1fae::t_609b328890957a 1-197
+OffendedVoterModel/Foundations/FinGraph/ErdosRenyi.lean
+  s_39040b841b1fae::t_fa8254dd23d727 1-407
+OffendedVoterModel/Foundations/FinGraph/MinDegree.lean
+  s_39040b841b1fae::t_38e8b686a4c2a9 1-37
+OffendedVoterModel/Foundations/Probability/Binomial.lean
+  s_39040b841b1fae::t_808e7dd71815ef 1-496
+OffendedVoterModel/Foundations/Probability/Expect.lean
+  s_39040b841b1fae::t_536c77bcc75de8 1-245
+OffendedVoterModel/Foundations/Probability/PMF.lean
+  s_39040b841b1fae::t_c8ebdeb3365b3a 1-346
+OffendedVoterModel/Foundations/Probability/PathPMF.lean
+  s_39040b841b1fae::t_19bc6bdd684434 1-90
+OffendedVoterModel/Foundations/Probability/StoppedKernel.lean
+  s_39040b841b1fae::t_ae25a8dc126ac7 1-359
+OffendedVoterModel/Foundations/RandomWalk/LazySSRW.lean
+  s_39040b841b1fae::t_650f5d4cc05a15 1-517
+OffendedVoterModel/Foundations/RandomWalk/Spectral.lean
+  s_39040b841b1fae::t_f9db3d760e11dc 1-679
+OffendedVoterModel/Foundations/RandomWalk/SpectralLimit.lean
+  s_39040b841b1fae::t_89ed5a290ffa78 1-744
+OffendedVoterModel/Proof/Clock.lean
+  s_39040b841b1fae::t_cf6e7ab4444c77 1-1399
+OffendedVoterModel/Proof/Conjectures.lean
+  s_39040b841b1fae::t_00bc8ecc4d562a 1-363
+OffendedVoterModel/Proof/Delayed.lean
+  s_39040b841b1fae::t_650931c293ca1b 1-769
+OffendedVoterModel/Proof/DeletionGraphCut.lean
+  s_39040b841b1fae::t_1f22f284404950 1-573
+OffendedVoterModel/Proof/DenseConsensus.lean
+  s_39040b841b1fae::t_7afb612b73756e 1-1165
+OffendedVoterModel/Proof/Dynamics.lean
+  s_39040b841b1fae::t_ea5de2c3e7ed97 1-890
+OffendedVoterModel/Proof/EpochBootstrap.lean
+  s_39040b841b1fae::t_3503ae475bba18 1-230
+OffendedVoterModel/Proof/EpochBootstrapDrift.lean
+  s_39040b841b1fae::t_03d739d336156d 1-163
+OffendedVoterModel/Proof/EpochConcGoodDrift.lean
+  s_39040b841b1fae::t_0d8e5ee8646384 1-85
+OffendedVoterModel/Proof/EpochConjecturesFinal.lean
+  s_39040b841b1fae::t_df177bf367f206 1-264
+OffendedVoterModel/Proof/EpochCut.lean
+  s_39040b841b1fae::t_f66bce210f3bd3 1-351
+OffendedVoterModel/Proof/EpochDegreeDecomp.lean
+  s_39040b841b1fae::t_3f2eded8602a72 1-381
+OffendedVoterModel/Proof/EpochDegreeDuhamel.lean
+  s_39040b841b1fae::t_6e4203d1a590e6 1-690
+OffendedVoterModel/Proof/EpochDegreeDuhamelBound.lean
+  s_39040b841b1fae::t_1577ffc09b82f9 1-597
+OffendedVoterModel/Proof/EpochDegreeDuhamelExp.lean
+  s_39040b841b1fae::t_5b4a78f764aed8 1-336
+OffendedVoterModel/Proof/EpochDegreeDuhamelTail.lean
+  s_39040b841b1fae::t_69816c8564b5b6 1-833
+OffendedVoterModel/Proof/EpochDegreeMuPhi.lean
+  s_39040b841b1fae::t_502b3a36b59b01 1-525
+OffendedVoterModel/Proof/EpochDegreeRowZ.lean
+  s_39040b841b1fae::t_93a6b0a419eb57 1-283
+OffendedVoterModel/Proof/EpochDegreeSharp.lean
+  s_39040b841b1fae::t_ae1605e655ed9e 1-702
+OffendedVoterModel/Proof/EpochDegreeSharp2.lean
+  s_39040b841b1fae::t_178786ac7c8ecd 1-1020
+OffendedVoterModel/Proof/EpochDegreeSharp3.lean
+  s_39040b841b1fae::t_b3478640c0df8e 1-950
+OffendedVoterModel/Proof/EpochDeterministic.lean
+  s_39040b841b1fae::t_516285c3e8fff0 1-103
+OffendedVoterModel/Proof/EpochDiscordantDecomp.lean
+  s_39040b841b1fae::t_abf4b1d2929231 1-54
+OffendedVoterModel/Proof/EpochDriftAssembly.lean
+  s_39040b841b1fae::t_f52ae0a4b6b833 1-965
+OffendedVoterModel/Proof/EpochDriftBoundary.lean
+  s_39040b841b1fae::t_2eb3c7e8c23556 1-44
+OffendedVoterModel/Proof/EpochDriftDecomp.lean
+  s_39040b841b1fae::t_6c9d52f5521d55 1-277
+OffendedVoterModel/Proof/EpochDriftEgoodSum.lean
+  s_39040b841b1fae::t_d555b564251e44 1-127
+OffendedVoterModel/Proof/EpochDriftMass.lean
+  s_39040b841b1fae::t_fdfeacfe6f47fc 1-123
+OffendedVoterModel/Proof/EpochDriftMassSharp.lean
+  s_39040b841b1fae::t_2af2a3f38404d5 1-261
+OffendedVoterModel/Proof/EpochDriftSharp.lean
+  s_39040b841b1fae::t_c908ab98dcbe28 1-228
+OffendedVoterModel/Proof/EpochDriftSum.lean
+  s_39040b841b1fae::t_0b4f00df2b7d6c 1-48
+OffendedVoterModel/Proof/EpochDuhamelUnion.lean
+  s_39040b841b1fae::t_657b222e6b3c31 1-97
+OffendedVoterModel/Proof/EpochFreedman.lean
+  s_39040b841b1fae::t_22489750ef2ab0 1-279
+OffendedVoterModel/Proof/EpochFreedmanPhi.lean
+  s_39040b841b1fae::t_a3dde9c71ee510 1-232
+OffendedVoterModel/Proof/EpochGatedBound.lean
+  s_39040b841b1fae::t_db1441d365c4c2 1-53
+OffendedVoterModel/Proof/EpochGatedDrift.lean
+  s_39040b841b1fae::t_ac08aa67ec0316 1-94
+OffendedVoterModel/Proof/EpochGenerator.lean
+  s_39040b841b1fae::t_03cefa53bb5216 1-210
+OffendedVoterModel/Proof/EpochGronwallBridge.lean
+  s_39040b841b1fae::t_fff17e484df853 1-90
+OffendedVoterModel/Proof/EpochIncrements.lean
+  s_39040b841b1fae::t_84b2de9d667393 1-471
+OffendedVoterModel/Proof/EpochInduction.lean
+  s_39040b841b1fae::t_4ff81eec46e6f0 1-929
+OffendedVoterModel/Proof/EpochInitial.lean
+  s_39040b841b1fae::t_0c993e4a849f98 1-120
+OffendedVoterModel/Proof/EpochJumpBounds.lean
+  s_39040b841b1fae::t_135383601ceacd 1-1738
+OffendedVoterModel/Proof/EpochLaplacian.lean
+  s_39040b841b1fae::t_1face6cb22fece 1-150
+OffendedVoterModel/Proof/EpochLoewner.lean
+  s_39040b841b1fae::t_7bf9a382550fb9 1-225
+OffendedVoterModel/Proof/EpochMartingaleVariance.lean
+  s_39040b841b1fae::t_8595cf8937eb27 1-94
+OffendedVoterModel/Proof/EpochMartingales.lean
+  s_39040b841b1fae::t_cb2d1c96c0c1b2 1-137
+OffendedVoterModel/Proof/EpochMuPhiCoord.lean
+  s_39040b841b1fae::t_c1693e8e63de4d 1-630
+OffendedVoterModel/Proof/EpochMuPhiCoordTail.lean
+  s_39040b841b1fae::t_62022864f96045 1-149
+OffendedVoterModel/Proof/EpochMuPhiGenerator.lean
+  s_39040b841b1fae::t_e93bb9da3a78e0 1-138
+OffendedVoterModel/Proof/EpochMuPhiMatrix.lean
+  s_39040b841b1fae::t_e0fc78d041dab0 1-511
+OffendedVoterModel/Proof/EpochMuPhiTelescoping.lean
+  s_39040b841b1fae::t_23332448cbf058 1-155
+OffendedVoterModel/Proof/EpochMuPhiVariance.lean
+  s_39040b841b1fae::t_b2a311c60bc8b9 1-262
+OffendedVoterModel/Proof/EpochMuStability.lean
+  s_39040b841b1fae::t_fe35c5b47bbfb3 1-280
+OffendedVoterModel/Proof/EpochNorms.lean
+  s_39040b841b1fae::t_dc252bf3aed13e 1-93
+OffendedVoterModel/Proof/EpochScaledJumps.lean
+  s_39040b841b1fae::t_c3f94b136f99cb 1-45
+OffendedVoterModel/Proof/EpochScaledVariance.lean
+  s_39040b841b1fae::t_d76b3d6b46c651 1-82
+OffendedVoterModel/Proof/EpochScaledVarianceQ.lean
+  s_39040b841b1fae::t_c49b968ae91df7 1-494
+OffendedVoterModel/Proof/EpochSchedule.lean
+  s_39040b841b1fae::t_ec76299df7bf3a 1-136
+OffendedVoterModel/Proof/EpochScheduleAbs.lean
+  s_39040b841b1fae::t_f1000ee12fdffa 1-406
+OffendedVoterModel/Proof/EpochScheduleAbsA.lean
+  s_39040b841b1fae::t_c52ffa47395eb3 1-542
+OffendedVoterModel/Proof/EpochScheduleArith.lean
+  s_39040b841b1fae::t_99f6bda93468e5 1-282
+OffendedVoterModel/Proof/EpochScheduleAsymptotics.lean
+  s_39040b841b1fae::t_7db8741f75aaea 1-273
+OffendedVoterModel/Proof/EpochScheduleDecay.lean
+  s_39040b841b1fae::t_0e014b380cc982 1-1648
+OffendedVoterModel/Proof/EpochScheduleDeltaD.lean
+  s_39040b841b1fae::t_aab3170e46be25 1-113
+OffendedVoterModel/Proof/EpochScheduleDrift.lean
+  s_39040b841b1fae::t_e1aa4b498e8b71 1-279
+OffendedVoterModel/Proof/EpochScheduleEnvelope.lean
+  s_39040b841b1fae::t_354882e8b2392f 1-394
+OffendedVoterModel/Proof/EpochScheduleFinal.lean
+  s_39040b841b1fae::t_d1bd00c45deeb0 1-563
+OffendedVoterModel/Proof/EpochScheduleHMain.lean
+  s_39040b841b1fae::t_5e85db5f998774 1-265
+OffendedVoterModel/Proof/EpochScheduleInstantiate.lean
+  s_39040b841b1fae::t_276cd9ad3ace6c 1-225
+OffendedVoterModel/Proof/EpochScheduleMain.lean
+  s_39040b841b1fae::t_68cce741dbe22b 1-352
+OffendedVoterModel/Proof/EpochSharp.lean
+  s_39040b841b1fae::t_6b667f6514a120 1-454
+OffendedVoterModel/Proof/EpochSixEvent.lean
+  s_39040b841b1fae::t_8a7adcdae811e8 1-43
+OffendedVoterModel/Proof/EpochStep.lean
+  s_39040b841b1fae::t_3e42e32f09f45c 1-88
+OffendedVoterModel/Proof/EpochStopped.lean
+  s_39040b841b1fae::t_b2be9ea07603d9 1-754
+OffendedVoterModel/Proof/EpochStructure.lean
+  s_39040b841b1fae::t_e3940643e3975d 1-313
+OffendedVoterModel/Proof/EpochTelescoping.lean
+  s_39040b841b1fae::t_c4949188a51140 1-157
+OffendedVoterModel/Proof/EpochVariance.lean
+  s_39040b841b1fae::t_9b95556d600a73 1-790
+OffendedVoterModel/Proof/EpochVarianceD.lean
+  s_39040b841b1fae::t_1eef8c60219e6d 1-554
+OffendedVoterModel/Proof/EpochVariation.lean
+  s_39040b841b1fae::t_15617a576ed076 1-120
+OffendedVoterModel/Proof/ErdosRenyiDegrees.lean
+  s_39040b841b1fae::t_64caab55dd34d3 1-128
+OffendedVoterModel/Proof/Events.lean
+  s_39040b841b1fae::t_995b5937656904 1-76
+OffendedVoterModel/Proof/External/Matrix.lean
+  s_39040b841b1fae::t_63506ad1fad18f 1-106
+OffendedVoterModel/Proof/MatrixL2.lean
+  s_39040b841b1fae::t_a68cbf796c89fa 1-94
+OffendedVoterModel/Proof/NearBoundary.lean
+  s_39040b841b1fae::t_be8a79fd5a81d3 1-115
+OffendedVoterModel/Proof/NearBoundaryExit.lean
+  s_39040b841b1fae::t_0014fd20a5a7c9 1-1634
+OffendedVoterModel/Proof/PartialResults.lean
+  s_39040b841b1fae::t_f3531f307220da 1-443
+OffendedVoterModel/Proof/Series.lean
+  s_39040b841b1fae::t_09465146a875cc 1-340
+OffendedVoterModel/Proof/Spectral.lean
+  s_39040b841b1fae::t_ede5b228d631c6 1-87
+OffendedVoterModel/Proof/SpinDrift.lean
+  s_39040b841b1fae::t_3ef4800d445f72 1-689
+OffendedVoterModel/Proof/SpinProduct.lean
+  s_39040b841b1fae::t_ce5ca12e1e926b 1-460
+OffendedVoterModel/Proof/State.lean
+  s_39040b841b1fae::t_3cdb691275d91e 1-377
+lake-manifest.json
+  s_39040b841b1fae::t_f1ff2739497703 1-96
+lean-toolchain
+  s_39040b841b1fae::t_6dea5398f6e87b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "808d051901db37af25ca52660901a5575f1341a9",
+  "prompts": {},
+  "sessions": {
+    "s_39040b841b1fae": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d9a5c034dffeU1cFXtYT3DyHWY",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
