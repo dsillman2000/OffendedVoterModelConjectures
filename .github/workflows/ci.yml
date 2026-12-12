@@ -10,7 +10,7 @@ jobs:
     name: Lean build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
 
   sim:
@@ -20,7 +20,7 @@ jobs:
       run:
         working-directory: sim
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: "1.97.1"
