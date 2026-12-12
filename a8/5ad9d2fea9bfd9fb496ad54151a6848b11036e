@@ -1,0 +1,19 @@
+paper/main.tex
+  s_ca1d58100e1260::t_6244167409734f 9,34,45,55-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a85ad9d2fea9bfd9fb496ad54151a6848b11036e",
+  "prompts": {},
+  "sessions": {
+    "s_ca1d58100e1260": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d9a5e5a7fffe7HfpN4AhnhkRXE",
+        "model": "muse-ember-1.1-free"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
