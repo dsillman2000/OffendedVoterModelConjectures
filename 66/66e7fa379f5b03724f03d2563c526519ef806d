@@ -1,0 +1,24 @@
+OffendedVoterModel/Foundations/RandomWalk/LazySSRW.lean
+  s_c26b00533108e0::t_a197406fd6760b 400
+OffendedVoterModel/Proof/EpochJumpBounds.lean
+  s_c26b00533108e0::t_97507d945d90a4 854
+  s_c26b00533108e0::t_3982f35d95d4f9 908
+OffendedVoterModel/Proof/EpochStopped.lean
+  s_c26b00533108e0::t_526d5fbcf70d5d 189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6666e7fa379f5b03724f03d2563c526519ef806d",
+  "prompts": {},
+  "sessions": {
+    "s_c26b00533108e0": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d95cb4f0effexaAQRVWBjAYovf",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
