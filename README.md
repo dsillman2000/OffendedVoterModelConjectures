@@ -6,8 +6,8 @@ A Lean 4 + mathlib formalization of a **conditional** proof of Conjectures 4.1 a
 > R. Eichhorn, F. Hermann, M. Seiler, *The offended voter model*,
 > Electron. J. Probab. **31** (2026), article no. 4, 1–28, arXiv:2502.18619.
 
-The note this development accompanies is *Closing Conjectures 4.1 and 4.2 of The Offended
-Voter Model: a delta-note*; its PDF is `paper/main.pdf` and its source `paper/main.tex`.
+The note this development accompanies is *Comment on closing Conjectures 4.1 and 4.2 of
+The Offended Voter Model*; its PDF is `paper/main.pdf` and its source `paper/main.tex`.
 The development is written so that a reader of the paper can check it: every paper-level
 object below is named, and the two entry points are stated in the paper's terms.
 
@@ -39,6 +39,29 @@ The toolchain is pinned in `lean-toolchain` (Lean 4.36.0) and the mathlib revisi
 The note rebuilds with `make paper` (two LuaLaTeX passes; the class file and the Source
 Serif and Roboto Mono fonts it needs are in `paper/`). `make build` is `lake build`.
 
+## Numerical check
+
+`sim/` is a Rust Monte Carlo transcription of the same transition kernel: complete graph
+`K_N`, `floor(N/2)` opinion-1 vertices, uniform discordant edge, `q/2` per endpoint update
+and `1-q` deletion, absorbed when no discordant edge remains. It reports `P(A_N)`, `P(B_N)`,
+`P(C_N)`, the bias `P(A_N) - S(x_q)` with a Wilson interval, and diagnostics on the final
+graph. It is a sanity check of the corrected limit, **not** part of the proof; the proof is
+the Lean development.
+
+```sh
+cd sim
+cargo test --release
+cargo run --release -- \
+  --ns 100,200 --qs 0.1,0.5 --trials 500 --seed 42 --codegree-max-n 0
+```
+
+Runs are deterministic: each trial seeds a `SmallRng` from `--seed`, `N`, `q` and the trial
+index, so the same command reproduces the same CSV and stdout table. `Cargo.lock` pins the
+dependencies, `rust-toolchain.toml` pins the compiler, and the CI job runs the tests plus
+the short sweep above, printing the tables to stdout. `sim/RESULTS.md` records the full
+sweeps, the exact small-`N` dynamic-programming checks, and the interpretation; the source
+is `sim/src/sim.rs`.
+
 ## Layout
 
 * `OffendedVoterModel/Foundations/` — reusable pieces that mention nothing from the paper:
@@ -47,6 +70,7 @@ Serif and Roboto Mono fonts it needs are in `paper/`). `make build` is `lake bui
 * `OffendedVoterModel/Proof/` — the paper layer: the states and terminal events, the
   chain and its clock, the epoch bootstrap with its drift and degree tails, the
   near-boundary estimate, and the assembly.
+* `sim/` — the Rust Monte Carlo sanity check described above; not part of the proof.
 
 ## Correspondence with the paper
 
@@ -69,6 +93,7 @@ Serif and Roboto Mono fonts it needs are in `paper/`). `make build` is `lake bui
 | final assembly / mass of a stopped kernel | `massOf_iterate_le_stopped` (`Foundations/Probability/StoppedKernel.lean`) |
 | the schedule and its envelope | `Proof/EpochScheduleHMain.lean`, `Proof/EpochSchedule*.lean` |
 | matrix Freedman inequality (input) | `External.DiscreteMatrixFreedmanStatement` (`Proof/External/Matrix.lean`) |
+| numerical check of corrected 4.2 | `sim/` (Rust; not part of the proof) |
 
 The two entry points are
 

@@ -68,7 +68,11 @@ $(j+1)^2$; the exact centered-walk result with these exponents is Spitzer's P5 o
 of~\cite{Spi64}, the source cited at \cite[equation~(3.1)]{EHS26}. At $q=1/2$ the difference is explicit:
 $b(1/2)\approx0.10795509$ while $S(1/2)\approx0.10797704$. This is a correction to the
 printed formula, not a counterexample to your intended conjecture: the proof uses $S$
-throughout, and $b$ is introduced only to identify the typo.
+throughout, and $b$ is introduced only to identify the typo. The corrected limit is also
+checked by simulation: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/sim/src/sim.rs}{sim/\allowbreak src/\allowbreak sim.rs}
+is a Rust Monte Carlo transcription of the transition kernel (deterministic seeds, exact
+small-$N$ checks, CI smoke sweep), consistent with the corrected value of $S$. It is a
+sanity check, not part of the proof.
 
 An \emph{epoch} below is one block of $L$ consecutive steps of the chain, with $L$ chosen
 later; the term is ours. The note is organized as a short paper so that each step can be

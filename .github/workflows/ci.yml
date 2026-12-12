@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean:
+    name: Lean build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+
+  sim:
+    name: Rust Monte Carlo check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sim
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.97.1"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "sim -> target"
+      - name: Unit and exact-DP tests
+        run: cargo test --release
+      - name: Deterministic smoke sweep
+        run: >-
+          cargo run --release --
+          --ns 100,200 --qs 0.1,0.5 --trials 500 --seed 42 --codegree-max-n 0

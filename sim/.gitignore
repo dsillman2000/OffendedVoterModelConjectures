@@ -1,0 +1,4 @@
+/target
+/results/*.csv
+!/results/all_runs.csv
+!/results/sweep.csv
