@@ -1,0 +1,19 @@
+paper/main.tex
+  s_ca1d58100e1260::t_c2507a775cd2ed 54-58,63-67,101-118,135-138,141-143,157-161,172-187,195-200,246-248,294-322,340,347-349,367-370,403-406,521-525,536-539,571,573,626-629,635-636,639-641,652,732-733,739-748,758-762,804-809
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6e767ac2325b4877ad00fbf74830e474e465fefc",
+  "prompts": {},
+  "sessions": {
+    "s_ca1d58100e1260": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d9a5e5a7fffe7HfpN4AhnhkRXE",
+        "model": "muse-ember-1.1-free"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
