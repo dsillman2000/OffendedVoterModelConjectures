@@ -851,7 +851,7 @@ theorem sum_incMuPhi_eq {N : ℕ} (q : ℝ) (L : ℕ) (i : Fin N) (ω : Fin (L +
             stateMeanSpin (ω n.castSucc) * statePhiVec (ω n.castSucc) i) + D n) := by
     intro n
     simp only [incMuPhi, D]
-    ring
+    ring_nf
   calc ∑ n : Fin L, incMuPhi q i (ω n.castSucc) (ω n.succ)
       = ∑ n : Fin L, scalarMatrix
           ((stateMeanSpin (ω n.succ) * statePhiVec (ω n.succ) i -
@@ -905,7 +905,7 @@ theorem sum_incRowZ_eq {N : ℕ} (q : ℝ) (L : ℕ) (a : Fin N → ℝ) (v : Fi
       scalarMatrix ((rowZ a v (ω n.succ) - rowZ a v (ω n.castSucc)) + D n) := by
     intro n
     simp only [incRowZ, D]
-    ring
+    ring_nf
   calc ∑ n : Fin L, incRowZ q a v (ω n.castSucc) (ω n.succ)
       = ∑ n : Fin L, scalarMatrix ((rowZ a v (ω n.succ) - rowZ a v (ω n.castSucc)) + D n) :=
         Finset.sum_congr rfl (fun n _ => hterm n)

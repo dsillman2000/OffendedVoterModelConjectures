@@ -186,7 +186,7 @@ theorem epochConcGood_of_stopped_incA_incDegH {N : ℕ} (q : ℝ) (hq0 : 0 ≤ q
     have hfamD : (fun s t => (fD t - fD s) + driftD s) = incDegH q v := by
       funext s t
       simp only [fD, driftD, incDegH, scalarMatrix_sub', scalarMatrix_add']
-      ring
+      ring_nf
     have htel := sum_stoppedIncrement_eq q hq0 hq1 fD driftD L s0 hsupp
     rw [hfamD] at htel
     have hrepr : fD (ω (Fin.last L)) - fD (ω 0) =

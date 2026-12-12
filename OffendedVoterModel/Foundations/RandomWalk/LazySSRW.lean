@@ -397,7 +397,7 @@ private theorem concaveSymm_step {M : ℕ} {α : ℝ} (h0 : 0 ≤ α) (h1 : α �
       rw [show 2 * M - y - 1 = 2 * M - (y + 1) by omega]
       rw [show 2 * M - y + 1 = 2 * M - (y - 1) by omega]
       rw [hs0, hs1, hs2]
-      ring
+      ring_nf
     · have h2 : ¬(0 < 2 * M - y ∧ 2 * M - y < 2 * M) := by omega
       simp only [h, h2, ↓reduceIte]
   concave y hy0 hyM := by
