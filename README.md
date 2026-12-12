@@ -90,3 +90,11 @@ its review took place. The literature review and the formalization were carried 
 AI assistance: Gemini and Academia Co-Scientist for the literature review, and Anomaly
 OpenCode (DeepSeek V4.1 Flash and Muse Ember 1.1) for the formalization and its review.
 The mathematical content and its verification remain the responsibility of the author.
+
+## License
+
+- Lean sources: Apache License 2.0 (`LICENSE`), matching mathlib so that either side can reuse the other.
+- Technical note (`paper/`): CC BY 4.0 (`paper/LICENSE`).
+- Bundled LaTeX packages and fonts keep their own licenses; see `THIRD-PARTY.md`.
+
+If you build on this, `CITATION.cff` gives the machine-readable citation, including the Eichhorn–Hermann–Seiler paper it formalizes.

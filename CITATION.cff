@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "OffendedVoterModelConjectures: Lean 4 formalization of a conditional proof of Conjectures 4.1 and 4.2 of The Offended Voter Model"
+type: software
+authors:
+  - family-names: Sillman
+    given-names: David
+    affiliation: Independent researcher
+    website: "https://www.dsillman.com"
+repository-code: "https://github.com/dsillman2000/OffendedVoterModelConjectures"
+license: Apache-2.0
+abstract: >-
+  A Lean 4 + mathlib formalization of a conditional proof of Conjectures 4.1 and
+  4.2 (with the corrected series) of Eichhorn, Hermann and Seiler, The offended
+  voter model, Electron. J. Probab. 31 (2026), article no. 4. The proof is
+  conditional on Tropp's matrix Freedman inequality, recorded as the Prop-valued
+  hypothesis External.DiscreteMatrixFreedmanStatement; the conjectures remain open
+  unconditionally.
+references:
+  - type: article
+    title: "The offended voter model"
+    authors:
+      - family-names: Eichhorn
+        given-names: R.
+      - family-names: Hermann
+        given-names: F.
+      - family-names: Seiler
+        given-names: M.
+    journal: Electronic Journal of Probability
+    volume: 31
+    year: 2026
+    doi: "10.1214/25-EJP1465"
+    arxiv: "2502.18619"
+    notes: "Article no. 4, pp. 1-28."
