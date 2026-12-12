@@ -75,7 +75,7 @@ later; the term is ours. The note is organized as a short paper so that each ste
 checked on its own: Section~\ref{sec:reduction} sets out the three ingredients of the
 argument, Section~\ref{sec:tools} collects the tail inequalities,
 Sections~\ref{sec:epoch} and~\ref{sec:schedule} contain the epoch bootstrap and the
-explicit schedule, and Section~\ref{sec:assembly} assembles the $\delta$'s.
+explicit schedule, and Section~\ref{sec:assembly} assembles the error terms.
 Appendix~\ref{app:drift} records the explicit drift tolerances, which are otherwise the
 least readable part of the argument.
 
@@ -238,8 +238,9 @@ stays computable: while the graph is close to $pJ$ with uniform degrees, the
 discordant-adjacency and degree identities of Section~\ref{sec:epoch} hold with remainder
 $O((\gamma+N^{-1})pN)$, small enough for the per-epoch budget to absorb. The new content
 of this note is the epoch bootstrap:
-started from a good graph and outside a stopping region (absorption, sparsity, a nearly
-unanimous population, or a good-graph failure), $L$ consecutive steps---an
+started from a good graph and outside the stopping region---absorption, sparsity
+$p<\eps$ (fewer than $\eps\binom N2$ edges), near boundary $z_{\min}\le\eta N$, or
+failure of $\mathrm{GoodGraph}$ at the outer envelope---$L$ consecutive steps---an
 \emph{epoch}---leave the good graph with small probability, with the explicit schedule of
 Section~\ref{sec:schedule}.
 
@@ -248,7 +249,7 @@ exit estimate. Its exact interface, as used below and as proved in the Lean deve
 is the following. We write $\PP_s$ for the law of the chain started from the state
 $s\in\mathcal P(\Lambda_N\cup\mathcal E_N)$ of \cite[Section~2]{EHS26}, $z_{\min}(s)$ for
 the minority opinion count and $p(s)=e(s)/\Binom{N}{2}$ for the edge
-density, with $e(s)$ the number of edges; a state lies near the consensus boundary when
+density, with $e(s)$ the number of edges; a state lies near the boundary when
 $z_{\min}(s)\le\eta N$, that is, when the minority opinion is held by at most $\eta N$
 participants.
 
@@ -303,7 +304,8 @@ terminal mass is the expectation over the time-$T_0$ chain of the terminal mass 
 reached state (harmonicity), and from every reached state dense disconnection forces one
 of four bad events.
 
-The minority count has nonincreasing expectation, so Markov at $H$ costs $2\sqrt{\eta}$.
+A step is \emph{live} if the chain has not yet stopped. The minority count has
+nonincreasing expectation, so Markov at $H$ costs $2\sqrt{\eta}$.
 With $\kappa=\eps/32$ the entropy potential $\Phi(z)=z\log(H/z)$, clamped at $0$ and $H$,
 starts at most $\frac12\eta\log(1/\eta)N$ and decreases by $q\kappa/(6N)$ per live step;
 $\Phi$ plus $(q\kappa/(6N))$ times the live-step count is a supermartingale, and optional
@@ -426,7 +428,7 @@ term is controlled through the one-step Duhamel decomposition of $W_v=(E_A\varph
 whose homogeneous part is bounded by $64(1+\gamma_t)$; the scalar process $\mu$ itself
 accounts for the $\mu$-stability tail.
 
-The gated drift control therefore has two explicit tolerances $\Delta A$ and $\Delta d$,
+The stopped drift control therefore has two explicit tolerances $\Delta A$ and $\Delta d$,
 obtained from five Freedman tails: the $\varphi\varphi^\top$ tail, the matrix
 $\mu\varphi$ tail, the coordinate $\mu\varphi$ tail, the $\mu$-stability tail, and the
 uniform Duhamel tail. The exact expressions are
@@ -520,18 +522,17 @@ $\mathrm{GoodGraph}_N(\gamma_s(k+1),\gamma_{t,s}(k+1))$ with probability at most
 $\mathrm{err}_A+\mathrm{err}_D+\mathrm{err}_{\rm drift}$.
 \end{proposition}
 
-Fix $k<K$, let $s_0$ be the state at the start of epoch $k$, $p_0=p(s_0)$, $p'$ the
-density after $L$ steps, $\delta_A=t_A+\Delta A$ and $\delta_d=t_D+\Delta d$. The proof
-is deterministic: the A, D and drift events are excluded with the above probabilities. On
-their complement, the assumed drift budgets feed the Gronwall step (gated by the relative
-density drop $p_0\le p'(1+\alpha)$), which gives
-$\gamma_s(k)p_0N+\delta_A\le\gamma_s(k)(1+\alpha)^2p'N$ and the analogous
-$d$-inequality, hence the target good graph.
+Fix $k<K$, let $s_0$ be the state at the start of epoch $k$, $p_0=p(s_0)$, and $p'$ the
+density after $L$ steps. The proof is deterministic: the A, D and drift events are
+excluded with the above probabilities. On their complement, the assumed drift budgets
+feed the Gronwall step (controlled by the relative density drop $p_0\le p'(1+\alpha)$),
+which gives $\gamma_s(k)p_0N+t_A+\Delta A\le\gamma_s(k)(1+\alpha)^2p'N$ and the
+analogous $d$-inequality, hence the target good graph.
 
 \section{The schedule and the Gronwall budget}\label{sec:schedule}
 
 A word on the constants before the formulas: the values below---the $1024$ in $\eps_g$, the
-$3/5+2/5$ split, the $N^{3/8}$ envelope for the absolute terms---are Lean bookkeeping,
+$3/5+2/5$ split, the $N^{3/8}$ bound for the absolute terms---are Lean bookkeeping,
 chosen so that every inequality is checkable with room to spare. None of them is sharp,
 and none affects the limit; what the argument uses is only that $\eps_g$ is a sufficiently
 small quantity depending on $q,\eps,\eta$, that the proportional and absolute parts fit
@@ -629,7 +630,7 @@ Let $T=K L$, the number of active steps in $K$ epochs, and let
 $\mathrm{err}=\mathrm{err}_A+\mathrm{err}_D+\mathrm{err}_{\rm drift}+3Ne^{-\eps N/32}$,
 the last term being the exponential error of Lemma~\ref{lem:nearboundary}. The stopping
 argument runs the stopped kernel, which freezes on the stopping region
-(absorption, sparsity, near boundary, or failure of the good graph). The mass of
+(absorption, sparsity, near boundary, or failure of $\mathrm{GoodGraph}$). The mass of
 $D_N(\eps)$ is then at most the sum of three terms. The first is the mass of paths that
 are outside the good graph at time $T$; the epoch bootstrap bounds it by $K\,\mathrm{err}$.
 The second is the mass of paths that are not stopped at all by time $T$: such a path is
@@ -721,7 +722,7 @@ Section~1 records the correction and its numerical size.
 \paragraph{Formalization artifacts.}
 \begin{itemize}
 \item the numerical constants $1024$, $768$, $1536$, $64$, $3/5$, $2/5$;
-\item the $N^{3/8}$ envelope for the absolute terms, used instead of the cleaner
+\item the $N^{3/8}$ bound for the absolute terms, used instead of the cleaner
   $o(\sqrt N)$ absorption;
 \item the post-$K$ jump to $1/\eps_g$. Mathematically the induction stops at $K$;
   the jump is only a device to keep the epoch statement uniform in $k$.
@@ -756,7 +757,7 @@ the inventory is:
 \item exported theorems, in the namespace \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof}{OffendedVoterModel.Proof}:
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{conj\_4\_1\_and\_4\_2\_of\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{freedman},
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{noDenseDisconnection\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{of\_freedman}, and
-  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{hMain\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{of\_freedman} (schedule level);
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{hMain\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{of\_freedman} (schedule instantiation);
 \item drift mapping: the $\Delta A$ and $\Delta d$ of Appendix~\ref{app:drift} are
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochScheduleDrift.lean\#L44}{schedDeltaA} and
   \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochScheduleDrift.lean\#L53}{schedDeltaD},
