@@ -143,6 +143,15 @@ Letting $\eps\downarrow0$ and using the continuity of $S$ gives Conjecture~4.1 a
 corrected Conjecture~4.2. The contribution of this note is the proof of
 $\mathrm{NDD}(q)$.
 
+The tape argument is the conceptual route we recommend to the authors. The Lean
+development checks the same implication by a more quantitative route, splitting
+$A_N\cup B_N$ into terminal dense disconnection plus a binomial lower tail for the number
+of deletions before time $N^2x$ and combining that with the survival lower bound of
+Theorem~3.1; the final limit step of the tape argument is also formalized in Lean. Both
+routes use the same terminal events and the same asymptotic theorem of~\cite{EHS26}, so no
+statement in this note depends on which of the two is used; see the Note on
+formalization.
+
 \begin{theorem}\label{thm:main}
 Assume Tropp's matrix Freedman inequality in the form stated in
 Section~\ref{sec:tools}. Then $\mathrm{NDD}(q)$ holds for every $q\in(0,1)$;
@@ -242,6 +251,25 @@ in
 \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{NearBoundary.lean}. In the
 final assembly this error term is absorbed into the error sequence $\mathrm{err}$ of
 the epoch bound.
+
+\paragraph{Proof route.}
+Run the chain from $s$ together with its surviving edge set, so that the second component
+evolves by deletions alone; stop when $z_{\min}=0$, when $z_{\min}$ reaches
+$H=\lfloor\sqrt{\eta}N\rfloor$, at absorption, or when the surviving edge set falls below
+the degree floor $(\eps/32)N$, and take $T=\lceil N^2/8\rceil$.
+Dense disconnection at time $T$ is then contained in four bad events. The minority count
+has nonincreasing expectation, so Markov at $H$ costs $2\sqrt{\eta}$. With
+$\kappa=\eps/32$ the entropy potential $\Phi(z)=z\log(H/z)$, clamped at $0$ and $H$,
+starts at most $\frac12\eta\log(1/\eta)N$ and decreases by $q\kappa/(6N)$ per live step,
+so the live mass at $T$ is at most $\frac{1536}{q\eps}\sqrt{\eta}$, using
+$\eta\log(1/\eta)\le2\sqrt{\eta}$ and $T\ge N^2/8$. On the deletion-only marginal the
+per-vertex binomial tails give the degree floor $\kappa N$ except on a set of mass
+$Ne^{-\eps N/32}$; and a disconnected terminal graph has some cut $S$ with
+$|S|\le N/2$, which the spectral estimate endows with at least $(\eps/8)N|S|$ initial
+edges, all of which must have been deleted, an event of mass at most
+$e^{-(\eps/32)N|S|}$ for each fixed $S$, hence at most $2Ne^{-\eps N/32}$ in total. The
+four terms sum to $C_b\sqrt{\eta}+3Ne^{-\eps N/32}$ with $C_b=2+1536/(q\eps)$; this is the
+entire content of the estimate, and the Lean proof carries out exactly these steps.
 
 \paragraph{Assembly.} Parts B and C control the two ways the argument can fail: the first
 exit from the good graph is handled by the epoch bootstrap, the near-boundary part by

@@ -361,4 +361,122 @@ theorem conj_4_1_and_4_2_of_noDenseDisconnection (q : ℝ) (hq0 : 0 < q) (hq1 : 
     simpa using hsub
   exact ⟨fun _ _ => hB_tendsto, fun _ _ => hA_tendsto⟩
 
+/-! ## The two routes from no dense disconnection
+
+The delta note's Section 1 derives Conjectures 4.1 and 4.2 (corrected) from
+`NoDenseDisconnection` through a tape coupling, and records the resulting sandwich for
+the terminal probabilities. The Lean development proves the *same implication* here by
+a different route: `probDisconnected_le_dense_add_binom_tail` bounds the disconnected
+event by terminal dense disconnection plus a binomial lower tail for deletions, and
+`theorem_3_1_all_N` supplies the survival lower bound, giving
+`conj_4_1_and_4_2_of_noDenseDisconnection` above.
+
+The tape coupling itself is not formalized. The theorem below records the limit step
+that the two routes share: if the three displayed inequalities of the Section-1 sandwich
+hold for every `ε ∈ (0,1)`, then both conjectures follow. This makes the expository route
+checkable in Lean modulo its one unformalized input, and shows that the conclusion proved
+by the formalized route is the same one the tape argument reaches.
+-/
+
+/-- **The Section-1 sandwich implies both conjectures.** This is the final step of the
+expository tape argument: squeeze the terminal probabilities between
+`S (q/(2(1-q)))` and `S ((1-ε) q/(2(1-q)))`, and let `ε ↓ 0` using continuity of `S`.
+The hypotheses are exactly the sandwich of the note; producing them from the tape is the
+part that remains on paper. -/
+theorem conj_4_1_and_4_2_of_sandwich (q : ℝ) (hq0 : 0 < q) (hq1 : q < 1)
+    (hsand : ∀ ε : ℝ, 0 < ε → ε < 1 →
+      S (q / (2 * (1 - q))) ≤
+        Filter.liminf (fun N : ℕ => probA N q hq0.le hq1.le) Filter.atTop ∧
+      Filter.limsup (fun N : ℕ => probA N q hq0.le hq1.le) Filter.atTop ≤
+        S ((1 - ε) * (q / (2 * (1 - q)))) ∧
+      Filter.limsup (fun N : ℕ => probB N q hq0.le hq1.le) Filter.atTop ≤
+        S ((1 - ε) * (q / (2 * (1 - q)))) - S (q / (2 * (1 - q)))) :
+    Conjecture_4_1 q ∧ Conjecture_4_2_corrected q := by
+  classical
+  set c : ℝ := q / (2 * (1 - q)) with hc
+  have hcpos : 0 < c := by positivity
+  have hcont : ContinuousAt S c := continuousOn_S.continuousAt (Ioi_mem_nhds hcpos)
+  -- Boundedness of the two probability sequences.
+  have hA_ge : IsBoundedUnder (· ≥ ·) Filter.atTop
+      (fun N : ℕ => probA N q hq0.le hq1.le) :=
+    isBoundedUnder_of ⟨0, fun N => probA_nonneg N q hq0.le hq1.le⟩
+  have hA_le : IsBoundedUnder (· ≤ ·) Filter.atTop
+      (fun N : ℕ => probA N q hq0.le hq1.le) :=
+    isBoundedUnder_of ⟨1, fun N => probA_le_one N q hq0 hq1⟩
+  have hB_ge : IsBoundedUnder (· ≥ ·) Filter.atTop
+      (fun N : ℕ => probB N q hq0.le hq1.le) :=
+    isBoundedUnder_of ⟨0, fun N => probB_nonneg N q hq0.le hq1.le⟩
+  have hB_le_one : ∀ N : ℕ, probB N q hq0.le hq1.le ≤ 1 := by
+    intro N
+    have hp := prob_partition (N := N) q hq0 hq1
+    have ha := probA_nonneg N q hq0.le hq1.le
+    have hc := probC_nonneg N q hq0.le hq1.le
+    linarith
+  have hB_le : IsBoundedUnder (· ≤ ·) Filter.atTop
+      (fun N : ℕ => probB N q hq0.le hq1.le) :=
+    isBoundedUnder_of ⟨1, hB_le_one⟩
+  -- `S ((1-ε)c)` is within `δ` of `S c` for small positive `ε`.
+  have hS_close : ∀ δ : ℝ, 0 < δ →
+      ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ S ((1 - ε) * c) < S c + δ := by
+    intro δ hδ
+    obtain ⟨δc, hδc, hδcS⟩ := Metric.continuousAt_iff.mp hcont (δ / 2) (by positivity)
+    refine ⟨min (1 / 2) (δc / (2 * c)),
+      lt_min (by norm_num) (by positivity),
+      lt_of_le_of_lt (min_le_left _ _) (by norm_num), ?_⟩
+    have hdist : dist ((1 - min (1 / 2) (δc / (2 * c))) * c) c < δc := by
+      have hε0 : 0 < min (1 / 2) (δc / (2 * c)) :=
+        lt_min (by norm_num) (by positivity)
+      have hε1 : min (1 / 2) (δc / (2 * c)) < 1 :=
+        lt_of_le_of_lt (min_le_left _ _) (by norm_num)
+      rw [Real.dist_eq]
+      have hdiff : (1 - min (1 / 2) (δc / (2 * c))) * c - c =
+          -(min (1 / 2) (δc / (2 * c)) * c) := by ring
+      rw [hdiff, abs_neg, abs_of_nonneg (by positivity)]
+      calc min (1 / 2) (δc / (2 * c)) * c ≤ (δc / (2 * c)) * c := by
+            gcongr
+            exact min_le_right _ _
+        _ = δc / 2 := by field_simp
+        _ < δc := by linarith
+    have hSd := hδcS hdist
+    rw [Real.dist_eq, abs_lt] at hSd
+    linarith
+  -- Sharp `limsup` bounds, by letting `ε ↓ 0`.
+  have hA_limsup_le : Filter.limsup (fun N : ℕ => probA N q hq0.le hq1.le) Filter.atTop ≤
+      S c := by
+    refine le_of_forall_pos_le_add fun δ hδ => ?_
+    obtain ⟨ε, hε0, hε1, hSε⟩ := hS_close δ hδ
+    have h := (hsand ε hε0 hε1).2.1
+    linarith
+  have hB_limsup_le : Filter.limsup (fun N : ℕ => probB N q hq0.le hq1.le) Filter.atTop ≤ 0 := by
+    refine le_of_forall_pos_le_add fun δ hδ => ?_
+    obtain ⟨ε, hε0, hε1, hSε⟩ := hS_close δ hδ
+    have h := (hsand ε hε0 hε1).2.2
+    linarith
+  -- `P(A_N) → S c`, squeezed between the `liminf` and `limsup` bounds.
+  have hA_tendsto : Filter.Tendsto (fun N : ℕ => probA N q hq0.le hq1.le)
+      Filter.atTop (nhds (S c)) := by
+    rw [Metric.tendsto_nhds]
+    intro δ hδ
+    have hlow : ∀ᶠ N : ℕ in Filter.atTop, S c - δ / 2 < probA N q hq0.le hq1.le :=
+      Filter.eventually_lt_of_lt_liminf (by linarith [(hsand (1 / 2) (by norm_num) (by norm_num)).1])
+        hA_ge
+    have hhigh : ∀ᶠ N : ℕ in Filter.atTop, probA N q hq0.le hq1.le ≤ S c + δ / 2 :=
+      (Filter.limsup_le_iff' hA_ge.isCoboundedUnder_le hA_le).mp hA_limsup_le (S c + δ / 2)
+        (by linarith)
+    filter_upwards [hlow, hhigh] with N h1 h2
+    rw [Real.dist_eq, abs_lt]
+    constructor <;> linarith
+  -- `P(B_N) → 0`, using `limsup P(B_N) ≤ 0` and nonnegativity.
+  have hB_tendsto : Filter.Tendsto (fun N : ℕ => probB N q hq0.le hq1.le)
+      Filter.atTop (nhds 0) := by
+    rw [Metric.tendsto_nhds]
+    intro δ hδ
+    have hhigh : ∀ᶠ N : ℕ in Filter.atTop, probB N q hq0.le hq1.le ≤ δ / 2 :=
+      (Filter.limsup_le_iff' hB_ge.isCoboundedUnder_le hB_le).mp hB_limsup_le (δ / 2)
+        (by linarith)
+    filter_upwards [hhigh] with N hN
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (probB_nonneg N q hq0.le hq1.le)]
+    linarith
+  exact ⟨fun _ _ => hB_tendsto, fun _ _ => hA_tendsto⟩
+
 end OffendedVoterModel.Proof
