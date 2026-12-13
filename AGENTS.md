@@ -2,9 +2,9 @@
 
 Lean 4.36 + mathlib formalization of a **conditional** proof of Conjectures 4.1 and 4.2
 (with the corrected odd-mode series) of Eichhorn–Hermann–Seiler, *The offended voter
-model* (EJP 31 (2026), article 4, arXiv:2502.18619). The write-up is the delta note in
-`paper/` (`main.tex`, `main.pdf`); `README.md` maps paper objects to Lean declarations
-and states the two entry points.
+model* (EJP 31 (2026), article 4, arXiv:2502.18619). The write-up is the comment on
+closing Conjectures 4.1 and 4.2 in `paper/` (`main.tex`, `main.pdf`); `README.md` maps
+paper objects to Lean declarations and states the two entry points.
 
 ## Status: the conjectures are open
 

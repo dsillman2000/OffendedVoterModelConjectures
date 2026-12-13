@@ -1,15 +1,9 @@
 module
 
-public import Mathlib.Probability.Kernel.Condexp
-public import Mathlib.Probability.Martingale.Basic
-public import Mathlib.Analysis.Convex.Integral
-public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-public import Mathlib.Analysis.Matrix.Order
 public import OffendedVoterModel.Proof.MatrixL2
 public import OffendedVoterModel.Foundations.Probability.PathPMF
 public import OffendedVoterModel.Foundations.Probability.Expect
 
-open MeasureTheory ProbabilityTheory
 open scoped Matrix.Norms.L2Operator BigOperators
 
 public section

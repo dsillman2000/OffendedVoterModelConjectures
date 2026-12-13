@@ -363,7 +363,7 @@ theorem conj_4_1_and_4_2_of_noDenseDisconnection (q : ℝ) (hq0 : 0 < q) (hq1 : 
 
 /-! ## The two routes from no dense disconnection
 
-The delta note's Section 1 derives Conjectures 4.1 and 4.2 (corrected) from
+The comment's Section 1 derives Conjectures 4.1 and 4.2 (corrected) from
 `NoDenseDisconnection` through a tape coupling, and records the resulting sandwich for
 the terminal probabilities. The Lean development proves the *same implication* here by
 a different route: `probDisconnected_le_dense_add_binom_tail` bounds the disconnected
