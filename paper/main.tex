@@ -46,30 +46,31 @@ It is a pleasure to send you this short comment on your paper \emph{The offended
 model}~\cite{EHS26}. I am sending it for your assessment of a proposed conditional proof of
 your Conjectures~4.1 and~4.2---of the reduction to no dense disconnection
 (Definition~\ref{def:ndd} below) and of the additional quantitative estimates---and,
-separately, for your advice on how best to record the typographical correction you have
-confirmed in equation~(3.1) of~\cite{EHS26}. Subject to Tropp's matrix Freedman
+separately, for your advice on how best to record the typographical correction to
+equation~(3.1) we discussed earlier. Subject to Tropp's matrix Freedman
 inequality~\cite{Tro11} in the form stated in Section~\ref{sec:tools}, the note proves
 Conjecture~4.1 and Conjecture~4.2 with the intended odd-mode series~$S$. The additional
 contribution is quantitative control of the good-graph epoch, including the near-boundary
 estimate it feeds; the model, the terminal events and absorption are yours, while the
 good-graph, epoch and schedule terminology is ours, and the note is deliberately a
 comment rather than a full account.
-A reply of even a few lines confirming that $S$ is the intended series, and whether you
-are willing to publish an erratum to~(3.1), would be enough; a full reading of the Lean is
-not requested.
+A reply of even a few lines confirming that $S$ is the intended series, and whether the
+authors are willing to publish an erratum to~(3.1), would be enough; a full reading of the
+Lean is not requested.
 
 One clarification before we begin. The printed form of Conjecture~4.2 contains, through
-equation~(3.1), the exponent $(j+1)^2$. As you have kindly confirmed, this is a typo for
-the odd-mode exponent $(2j+1)^2$, and $S$ is the series you intended; all statements below
-refer to that corrected form. The correction is also forced by the eigen-expansion: the
-walk started at $\lfloor N/2\rfloor$ uses only the odd Dirichlet modes, so the coefficient
-$(-1)^j/(2j+1)$ must be paired with the odd eigenvalue exponent $(2j+1)^2$, not with
-$(j+1)^2$; the exact centered-walk result with these exponents is Spitzer's P5 on p.~244
-of~\cite{Spi64}, the source cited at \cite[equation~(3.1)]{EHS26}. At $q=1/2$ the difference is explicit:
+equation~(3.1), the exponent $(j+1)^2$. As noted in our earlier correspondence, this
+appears to be a typo for the odd-mode exponent $(2j+1)^2$, with $S$ the intended series;
+all statements below refer to that corrected form. The correction is also forced by the
+eigen-expansion: the walk started at $\lfloor N/2\rfloor$ uses only the odd Dirichlet modes,
+so the coefficient $(-1)^j/(2j+1)$ must be paired with the odd eigenvalue exponent
+$(2j+1)^2$, not with $(j+1)^2$; the exact centered-walk result with these exponents is
+Spitzer's P5 on p.~244 of~\cite{Spi76}, the source cited at
+\cite[equation~(3.1)]{EHS26}. At $q=1/2$ the difference is explicit:
 $b(1/2)\approx0.10795509$ while $S(1/2)\approx0.10797704$. This is a correction to the
 printed formula, not a counterexample to your intended conjecture: the proof uses $S$
 throughout, and $b$ is introduced only to identify the typo. The corrected limit is also
-checked by simulation: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/sim/src/sim.rs}{sim/\allowbreak src/\allowbreak sim.rs}
+checked by simulation: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/sim/src/sim.rs}{sim/\allowbreak src/\allowbreak sim.rs}
 is a Rust Monte Carlo transcription of the transition kernel (deterministic seeds, exact
 small-$N$ checks, CI smoke sweep), consistent with the corrected value of $S$. It is a
 sanity check, not part of the proof.
@@ -283,17 +284,17 @@ $\mathrm{NDD}$ argument. The formal proof combines an entropy potential with det
 deletion bridges and records the explicit value $C_b=2+1536/(q\eps)$, of which only the
 dependence $C_b=C_b(q,\eps)$ is used, together with the explicit error term above.
 The estimate is
-\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L1565}{nearBoundaryExitProp\_eventually}
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L1565}{nearBoundaryExitProp\_eventually}
 in
-\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundaryExit.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundaryExit.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundaryExit.lean}{NearBoundaryExit.lean}
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean}{NearBoundaryExit.lean}
 (exit chain with entropy potential, coupled to the deletion-only chain).
 The interface is
-\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean\#L224}{NearBoundaryExitProp} in
-\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochBootstrap.lean}{EpochBootstrap.lean}, and
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochBootstrap.lean\#L224}{NearBoundaryExitProp} in
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochBootstrap.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochBootstrap.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochBootstrap.lean}{EpochBootstrap.lean}, and
 the deterministic bridge is
-\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{nearBoundary\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{connected\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{of\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{deletions}
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{nearBoundary\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{connected\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{of\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundary.lean\#L93}{deletions}
 in
-\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/NearBoundary.lean}{NearBoundary.lean}. In the
+\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundary.lean}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundary.lean}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundary.lean}{NearBoundary.lean}. In the
 final assembly this error term is absorbed into the error sequence $\mathrm{err}$ of
 the epoch bound.
 
@@ -461,7 +462,7 @@ $\mu\varphi$), and two are scalar bounds built on deterministic perturbation est
   +\mathrm{err}_{\rm stab}+\mathrm{err}_W .
 \]
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -706,7 +707,7 @@ Conjecture~4.1 and the corrected Conjecture~4.2. The printed $(j+1)^2$ form is n
 Section~1 records the correction and its numerical size.
 \end{proof}
 
-\section{Remarks on what is essential and what is not}\label{sec:remarks}
+\section{Remarks on what is essential and what is not}
 
 \paragraph{Essential ideas.}
 \begin{itemize}
@@ -737,8 +738,8 @@ Section~1 records the correction and its numerical size.
 
 The main argument above is formalized in Lean~4; the tape argument of Section~1 is
 expository and is not the route checked in Lean, where the same conclusion is reached by
-a different route (survival probability plus a binomial tail). The correspondence
-confirming the typo is separate from the formal proof. The development is
+a different route (survival probability plus a binomial tail). The earlier correspondence
+on the typo is separate from the formal proof. The development is
 \texttt{sorry}-free and uses no axioms beyond Lean's standard foundational ones; its only
 external hypothesis is the matrix Freedman inequality of Theorem~\ref{thm:mf}. The
 Lean chain starts from one fixed balanced labelling; invariance of the event
@@ -752,24 +753,24 @@ $\tau_{\rm abs}$, so $Z^N_\infty=Z^N_{\tau_{\rm abs}}$ and $G^N_\infty$ is the g
 absorption; the Lean terminal events are defined at absorption and coincide with
 Definition~2.1. It is
 public at \url{https://github.com/dsillman2000/OffendedVoterModelConjectures}, pinned at
-commit \texttt{4a9fcf0}; line anchors below refer to that commit. The paper modules are in \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof}{Proof/} and the
-reusable lemmas in \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Foundations}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Foundations}{Foundations/};
+tag \texttt{ehs-comment-2026-12}; line anchors below refer to that tag. The paper modules are in \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/ehs-comment-2026-12/OffendedVoterModel/Proof}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/ehs-comment-2026-12/OffendedVoterModel/Proof}{Proof/} and the
+reusable lemmas in \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/ehs-comment-2026-12/OffendedVoterModel/Foundations}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/ehs-comment-2026-12/OffendedVoterModel/Foundations}{Foundations/};
 the inventory is:
 \begin{itemize}
 \item engine: Lean~4.36.0, mathlib revision \texttt{fc4f59e}, built with
   \texttt{lake build OffendedVoterModel};
-\item exported theorems, in the namespace \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof}{OffendedVoterModel.Proof}:
-  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{conj\_4\_1\_and\_4\_2\_of\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{freedman},
-  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{noDenseDisconnection\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{of\_freedman}, and
-  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{hMain\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{of\_freedman} (schedule instantiation);
+\item exported theorems, in the namespace \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/ehs-comment-2026-12/OffendedVoterModel/Proof}{OffendedVoterModel.Proof}:
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{conj\_4\_1\_and\_4\_2\_of\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L258}{freedman},
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{noDenseDisconnection\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{of\_freedman}, and
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{hMain\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{of\_freedman} (schedule instantiation);
 \item drift mapping: the $\Delta A$ and $\Delta d$ of Appendix~\ref{app:drift} are
-  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochScheduleDrift.lean\#L44}{schedDeltaA} and
-  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochScheduleDrift.lean\#L53}{schedDeltaD},
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochScheduleDrift.lean\#L44}{schedDeltaA} and
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochScheduleDrift.lean\#L53}{schedDeltaD},
   and the five tails of Table~\ref{tab:tails} assemble into
-  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/EpochDriftMassSharp.lean\#L69}{mass\_badDrift\_le};
-\item only hypothesis: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L60}{External.DiscreteMatrix}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/main/OffendedVoterModel/Proof/External/Matrix.lean\#L60}{FreedmanStatement},
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochDriftMassSharp.lean\#L69}{mass\_badDrift\_le};
+\item only hypothesis: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/External/Matrix.lean\#L54}{External.DiscreteMatrix}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/External/Matrix.lean\#L54}{FreedmanStatement},
   stated in
-  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/main/OffendedVoterModel/Proof/External}{External/};
+  \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/ehs-comment-2026-12/OffendedVoterModel/Proof/External}{OffendedVoterModel/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/ehs-comment-2026-12/OffendedVoterModel/Proof/External}{Proof/}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/tree/ehs-comment-2026-12/OffendedVoterModel/Proof/External}{External/};
   the measure-theoretic form of Theorem~\ref{thm:mf} is formalized in Google
   DeepMind's \codelink{https://github.com/google-deepmind/formal-papers}{formal-papers}
   repository (Apache-2.0, commit
@@ -808,11 +809,11 @@ D.~A.~Freedman,
 \emph{On tail probabilities for martingales},
 Ann. Probab. \textbf{3} (1975), 100--118.
 
-\bibitem[Spi64]{Spi64}
+\bibitem[Spi76]{Spi76}
 F.~Spitzer,
 \emph{Principles of random walk}, second ed.,
 Graduate Texts in Mathematics, vol.~34,
-Springer-Verlag, New York-Heidelberg, 1964.
+Springer-Verlag, New York-Heidelberg, 1976.
 
 \bibitem[Tro11]{Tro11}
 J.~A.~Tropp,

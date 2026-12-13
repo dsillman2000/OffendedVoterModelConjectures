@@ -1,10 +1,20 @@
-# Empirical stress test of Conjectures 4.1 and 4.2
+# Monte Carlo stress test of Conjectures 4.1 and 4.2
 
-Model and events transcribed from the Lean formalization (`OffendedVoterModel/Proof/`): complete
-graph `K_N`, `floor(N/2)` opinion-1 vertices, uniform discordant edge, `q/2` each endpoint
-adopts the other opinion, `1-q` deletion, absorbed when no discordant edge remains.
-`S(x) = (4/pi) sum_j (-1)^j/(2j+1) exp(-(pi^2/2)(2j+1)^2 x)`, compared at
-`x_q = q/(2(1-q))`.
+Empirical sanity check of the corrected asymptotic predictions in the Lean formalization
+(`OffendedVoterModel/Proof/`). It is **not** part of the proof: the proof is the Lean
+development, and the only external input there is the matrix Freedman hypothesis recorded
+in `Proof/External/Matrix.lean`.
+
+## Model
+
+Model and events transcribed from the Lean formalization (`OffendedVoterModel/Proof/`):
+complete graph `K_N`, `floor(N/2)` opinion-1 vertices, uniform discordant edge, `q/2` each
+endpoint adopts the other opinion, `1-q` deletion, absorbed when no discordant edge remains.
+The corrected series is
+
+`S(x) = (4/pi) sum_j (-1)^j/(2j+1) exp(-(pi^2/2)(2j+1)^2 x)`,
+
+compared at `x_q = q/(2(1-q))`.
 
 ## Exact small-N reference (`--exact 4,6`)
 
@@ -32,8 +42,8 @@ at `q = 0.5` agree with the exact DP within 3 standard errors.
 interval. `cut@75%` is the discordant-edge count at 75% deletions divided by its
 expectation for a uniform random surviving graph with the same edge density and opinion
 balance (values near 1 mean the surviving graph is ER-like). The `trials reaching 75%`
-column is essential: at large `q` almost no trajectory reaches 75% deletions, so the
-checkpoint is heavily selected.
+column matters: at large `q` almost no trajectory reaches 75% deletions, so the checkpoint
+is heavily selected.
 
 | N | q | S(x_q) | P(A_N) | P(A_N)-S [95% CI] | P(B_N) | P(C_N) | mean \|E∞\|/C(N,2) | p99 \|E∞\|/C(N,2) | cut@75% | trials reaching 75% | trials |
 |---:|---:|---:|---:|:---|---:|---:|---:|---:|---:|---:|---:|
@@ -62,7 +72,7 @@ checkpoint is heavily selected.
 | 800 | 0.75 | 0.00078 | 0 | -0.0008 [-0.0008, +0.0242] | 0 | 1.0000 | — | — | 0.994 | 0.007 | 150 |
 | 800 | 0.9 | 0.00000 | 0 | -0.0000 [-0.0000, +0.0250] | 0 | 1.0000 | — | — | — | 0.000 | 150 |
 
-## Tail of the surviving graph at segregation (`q = 0.05`)
+## Surviving graph at segregation (`q = 0.05`)
 
 `|E∞|/M` on `A_N`, with the fraction of `A_N` trials above the thresholds used by the
 no-dense-disconnection reduction.
@@ -75,51 +85,77 @@ no-dense-disconnection reduction.
 | 800 | 5000 | 0.0262 | 0.0465 | 0.0851 | 0.3778 | 0.042 | 1.000 | 1.000 | 0.933 |
 | 1600 | 500 | 0.0138 | 0.0239 | 0.0462 | 0.1694 | 0.008 | 0.786 | 1.000 | 0.968 |
 
-## Corrected findings after auditing `cut@75%`
+## Findings
 
-* **The cut formula is correct.** `expected = p * zMin*(N-zMin)` with `p = |E|/C(N,2)`;
-  this equals `|E| * z(N-z)/C(N,2)`, the correct uniform-graph expectation. A unit test
-  now checks it against random graphs. There is no factor-of-2 error.
-* **The earlier "cut ratio ~0.3" was a reporting bug, not physics.** The CSV header was
-  missing the `seconds` column, shifting labels by one; the 0.3 values were
-  **max-degree fractions**. With the header fixed, the true cut ratio at 75% deletions is
+* **The cut ratio is computed correctly.** `expected = p * zMin*(N-zMin)` with
+  `p = |E|/C(N,2)`, i.e. `|E| * z(N-z)/C(N,2)`, the uniform-graph expectation. A unit test
+  checks it against random graphs.
+* **The surviving graph at 75% deletions is close to ER-like.** The cut ratio is
   `0.40, 0.70, 0.86, 0.93, 0.97` at `N = 100, 200, 400, 800, 1600` (`q = 0.05`), and
-  `0.93-0.99` at `N = 800` across `q`. The surviving graph at 75% deletions is therefore
-  **close to ER-like for large `N`**, not strongly homophilic; the graph fissions late,
-  near ~99% deletion, not early.
+  `0.93-0.99` at `N = 800` across `q`. The graph fissions late, near ~99% deletion, not
+  early.
 * **The degree range at 75% is moderate.** The max-degree fraction is 0.30-0.42 and
-  decreases with `N`; this was the quantity that had been misread as the cut ratio.
-* **The final `A_N` components are sparse, not dense.** `N * mean(|E∞|/M)` is roughly
-  constant: about 18-22 at `q = 0.05` and 4-4.5 at `q = 0.5`. The two final components
-  have average degree `O(1)` (tens), so `|E∞| = O(N) = o(N^2)`.
+  decreases with `N`.
+* **The final `A_N` components are sparse.** `N * mean(|E∞|/M)` is roughly constant:
+  about 18-22 at `q = 0.05` and 4-4.5 at `q = 0.5`. The two final components have average
+  degree `O(1)` (tens), so `|E∞| = O(N) = o(N^2)`.
 * **The tail is still heavy at accessible `N`.** For `q = 0.05`, the fraction of `A_N`
   trials with `|E∞| >= 0.05 M` falls `1.00, 1.00, 0.31, 0.04, 0.008` at
-  `N = 100, 200, 400, 800, 1600`, consistent with `P(D_eps) -> 0` for fixed `eps`. But for
-  `eps = 0.01` the fraction is still 0.79 at `N = 1600` (the mean there is 1.38%), so the
+  `N = 100, 200, 400, 800, 1600`, consistent with `P(D_eps) -> 0` for fixed `eps`. For
+  `eps = 0.01` the fraction is still 0.79 at `N = 1600` (mean 1.38%), so the
   no-dense-disconnection hypothesis is asymptotic, not yet operative at this size.
 
-## Conjecture verdict
+## Empirical reading of the conjectures
 
-* **4.1 (`P(B_N) -> 0`):** supported; 3 events in ~113 000 trials (`P(B_N) <= 5e-4`).
-  Connected consensus is the generic consensus outcome.
-* **4.2:** the lower bound is not tight at accessible `N`; `P(A_N)-S(x_q)` is positive
-  everywhere. It decays with `N` at `q = 0.1` (`+0.067, +0.059, +0.046, +0.028, +0.006`
-  for `N = 100...1600`) and roughly at `q = 0.25, 0.5`, but it is pinned near its maximal
-  value `1-S = 0.0041` at `q = 0.05` through `N = 1600`. The data are consistent with a
-  slow positive correction (the edge budget lost to the `O(1/N)` disconnection threshold,
+* **4.1 (`P(B_N) -> 0`):** supported. Connected consensus is the generic consensus
+  outcome; three `B_N` events occurred in roughly `1.1 x 10^5` trials across the runs
+  (`P(B_N) <= 5 x 10^-4`).
+* **4.2 (corrected):** the lower bound is not tight at accessible `N`; `P(A_N)-S(x_q)` is
+  positive. It decays with `N` at `q = 0.1` (`+0.067, +0.059, +0.046, +0.028, +0.006`
+  for `N = 100...1600`) and roughly at `q = 0.25, 0.5`, but stays near its maximal value
+  `1-S = 0.0041` at `q = 0.05` through `N = 1600`. The data are consistent with a slow
+  positive correction (the edge budget lost to the `O(1/N)` disconnection threshold,
   exponentially amplified in the hitting probability), not with a counterexample.
 
-## On the no-dense-disconnection reduction
+## Relation to the Lean proof
 
-The reduction is a sound strategy and the data support its key hypothesis
-(`|E∞|/M = O(1/N)`). But it is **not** a consequence of the existing Lean lemmas:
-`coupled_notAbsorbed_le_survProb` and `probA_ge_survProb_sub_binom` are the one-sided
-(lower-bound) coupling. The matching upper bound needs a new delayed-absorption argument:
-`(A_N ∪ B_N) ∩ {|E∞| < eps M}` implies absorption after the `(1-eps)M`-th deletion, and
-the walk is a lazy SSRW independent of the deletion clock, so
-`P(A_N ∪ B_N) <= P(binomial upper tail at n0) + survProb n0 -> S((1-eps)x_q)`. This
-requires a negative-binomial/binomial upper-tail lemma and an event-inclusion argument in
-the coupled chain; it is a focused formalization project, not a drop-in edit.
+The reduction used here is formalized: `conj_4_1_and_4_2_of_noDenseDisconnection`
+(`Proof/Conjectures.lean`) derives both conjectures from `NoDenseDisconnection`, and
+`conj_4_1_and_4_2_of_freedman` (`Proof/EpochConjecturesFinal.lean`) closes the chain from
+the explicit matrix Freedman hypothesis `External.DiscreteMatrixFreedmanStatement`. The
+simulation tests the asymptotic hypothesis `|E∞|/M = O(1/N)` and the corrected series; it
+does not verify the Lean proof or the external input.
+
+## Codegree diagnostics
+
+Normalized codegrees `codeg(u,v) / ((N-2)p^2)` at 50/75/90% deletions, split by
+same/opposite opinion, plus the degree envelope and `n_reached_90`. The simulator records
+these from a bitset adjacency matrix at each checkpoint, together with the number of
+connected components and the fraction of pairs with zero common neighbors.
+
+At 50% and 75% deletions the normalized codegrees are tight and same/opposite means agree
+to within a few percent. At 90% (`p = 0.1`) the extremes widen, but the bulk concentrates
+as `N` grows. For `q = 0.05`, 90% deletions:
+
+| N | reached (of trials) | codeg min mean [global] | codeg max mean [global] | same / opp mean | zero% mean / p95 / max | connected |
+|---:|---:|:---|:---|---:|---:|---:|
+| 200 | 1405/2000 | 0.000 [0.000] | 11.55 [18.69] | 1.941 / 0.321 | — | — |
+| 400 | 1945/2000 | 0.000 [0.000] | 7.00 [12.31] | 1.340 / 0.761 | — | — |
+| 800 | 200/200 | 0.000 [0.000] | 4.41 [8.02] | 1.120 / 0.923 | — | — |
+| 1600 | 100/100 | 0.023 [0.000] | 3.11 [5.07] | 1.045 / 0.978 | 1.78 / 4.91 / 62.3 | 100% |
+| 3200 | 60/60 | 0.155 [0.000] | 2.41 [3.47] | 1.020 / 0.992 | 1.47e-5 / 0 / 5.67e-4 | 100% |
+
+The `N = 1600` row has one outlier: one of 100 trials has 62.3% zero-codegree pairs, i.e.
+two dense opinion communities joined sparsely. That trial stays connected at every
+checkpoint, and its terminal graph is sparse. At `N = 3200` the largest zero-codegree
+fraction in 60 trials is 5.67e-4, three orders of magnitude smaller, and every graph is
+connected. The same/opposite asymmetry at 90% decays monotonically: `1.94/0.32`
+(`N = 200`), `1.34/0.76` (400), `1.12/0.92` (800), `1.05/0.98` (1600), `1.02/0.99` (3200).
+
+The global `min = 0` is the finite-`N` tail of community fission / Poisson shot noise,
+concentrated on cross-community pairs and decaying rapidly with `N`. This points to a
+high-probability codegree or operator-norm invariant, not a deterministic all-pairs
+invariant. The `N = 1600` outlier is the main caveat.
 
 ## Reproduction
 
@@ -132,46 +168,6 @@ cargo run --release -- \
 cargo run --release -- \
   --ns 100,200,400,800 --qs 0.05 --trials 20000 \
   --large-n-threshold 800 --trials-large 5000 --seed 42 --csv results/q05_highstat.csv
-```
-
-## Codegree diagnostics (2026-12-07)
-
-The adversarial audit asked for normalized codegrees `codeg(u,v) / ((N-2)p^2)` at
-50/75/90% deletions, split by same/opposite opinion, plus the degree envelope and
-`n_reached_90`. The simulator now records these from a bitset adjacency matrix at each
-checkpoint, together with the number of connected components and the fraction of pairs
-with zero common neighbors. All 17 tests pass.
-
-At 50% and 75% deletions the normalized codegrees are tight and same/opposite means
-agree to within a few percent. At 90% (`p = 0.1`) the extremes widen, but the bulk
-concentrates as `N` grows. For `q = 0.05`, 90% deletions:
-
-| N | reached (of trials) | codeg min mean [global] | codeg max mean [global] | same / opp mean | zero% mean / p95 / max | connected |
-|---:|---:|:---|:---|---:|---:|---:|
-| 200 | 1405/2000 | 0.000 [0.000] | 11.55 [18.69] | 1.941 / 0.321 | — | — |
-| 400 | 1945/2000 | 0.000 [0.000] | 7.00 [12.31] | 1.340 / 0.761 | — | — |
-| 800 | 200/200 | 0.000 [0.000] | 4.41 [8.02] | 1.120 / 0.923 | — | — |
-| 1600 | 100/100 | 0.023 [0.000] | 3.11 [5.07] | 1.045 / 0.978 | 1.78 / 4.91 / 62.3 | 100% |
-| 3200 | 60/60 | 0.155 [0.000] | 2.41 [3.47] | 1.020 / 0.992 | 1.47e-5 / 0 / 5.67e-4 | 100% |
-
-The N=1600 row hides a real outlier: one of the 100 trials has 62.3% zero-codegree
-pairs, i.e. two dense opinion communities joined sparsely. That trial is still
-connected at every checkpoint, and its terminal graph is sparse. At N=3200 the largest
-zero-codegree fraction in 60 trials is 5.67e-4, three orders of magnitude smaller, and
-every graph is connected. The same/opposite asymmetry at 90% decays monotonically:
-`1.94/0.32` (N=200), `1.34/0.76` (400), `1.12/0.92` (800), `1.05/0.98` (1600),
-`1.02/0.99` (3200).
-
-Interpretation: the global `min = 0` is not a failure of connectivity; it is the
-finite-N tail of community fission / Poisson shot noise, which is concentrated on
-cross-community pairs and decays rapidly with `N`. For the proof this suggests a
-high-probability codegree or operator-norm invariant, not a deterministic all-pairs
-invariant. Gemini's review of the first table agreed that the `min=0` was not fatal and
-recommended the N=3200 check; the 62% N=1600 outlier is the main caveat.
-
-Run commands:
-
-```bash
 cargo run --release -- --ns 1600 --qs 0.05 --trials 100 \
   --seed 42 --csv results/codegree_n1600_zero.csv
 cargo run --release -- --ns 3200 --qs 0.05 --trials 60 \
