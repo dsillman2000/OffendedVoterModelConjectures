@@ -27,7 +27,8 @@ and states the two entry points.
 - `lake exe cache get && make build` → `lake build`; must be warning-free and `sorry`-free.
 - `make paper` → two LuaLaTeX passes over `paper/main.tex`. The class file, `lualatex-math`,
   and the Source Serif / Roboto Mono fonts are vendored in `paper/`; no TeX installation
-  beyond LuaLaTeX is needed. Keep the PDF local; CI does not build or publish it.
+  beyond LuaLaTeX is needed. `paper/main.pdf` is tracked: rebuild and commit it with any
+  source change. CI does not build or publish the PDF.
 - `cd sim && cargo test --release` → Monte Carlo unit tests and exact small-`N` DP checks.
 - Deterministic sanity sweep (reproduces the same CSV and tables every run):
   `cd sim && cargo run --release -- --ns 100,200 --qs 0.1,0.5 --trials 500 --seed 42 --codegree-max-n 0`
