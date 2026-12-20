@@ -44,13 +44,12 @@
 
 \vspace{0.4em}
 \textbf{Purpose.} Thank you for your paper \emph{The offended voter model}~\cite{EHS26}; I
-hope this short note is useful to you. I am sharing a proposed conditional proof of your
-Conjectures~4.1 and~4.2 (EHS numbering)---of the reduction to no dense disconnection
-(this note's Definition~\ref{def:ndd}) and of the additional quantitative
-estimates---and, separately, a suggestion for recording the typographical correction to
-EHS equation~(3.1) discussed in our earlier correspondence. I have tried to follow your
-terminology for the model, terminal events and absorption, and to mark my auxiliary
-good-graph, epoch and schedule terminology as distinct.
+hope this short note is useful. I share a proposed conditional proof of your
+Conjectures~4.1 and~4.2 (EHS numbering)---the reduction to no dense disconnection
+(Definition~\ref{def:ndd}) and the additional quantitative estimates---and, separately,
+a suggestion for recording the correction to EHS equation~(3.1) from our earlier
+correspondence. I have tried to follow your terminology for the model, terminal events
+and absorption, marking my auxiliary good-graph, epoch and schedule terms as distinct.
 
 \textbf{Conditional claim.} Subject to Tropp's matrix Freedman
 inequality~\cite{Tro11} in the kernel form of Corollary~\ref{cor:kernel} (Section~\ref{sec:tools}),
@@ -65,32 +64,28 @@ I do not ask for a full reading of the Lean development.
 \textbf{Scope of Lean checking.} For ease of checking, Table~\ref{tab:status} summarizes
 what is proved on paper, what Lean checks, and the paper-only bridges.
 
-One clarification before we begin. The printed form of EHS Conjecture~4.2 contains,
-through EHS equation~(3.1), the exponent $(j+1)^2$. As discussed in our earlier
-correspondence, I propose that this is a typo for the odd-mode exponent $(2j+1)^2$,
-with $S$ the proposed intended series; all statements below refer to that proposed
-form, and I would be grateful for confirmation as above. The correction is also
-suggested by the eigen-expansion: the walk started at $\lfloor N/2\rfloor$ uses only the odd
-Dirichlet modes, so the coefficient $(-1)^j/(2j+1)$ pairs naturally with the odd
-eigenvalue exponent $(2j+1)^2$, not with $(j+1)^2$; the exact centered-walk result
-with these exponents is Spitzer's P5 on p.~244 of~\cite{Spi76}, the source cited at
-\cite[equation~(3.1)]{EHS26}. At $q=1/2$ the difference is explicit:
-$b(1/2)\approx0.10795509$ while $S(1/2)\approx0.10797704$. I intend this only as a
-proposed correction to the printed formula, not as a counterexample to the intended
-conjecture: the proof uses $S$ throughout, and $b$ is introduced only to identify the
-typo. As a sanity check only (not part of the proof), deterministic Monte Carlo (seed~42;
+One clarification. The printed EHS Conjecture~4.2 uses EHS equation~(3.1), hence the
+exponent $(j+1)^2$. As in our earlier correspondence, I propose that this is a typo for
+the odd-mode exponent $(2j+1)^2$, with $S$ the proposed intended series; all statements
+below use that proposed form, and I would be grateful for confirmation as above. The
+eigen-expansion supports the correction: the walk started at $\lfloor N/2\rfloor$ uses
+only the odd Dirichlet modes, so $(-1)^j/(2j+1)$ pairs naturally with $(2j+1)^2$, not
+$(j+1)^2$; the exact centered-walk result with these exponents is Spitzer's P5, p.~244
+of~\cite{Spi76}, cited at \cite[equation~(3.1)]{EHS26}. At $q=1/2$,
+$b(1/2)\approx0.10795509$ and $S(1/2)\approx0.10797704$. I intend this only as a
+proposed correction to the printed formula, not a counterexample to the intended
+conjecture: the proof uses $S$ throughout, and $b$ only identifies the typo. As a sanity
+check only (not part of the proof), deterministic Monte Carlo (seed~42;
 \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/sim/src/sim.rs}{sim.rs})
-at $N=200$, $q=1/2$, 1000 trials: $\PP_N(A_N)=0.127$ vs $S(1/2)=0.108$ ($+0.019$,
+at $N=200$, $q=1/2$, 1000 trials gives $\PP_N(A_N)=0.127$ vs $S(1/2)=0.108$ ($+0.019$,
 95\% Wilson $[-0.0002,0.0411]$).
 
-The note is organized so that each step can be checked on its own:
-Section~\ref{sec:reduction} sets out the three ingredients of the argument,
-Section~\ref{sec:tools} collects the tail inequalities,
-Sections~\ref{sec:epoch} and~\ref{sec:schedule} contain the epoch bootstrap and the
-explicit schedule, and Section~\ref{sec:assembly} assembles the error terms.
-Appendix~\ref{app:drift} records the explicit drift tolerances, which are otherwise the
-most bookkeeping-heavy part of the argument. Table~\ref{tab:status} is the map for
-checking what is proved where.
+The note is organized so each step can be checked independently:
+Section~\ref{sec:reduction} sets out the three ingredients, Section~\ref{sec:tools}
+collects the tail inequalities, Sections~\ref{sec:epoch} and~\ref{sec:schedule} give the
+epoch bootstrap and explicit schedule, and Section~\ref{sec:assembly} assembles the
+error terms. Appendix~\ref{app:drift} records the explicit drift tolerances (the most
+bookkeeping-heavy part), and Table~\ref{tab:status} maps what is proved where.
 
 \begin{table}[!ht]
 \centering
@@ -180,8 +175,8 @@ disconnection} holds, written $\mathrm{NDD}(q)$, if for every $\eps>0$
 \]
 \end{definition}
 
-Here and below our $D_N(\eps)$ is unrelated to the minimal degree $D^{N,\min}_n$ of
-\cite[Section~2]{EHS26}, and our $\eps$ is a density floor, not the almost-consensus
+Here $D_N(\eps)$ is unrelated to the minimal degree $D^{N,\min}_n$ of
+\cite[Section~2]{EHS26}, and $\eps$ is a density floor, not the almost-consensus
 parameter of $C^\eps_N$.
 
 The implication from $\mathrm{NDD}(q)$ to the two conjectures is short, and we record it
@@ -228,12 +223,12 @@ Letting $\eps\downarrow0$ and using the continuity of $S$ gives EHS Conjecture~4
 the corrected EHS Conjecture~4.2. The contribution of this note is the proof of
 $\mathrm{NDD}(q)$.
 
-The tape argument is expository, not the route checked in Lean. The formalized route
-reaches the same conclusion quantitatively (dense disconnection + binomial upper tail +
-EHS Theorem~3.1 survival bound~\cite[Theorem~3.1]{EHS26}); the tape route depends on
-the inclusions above, the formalized route on $\mathrm{NDD}(q)$ and EHS Theorem~3.1,
-with the sandwich limit step formalized separately as a lemma. The terminal partition
-also gives $\PP_N(C_N)\to1-S(c)>0$; the $q_N\to1$ regime and
+The tape argument is expository and is not the route checked in Lean; the formalized
+route reaches the same conclusion quantitatively (dense disconnection, a binomial upper
+tail, and the survival bound of EHS Theorem~3.1~\cite[Theorem~3.1]{EHS26}). The tape
+route depends on the inclusions above, the formalized route on $\mathrm{NDD}(q)$ and EHS
+Theorem~3.1, with the sandwich limit step formalized separately as a lemma. The terminal
+partition also gives $\PP_N(C_N)\to1-S(c)>0$; the $q_N\to1$ regime and
 \cite[Conjectures~4.3--4.4]{EHS26} are not addressed. The survival bound follows from
 \cite[Remark~2.2]{EHS26} ($\{Z^{N,\min}_\infty>0\}\subseteq A_N$, as a connected
 terminal graph with a minority would retain a discordant edge) and EHS
@@ -250,21 +245,19 @@ Conjecture~4.2 hold.
 We emphasize the logical status (Table~\ref{tab:status}): the only external
 probabilistic input assumed is the matrix Freedman inequality in the kernel form of
 Corollary~\ref{cor:kernel}, derived on paper in Section~\ref{sec:tools} from Tropp's
-published theorem~\cite{Tro11}. That derivation, the model and terminal-event
+published theorem~\cite{Tro11}. That derivation, the model/terminal-event
 identification, and relabelling invariance are paper-only bridges. Subject to those
-bridges and to the EHS survival lower bound used by the formalized route, the
-remaining chain is proved in the Lean formalization---including this note's
-Lemma~\ref{lem:nearboundary} and the identities of Section~\ref{sec:epoch}, whose
-proofs are in Lean rather than reproduced here. The tape inclusions in
-Section~\ref{sec:statement} remain an expository argument and are not used by the
+bridges and the EHS survival lower bound used by the formalized route, the remaining
+chain is proved in the Lean formalization---including Lemma~\ref{lem:nearboundary} and
+the identities of Section~\ref{sec:epoch}, whose proofs are in Lean rather than
+reproduced here. The tape inclusions remain expository and are not used by the
 formalized route. The proposed correction of EHS equation~(3.1) is the erratum
 described in the opening (author confirmation requested), not an additional hypothesis.
 
 \paragraph{Idea of the additional estimate.}
 Two features of the epoch bootstrap in this note do the work. First, the predictable
-variance of the adjacency
-and degree martingales is not of order $L$ but of order $L/(\eps\eta N)$: off the stopping
-region the discordant set is large, so each step reveals only a tiny amount of randomness,
+variance of the adjacency and degree martingales is smaller than the trivial order-$L$
+bound by a factor $1/(\eps\eta N)$: off the stopping region the discordant set is large, so each step reveals only a tiny amount of randomness,
 and thresholds of size $N^{1/4}\sqrt{\log N}$ fit comfortably inside the per-epoch Gronwall
 budget of Section~\ref{sec:schedule}, whose minimum is of order $\sqrt N$. Second, that
 budget is allowed to grow: the good-graph tolerance increases geometrically from a value
@@ -274,7 +267,7 @@ automatic.
 
 \section{The shape of the argument}\label{sec:reduction}
 
-We use three ingredients, labelled A, B and C for reference. The labels are ours; they do
+We use three ingredients, labelled A, B and C for reference. The labels are mine; they do
 not correspond to sections of~\cite{EHS26}.
 
 \paragraph{Part A (absorption, from~\cite{EHS26}).} The chain is absorbed almost surely in
@@ -282,7 +275,7 @@ finite time, and the terminal events $A_N,B_N,C_N$ are those of
 \cite[Definition~2.1]{EHS26}. We use only the existence of the terminal state.
 
 \paragraph{Part B (good graph and epoch bootstrap, this note).} For $\gamma,\gamma_t>0$
-and a state $s$ with edge density $p=p(s)$, the good-graph event is
+and a state $s$ with edge density $p=p(s)$, the good-graph condition is
 \[
   \mathrm{GoodGraph}_N(\gamma,\gamma_t)(s):
   \quad
@@ -305,7 +298,7 @@ $s\in\mathcal P(\Lambda_N\cup\mathcal E_N)$ of \cite[Section~2]{EHS26}, $z_{\min
 the minority opinion count and $p(s)=e(s)/\Binom{N}{2}$ for the edge
 density, with $e(s)$ the number of edges; a state lies near the boundary when
 $z_{\min}(s)\le\eta N$, that is, when the minority opinion is held by at most $\eta N$
-participants.
+vertices.
 
 \begin{lemma}[Near-boundary exit]\label{lem:nearboundary}
 Let $0<q<1$, $0<\eps$ and $0<\eta$ satisfy
@@ -324,8 +317,8 @@ one has
 \end{lemma}
 The schedule of Section~\ref{sec:schedule} satisfies these hypotheses: its choice
 of $\eta$ gives $\eta\le e^{-2}$, $\eta\le1/16$ and $\sqrt{\eta}\le\eps/64$ (hence
-$2\sqrt{\eta}\le\eps/32$), and $\gamma_{\max}=\gamma_{t,\max}=\eta/64$ gives
-$\gamma+\gamma_t\le1/4$ at the envelope values used.
+$2\sqrt{\eta}\le\eps/32$), and at $(\gamma,\gamma_t)=(\gamma_{\max},\gamma_{t,\max})=(\eta/64,\eta/64)$
+we have $\gamma+\gamma_t=\eta/32\le1/4$ since $\eta\le1/16$.
 
 Full proof in Lean (interface here; sketch below): the estimate is
 \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L1565}{nearBoundaryExitProp{}\allowbreak\_eventually}
@@ -347,11 +340,10 @@ the state's edge set at every time, so a degree floor for $E^N$ transfers to the
 and disconnection of $E^N$ is charged below. Stop when $z_{\min}=0$, when $z_{\min}$
 reaches $H_\eta=\lfloor\sqrt{\eta}N\rfloor$, at absorption, or when $E^N$ falls below
 the degree floor $(\eps/32)N$; let $T_0=\lceil N^2/8\rceil$ count delayed steps. By
-harmonicity [Lean-checked: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L848}{probDenseDisconnected\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L848}{eq\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L848}{expect\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L848}{exitChain}], the
-terminal mass is the expectation over the time-$T_0$ stopped chain of the terminal mass
-at the reached state, and from every reached state dense disconnection forces one of
-the four bad events (I)--(IV), whose bounds sum to
-$C_b\sqrt{\eta}+3Ne^{-\eps N/32}$:
+harmonicity, the terminal mass at the start equals its expectation over the time-$T_0$
+stopped chain at the reached state [Lean-checked: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L848}{probDenseDisconnected\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L848}{eq\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L848}{expect\_}\allowbreak\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L848}{exitChain}]. From
+every reached state dense disconnection forces one of the four bad events (I)--(IV),
+whose bounds sum to $C_b\sqrt{\eta}+3Ne^{-\eps N/32}$:
 
 \begin{enumerate}
 \item[(I)] $z_{\min}\ge H_\eta$ at time $T_0$: mass $\le 2\sqrt{\eta}$.
@@ -360,9 +352,9 @@ The minority count has nonincreasing expectation (Lean:
 at $H_\eta\ge\sqrt{\eta}N/2$ (for $N\ge N_0$) gives the bound; this is the $2$ in $C_b$.
 \item[(II)] Still live at time $T_0$ (not yet stopped): mass
 $\le\frac{1536}{q\eps}\sqrt{\eta}$, the second part of $C_b\sqrt{\eta}$.
-Live = not yet stopped. With $\kappa=\eps/32$ the
+With $\kappa=\eps/32$ the
 entropy potential $\Psi(z)=z\log(H_\eta/z)$, clamped at $0$ and $H_\eta$, starts at
-most $\frac12\eta\log(1/\eta)N$ and decreases by $q\kappa/(6N)$ per live step
+most $\frac12\eta\log(1/\eta)N$ and decreases in conditional expectation by $q\kappa/(6N)$ per live step
 [Lean-checked drift: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L1024}{expect{}\allowbreak\_logPot{}\allowbreak\_exitChain{}\allowbreak\_le}]; $\Psi$ plus
 $(q\kappa/(6N))$ times the live-step count is a supermartingale, and optional stopping
 at $T_0$ gives the bound, using $\eta\log(1/\eta)\le2\sqrt{\eta}$ and $T_0\ge N^2/8$.
@@ -436,8 +428,8 @@ assumed as \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectur
 Theorem~\ref{thm:mf} to the partial sums on the finite path space with its natural
 filtration: the conditional second moment at step $n+1$ is the kernel moment
 $\E_{K_s}[Y_n(s,\cdot)^2]$, so the predictable variation at $L$ is the displayed sum.
-Tropp's one-sided bound for $\lambda_{\max}$, applied to $M$ and $-M$ and unioned,
-gives the norm form with factor $2d$; $V=0$ follows by $V\downarrow0$. Only this
+Applying Tropp's one-sided bound for $\lambda_{\max}$ to $M$ and $-M$ and taking a union
+bound gives the norm form with factor $2d$; $V=0$ follows by $V\downarrow0$. Only this
 fixed-horizon form is used below; the $\exists n$ form is not needed.
 
 Factors: $d=N$ gives $2N$ (adjacency event; $\varphi\varphi^\top$, matrix $\mu\varphi$
@@ -450,7 +442,7 @@ binomial distribution and the elementary estimate $1+x\le e^x$.
 \section{The epoch bootstrap}\label{sec:epoch}
 
 Fix the epoch length $L$, a density floor $\eps_g\in(0,\eps)$, and a starting state
-$s_0$ with $\eps\le p(s_0)$. Let $\tau$ be the stopping time of the stopping region
+$s_0$ with $\eps\le p(s_0)$. Let $\tau$ be the first entry time into the stopping region
 (absorption, sparsity, near boundary, or failure of $\mathrm{GoodGraph}$ at the outer
 envelope). One epoch is the stopped chain run for $L$ steps.
 
@@ -475,8 +467,8 @@ $L\le N^{3/2}$,
   \le \frac{128L}{\eps N\eta(1-\eta)} .
 \]
 Exact constants matter for the schedule: per step the conditional second moment is
-at most $20N/\abs{D}$ for the adjacency and $32N/\abs{D}$ for the degree, and off the
-stopping region the discordant set satisfies $\abs{D}\ge pN^2\eta(1-\eta)/4$, so the
+at most $20N/\abs{D}$ for the adjacency and $32N/\abs{D}$ for the degree, and
+$\abs{D}$ satisfies the lower bound above, so the
 cumulative variation is at most $80L/(\eps N\eta(1-\eta))$ and
 $128L/(\eps N\eta(1-\eta))$ respectively. The increments obey $\norm{A_n}\le 8$ and
 $\abs{H_n}\le 2$ [Lean-checked: \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochScheduleInstantiate.lean\#L30}{scheduleVA}/\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochScheduleInstantiate.lean\#L34}{scheduleVD}, \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochScheduleInstantiate.lean\#L56}{mass{}\allowbreak\_bA{}\allowbreak\_sched},
@@ -494,7 +486,7 @@ per vertex with a union bound over $N$ vertices for the $D$-event) gives
 \]
 \subsection{The drift event}
 
-We first name the quantities that drift. Let $\sigma\in\{\pm1\}^N$ be the spin vector,
+We now define the spin and adjacency quantities used in the drift estimates. Let $\sigma\in\{\pm1\}^N$ be the spin vector,
 $\mu=N^{-1}\sum_v\sigma_v$, $\varphi=\sigma-\mu\mathbf1$, and
 $\Phi=\Pi_\perp\sigma\sigma^\top\Pi_\perp=\varphi\varphi^\top$, where
 $\Pi_\perp=I-N^{-1}J$. Write $A_D$ for the adjacency matrix of the discordant edges,
@@ -639,10 +631,7 @@ $(1+\alpha)^2\le2$ only for the drift-budget estimates.]
 
 \section{The schedule and the Gronwall budget}\label{sec:schedule}
 
-Constants below ($1024$, $3/5+2/5$, $N^{3/8}$) are non-sharp Lean bookkeeping; only
-that $\eps_g$ (depending on $q,\eps,\eta$) is small, proportional and absolute parts fit
-in $B_k$, and absolute terms are $o(\sqrt N)$ is used. $\eta$ is as chosen in
-\S\ref{sec:assembly}.
+Constants below ($1024$, $3/5+2/5$, $N^{3/8}$) are non-sharp Lean bookkeeping; only smallness of $\eps_g$ (depending on $q,\eps,\eta$), fitting of proportional and absolute parts in $B_k$, and absolute terms $o(\sqrt N)$ are used. Here $\eta$ is as chosen in \S\ref{sec:assembly}.
 
 Set
 \[
@@ -665,7 +654,7 @@ and define the schedule
   \end{cases}
   \qquad \gamma_{t,s}=\gamma_s .
 \]
-Warning: the post-$K$ value $1/\eps_g$ is bookkeeping only, outside the hypotheses of
+Note: the post-$K$ value $1/\eps_g$ is bookkeeping only, outside the hypotheses of
 Proposition~\ref{prop:epoch}; it is never invoked (the induction stops at $K$). The
 growth phase satisfies $\gamma_s(K)\le \gamma_{\max}e^{-1}<\gamma_{\max}$, and
 \[
@@ -857,7 +846,7 @@ Section~\ref{sec:statement} is
 expository and is not the route checked in Lean, where the same conclusion is reached by
 a different route (survival probability plus a binomial tail). The earlier correspondence
 on the typo is separate from the formal proof. The development is
-\texttt{sorry}-free and uses no axioms beyond Lean's standard foundational ones; its only
+\texttt{sorry}-free (no incomplete Lean proofs) and uses no axioms beyond Lean's standard foundational ones; its only
 external hypothesis is the matrix Freedman inequality of this note's
 Theorem~\ref{thm:mf} in the kernel form of Corollary~\ref{cor:kernel}.
 
@@ -959,13 +948,11 @@ Electron. Commun. Probab. \textbf{16} (2011), 262--270;
 \appendix
 \section{The explicit drift allowances}\label{app:drift}
 
-The tolerances $\Delta A$ and $\Delta d$ below are those used in the epoch bootstrap; they
-are assembled from the five tails of
-Table~\ref{tab:tails}. Write $L=L(N)$, and let $\gamma,\gamma_t$ denote the envelope
-values at which $\Delta A,\Delta d$ are evaluated (in the budgets of
-Proposition~\ref{prop:epoch}(vi), $\gamma=\gamma_s(k+1)$ and
-$\gamma_t=\gamma_{t,s}(k+1)$); let $t_\varphi,t_\mu,t_{\mu c},t_W$ be the thresholds
-of Table~\ref{tab:tails}. Then
+The tolerances $\Delta A,\Delta d$ below are used in the epoch bootstrap and assembled
+from the five tails of Table~\ref{tab:tails}. Write $L=L(N)$, let
+$\gamma=\gamma_s(k+1)$, $\gamma_t=\gamma_{t,s}(k+1)$ be the values in
+Proposition~\ref{prop:epoch}(vi), and let $t_\varphi,t_\mu,t_{\mu c},t_W$ be the
+thresholds of Table~\ref{tab:tails}. Then
 \begin{align*}
   \Delta A&= \frac{12(1-q)}{q}+t_\varphi+2t_\mu \\
   &\quad+\frac{16(1-q)L\,(\gamma+\gamma_t+N^{-1})}{N\eta(1-\eta)}
@@ -986,12 +973,9 @@ and
    +\frac{4(1-q)L}{N^2}
    +\frac{16(1-q)(\gamma+N^{-1})L}{N\eta(1-\eta)} .
 \end{align*}
-Grouping ($N\to\infty$, $q,\eps,\eta$ fixed, $L=\lfloor N^{3/2}\rfloor$): proportional
-terms are $\Delta d_{\mathrm{prop}},\Delta A_{\mathrm{prop}}$ in
-\S\ref{sec:schedule} (summands containing $\gamma$ or $\gamma_t$ after splitting
-$\gamma+\gamma_t+N^{-1}$, $1+\gamma_t$, $\gamma+N^{-1}$; $1/N$ parts absolute),
-estimated by $(3/5)B_k$, $(1/4)B_k$. All other summands are absolute ($O(1)$ constants
-incl.\ the mixed $(2+\gamma_t)$ term via $\gamma_t\le1/4$; thresholds; $L/N^2$-type
-terms), each $O(N^{3/8})$ at schedule values, absorbed by the $2/5$ slack.
+Grouping: $\Delta d_{\mathrm{prop}},\Delta A_{\mathrm{prop}}$ (the $\gamma,\gamma_t$
+summands after splitting off $N^{-1}$; $1/N$ parts absolute) are bounded by
+$(3/5)B_k$, $(1/4)B_k$; every other summand is absolute $O(N^{3/8})$ at schedule values,
+within the $2/5$ slack.
 
 \end{document}
