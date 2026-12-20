@@ -1,0 +1,19 @@
+paper/cover-letter.txt
+  s_1e1ef983e69f58::t_cc4ea10633eef1 10-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0fa2d2fdcafd411662de3c27d8260a820633019a",
+  "prompts": {},
+  "sessions": {
+    "s_1e1ef983e69f58": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7073c38dffdsNRUgCUSzrQeAx",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
