@@ -40,57 +40,57 @@
 \pagestyle{hf-general}
 
 \vspace{0.6em}
-\noindent Dear colleagues,
+\noindent Dear authors,
 
 \vspace{0.4em}
-\textbf{Purpose.} It is a pleasure to send you this short comment on your paper
-\emph{The offended voter model}~\cite{EHS26}. I am sending it for your assessment of a
-proposed conditional proof of your Conjectures~4.1 and~4.2 (EHS numbering)---of the
-reduction to no dense disconnection (this note's Definition~\ref{def:ndd}) and of the
-additional quantitative estimates---and, separately, for your advice on how best to
-record the typographical correction to EHS equation~(3.1) discussed in our earlier
-correspondence. The model, terminal events and absorption are yours; the good-graph,
-epoch and schedule terminology is ours.
+\textbf{Purpose.} Thank you for your paper \emph{The offended voter model}~\cite{EHS26}; I
+hope this short note is useful to you. I am sharing a proposed conditional proof of your
+Conjectures~4.1 and~4.2 (EHS numbering)---of the reduction to no dense disconnection
+(this note's Definition~\ref{def:ndd}) and of the additional quantitative
+estimates---and, separately, a suggestion for recording the typographical correction to
+EHS equation~(3.1) discussed in our earlier correspondence. I have tried to follow your
+terminology for the model, terminal events and absorption, and to mark my auxiliary
+good-graph, epoch and schedule terminology as distinct.
 
 \textbf{Conditional claim.} Subject to Tropp's matrix Freedman
 inequality~\cite{Tro11} in the kernel form of Corollary~\ref{cor:kernel} (Section~\ref{sec:tools}),
-the note proves EHS Conjecture~4.1 and the corrected EHS Conjecture~4.2 with the
-proposed odd-mode series~$S$. The additional contribution is quantitative control of
-the good-graph epoch, including the near-boundary estimate it feeds.
+the note gives a conditional proof of EHS Conjecture~4.1 and the proposed corrected EHS
+Conjecture~4.2 with the odd-mode series~$S$. The additional contribution is quantitative
+control of the good-graph epoch, including the near-boundary estimate it feeds.
 
-\textbf{Requested reply.} A reply of even a few lines confirming whether $S$ is the
-intended series, and whether the authors are willing to publish an erratum to EHS
-equation~(3.1), would be enough; a full reading of the Lean is not requested.
+\textbf{A brief reply.} A short reply on whether $S$ is the intended series, and whether
+you would be willing to publish an erratum to EHS equation~(3.1), would be very helpful;
+I do not ask for a full reading of the Lean development.
 
-\textbf{Scope of Lean checking.} Table~\ref{tab:status} summarizes what is proved
-on paper, what Lean checks, and the paper-only bridges.
+\textbf{Scope of Lean checking.} For ease of checking, Table~\ref{tab:status} summarizes
+what is proved on paper, what Lean checks, and the paper-only bridges.
 
 One clarification before we begin. The printed form of EHS Conjecture~4.2 contains,
 through EHS equation~(3.1), the exponent $(j+1)^2$. As discussed in our earlier
-correspondence, we propose that this is a typo for the odd-mode exponent $(2j+1)^2$,
-with $S$ the proposed intended series; all statements below refer to that corrected
-form, and author confirmation is requested as above. The correction is also forced by
-the eigen-expansion: the walk started at $\lfloor N/2\rfloor$ uses only the odd
-Dirichlet modes, so the coefficient $(-1)^j/(2j+1)$ must be paired with the odd
+correspondence, I propose that this is a typo for the odd-mode exponent $(2j+1)^2$,
+with $S$ the proposed intended series; all statements below refer to that proposed
+form, and I would be grateful for confirmation as above. The correction is also
+suggested by the eigen-expansion: the walk started at $\lfloor N/2\rfloor$ uses only the odd
+Dirichlet modes, so the coefficient $(-1)^j/(2j+1)$ pairs naturally with the odd
 eigenvalue exponent $(2j+1)^2$, not with $(j+1)^2$; the exact centered-walk result
 with these exponents is Spitzer's P5 on p.~244 of~\cite{Spi76}, the source cited at
 \cite[equation~(3.1)]{EHS26}. At $q=1/2$ the difference is explicit:
-$b(1/2)\approx0.10795509$ while $S(1/2)\approx0.10797704$. This is a proposed
-correction to the printed formula, not a counterexample to the intended conjecture:
-the proof uses $S$ throughout, and $b$ is introduced only to identify the typo. As a
-sanity check only (not part of the proof), deterministic Monte Carlo (seed~42;
+$b(1/2)\approx0.10795509$ while $S(1/2)\approx0.10797704$. I intend this only as a
+proposed correction to the printed formula, not as a counterexample to the intended
+conjecture: the proof uses $S$ throughout, and $b$ is introduced only to identify the
+typo. As a sanity check only (not part of the proof), deterministic Monte Carlo (seed~42;
 \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/sim/src/sim.rs}{sim.rs})
 at $N=200$, $q=1/2$, 1000 trials: $\PP_N(A_N)=0.127$ vs $S(1/2)=0.108$ ($+0.019$,
 95\% Wilson $[-0.0002,0.0411]$).
 
-The note is organized as a short paper so that each step can be checked on its own:
+The note is organized so that each step can be checked on its own:
 Section~\ref{sec:reduction} sets out the three ingredients of the argument,
 Section~\ref{sec:tools} collects the tail inequalities,
 Sections~\ref{sec:epoch} and~\ref{sec:schedule} contain the epoch bootstrap and the
 explicit schedule, and Section~\ref{sec:assembly} assembles the error terms.
 Appendix~\ref{app:drift} records the explicit drift tolerances, which are otherwise the
-least readable part of the argument. Table~\ref{tab:status} is the map for checking
-what is proved where.
+most bookkeeping-heavy part of the argument. Table~\ref{tab:status} is the map for
+checking what is proved where.
 
 \begin{table}[!ht]
 \centering
@@ -132,15 +132,15 @@ Conjecture~4.2, and let
   \qquad
   s_j(x)=\frac{(-1)^j}{2j+1}\,e^{-\frac{\pi^2}{2}(2j+1)^2x},
 \]
-be the corrected series of odd Dirichlet modes, proposed here (as discussed in earlier
-correspondence) as the intended series in~\cite{EHS26}; confirmation is requested in
-the opening. On that proposal the printed exponent $(j+1)^2$ is a typo for
-$(2j+1)^2$. All statements below use $S$; the printed series $b$ is not the survival
-limit of the centered walk.
+be the proposed corrected series of odd Dirichlet modes, i.e.\ a suggested intended
+series in~\cite{EHS26} (as discussed in earlier correspondence; I would be grateful for
+confirmation as noted in the opening). On that proposal the printed exponent $(j+1)^2$
+is a typo for $(2j+1)^2$. All statements below use $S$; the printed series $b$ is not the
+survival limit of the centered walk.
 
-Our $S$ is your $\beta$ with the proposed exponent correction, and the correction is
-uniform in the argument: throughout we read $S(x)$ for $\beta(x)$ at every $x\ge0$. We
-retain your terminal events from \cite[Definition~2.1]{EHS26}. The estimates and the tape
+The series $S$ is the counterpart of your $\beta$ under the proposed exponent
+correction, uniform in the argument: throughout we read $S(x)$ for $\beta(x)$ at every
+$x\ge0$. We retain your terminal events from \cite[Definition~2.1]{EHS26}. The estimates and the tape
 argument use the non-delayed construction of \cite[Section~5]{EHS26}: every step samples
 a discordant edge and then updates both endpoints or deletes it. Here $T$ counts these
 active steps, and $U^N,V^N$ are the driving sequences of \cite[Remark~5.1]{EHS26}.
