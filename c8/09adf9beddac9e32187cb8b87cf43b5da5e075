@@ -1,0 +1,23 @@
+paper/main.tex
+  s_1e1ef983e69f58::t_380f55c1f2cc6e 583,612,634-637
+  s_1e1ef983e69f58::t_a68c59a5cf4bc4 359,366,373,379
+  s_1e1ef983e69f58::t_a6faab1f2bdc74 435,468,482-483
+  s_1e1ef983e69f58::t_860f90f6f2ae8d 523-525
+  s_1e1ef983e69f58::t_0ad8ffa326f7cd 350
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c809adf9beddac9e32187cb8b87cf43b5da5e075",
+  "prompts": {},
+  "sessions": {
+    "s_1e1ef983e69f58": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7073c38dffdsNRUgCUSzrQeAx",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
