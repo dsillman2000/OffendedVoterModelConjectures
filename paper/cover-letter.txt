@@ -7,8 +7,8 @@ inequality and accompanied by a Lean 4 formalization that takes its
 finite-kernel form as an explicit hypothesis. The main
 new step is a proof of no dense disconnection -- that a disconnected
 terminal graph with a positive density of edges has probability
-tending to zero -- which implies Conjecture 4.1 and Conjecture 4.2
-with the odd-mode series S proposed below. The remaining Lean
+tending to zero -- which implies Conjecture 4.1 and Conjecture 4.2.
+The remaining Lean
 verification is documented in an appendix to the note; there is no
 need to review the Lean development.
 
