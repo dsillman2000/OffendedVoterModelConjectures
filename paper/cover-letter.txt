@@ -1,19 +1,16 @@
 Dear Dr. Eichhorn, Dr. Hermann, and Dr. Seiler,
 
-Thank you for your paper "The offended voter model." I am writing to
-share the attached short comment note, in which I propose a conditional
-proof of your Conjectures 4.1 and 4.2.
-
-The proof is conditional only in the following precise sense: the
-mathematical argument uses Tropp's matrix Freedman inequality via a
-finite-kernel corollary derived in the note (Section 3); the Lean 4
-formalization takes that corollary as an explicit hypothesis. The main
+Thank you for your paper "The offended voter model." In the attached
+note I outline a proof of your Conjectures 4.1 and 4.2 (with the
+odd-mode series S proposed below), using Tropp's matrix Freedman
+inequality and accompanied by a Lean 4 formalization that takes its
+finite-kernel form as an explicit hypothesis. The main
 new step is a proof of no dense disconnection -- that a disconnected
 terminal graph with a positive density of edges has probability
 tending to zero -- which implies Conjecture 4.1 and Conjecture 4.2
-with the odd-mode series S proposed below. The remaining Lean verification is documented
-in an appendix to the note; there is no need to review the Lean
-development.
+with the odd-mode series S proposed below. The remaining Lean
+verification is documented in an appendix to the note; there is no
+need to review the Lean development.
 
 The note also proposes a small correction to equation (3.1): the
 printed exponent (j+1)^2 appears to be a typo for the odd-mode
