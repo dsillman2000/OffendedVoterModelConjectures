@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[a4paper,margin=24mm]{geometry}
 \usepackage{amsmath,amsthm}
 \usepackage{array}
 \usepackage{fontspec}
@@ -29,7 +29,7 @@
 }
 \setlength{\emergencystretch}{1.5em}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.35em}
+\setlength{\parskip}{0.2em}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -98,6 +98,15 @@ Spitzer's P5 on p.~244 of~\cite{Spi76}, the source cited at
 $S(1/2)\approx0.10797704$.  Thus the centered-walk survival function is $S$; in
 particular $b$ is not its limit.  The correction is proposed here, not assumed as an
 established erratum.
+
+We write $\PP_N$ for the law of the chain started from the balanced complete graph, by
+which we mean $Z^N_0\cap\Lambda_N=\{1,\dots,\lfloor N/2\rfloor\}$ and
+$Z^N_0\cap\mathcal E_N=\mathcal E_N$, so $Z^{N,\min}_0=\lfloor N/2\rfloor$ and the
+initial graph is complete.  The two conjectures are
+\begin{align*}
+  \text{4.1:}\quad & \PP_N(B_N)\longrightarrow 0,\\
+  \text{4.2 (corrected):}\quad & \PP_N(A_N)\longrightarrow S\!\left(\frac{q}{2(1-q)}\right).
+\end{align*}
 
 \subsection{No dense disconnection and the main theorem}
 
@@ -216,6 +225,7 @@ $S^{N,\mathrm{op}}_n,\ S^{N,\mathrm{del}}_n$ & cumulative update/deletion tape m
 $\mathbf A(s),\ \mathbf A_{\mathrm{disc}}(s)$ & adjacency and discordant-edge adjacency matrices \\
 $E_{\mathrm{disc}}(s),\ d(s)$ & discordant edge set and its cardinality \\
 $\Delta^{\mathrm{adj}}_n,\ \Delta^{\mathrm{deg}}_{n,v}$ & centered adjacency/degree martingale increments \\
+$\mathcal B_{\mathrm{adj}},\ \mathcal B_{\mathrm{deg}}$ & adjacency and degree concentration events \\
 $\bar V_A,\ \bar V_D$ & deterministic upper bounds for predictable variations \\
 $\Delta A,\ \Delta d$ & net adjacency/degree perturbation tolerances \\
 $t_A,\ t_D$ & Freedman thresholds for the adjacency/degree events \\
@@ -241,7 +251,7 @@ surely in finite time, and the terminal events $A_N,B_N,C_N$ are those of
 
 \paragraph{Ingredient II (good graph and epoch bootstrap, this note).} For
 $\gamma,\gamma_t>0$ and a state $s$ with edge density $p=p(s)$ (where
-$p(s)=|E(s)|/\Binom{N}{2}$), the good-graph condition is
+$p(s)=|\mathcal E(s)|/\Binom{N}{2}$), the good-graph condition is
 \[
   \mathrm{GoodGraph}_N(\gamma,\gamma_t)(s):
   \quad
@@ -261,7 +271,7 @@ probability (Section~\ref{sec:schedule}).
 \paragraph{Ingredient III (near boundary, this note).} Let $\PP_s$ denote the law of the
 chain started from the state $s\in\mathcal P(\Lambda_N\cup\mathcal E_N)$ of
 \cite[Section~2]{EHS26}, let $z_{\min}(s)$ be the minority opinion count, and let
-$p(s)=|E(s)|/\Binom{N}{2}$ be the edge density.  A state is near the boundary when
+$p(s)=|\mathcal E(s)|/\Binom{N}{2}$ be the edge density.  A state is near the boundary when
 $z_{\min}(s)\le\eta N$.
 
 \begin{lemma}[Near-boundary exit]\label{lem:nearboundary}
@@ -315,9 +325,10 @@ $\eta\log(1/\eta)\le2\sqrt{\eta}$ and $T_0\ge N^2/8$.
 \item[(III)] Degree floor fails for $E^N$ (some vertex has $E^N$-degree
 $<\kappa N=(\eps/32)N$): mass $\le Ne^{-\eps N/32}$.
 Each delayed step deletes a fixed edge with probability $(1-q)/\Binom{N}{2}$,
-independently of the past; write $c=(1-q)(1+\Lambda)/\Binom{N}{2}$ and
-$r_\Lambda=1-c$.  For fixed vertex $v$ and $0\le l\le\Lambda\le1$, the exponential-moment
-bound for the surviving incident edge count $N_v(m)=|E^N(m)\cap E_{\mathrm{inc}}(v)|$ is
+independently of the past; write
+$r_\Lambda=1-(1-q)(1+\Lambda)/\Binom{N}{2}$.  For fixed vertex $v$ and
+$0\le l\le\Lambda\le1$, the exponential-moment bound for the surviving incident edge
+count $N_v(n)=|E^N(n)\cap E_{\mathrm{inc}}(v)|$ is
 \[
   \E\,e^{-lN_v(T_0)}
   \le \exp\Bigl(-l\,r_\Lambda^{T_0}N_v(0)\Bigr).
@@ -336,10 +347,19 @@ A union bound over the $N$ vertices gives (III).
 \item[(IV)] $E^N$ disconnected at time $T_0$: mass $\le 2Ne^{-\eps N/32}$.
 A disconnected $E^N$ has a cut set $\Lambda_0$ with $|\Lambda_0|\le N/2$ and no
 surviving $E^N$-edge across it; thus all initial $E^N_0$-edges across $\Lambda_0$ were
-deleted by $T_0$.  The good-graph cut estimate of Section~\ref{sec:epoch} gives at least
-$\frac\eps8 N|\Lambda_0|$ such initial cut edges.  Applying the same exponential-moment
-retention bound with $\Lambda=l=1$ (so $r_\Lambda^{T_0}\ge1/4$) yields, for a fixed cut
-set $\Lambda_0$,
+deleted by $T_0$.  For any cut $\Lambda_0$ with $|\Lambda_0|\le N/2$, the number of
+initial edges of $s$ across the cut satisfies
+\[
+  \mathrm{cut}(\Lambda_0)
+  =\sum_{v\in\Lambda_0}\deg_v(s)-\mathbf1_{\Lambda_0}^\top\mathbf A(s)\mathbf1_{\Lambda_0}
+  \ge |\Lambda_0|\bigl(p(N-1)-\gamma_t pN\bigr)
+    -\bigl(p|\Lambda_0|^2+\gamma pN|\Lambda_0|\bigr)
+  \ge \frac{\eps}{8}N|\Lambda_0|,
+\]
+using $|\Lambda_0|\le N/2$, $N\ge8$, $\gamma+\gamma_t\le1/4$ and $p\ge\eps$.
+Thus $E^N_0$ has at least $\frac\eps8N|\Lambda_0|$ initial cut edges across $\Lambda_0$.
+Applying the same exponential-moment retention bound with $\Lambda=l=1$ (so
+$r_\Lambda^{T_0}\ge1/4$) yields, for a fixed cut set $\Lambda_0$,
 \[
   \PP(\text{no surviving cross edge})
   \le \exp\Bigl(-1\cdot\frac14\cdot\frac{\eps}{8}N|\Lambda_0|\Bigr)
@@ -426,26 +446,27 @@ envelope).  One epoch is the stopped chain run for $L$ steps.
 \subsection{The adjacency and degree events}
 
 Let $s_0,s_1,\dots$ be the stopped chain and let $\mathcal F_n=\sigma(s_0,\dots,s_n)$.
-For $n=0,\dots,L-1$, define centered increments
+For $n=0,\dots,L-1$, define centered increments (set to $0$ once $n\ge\tau$):
 \[
   \Delta^{\mathrm{adj}}_n
-  :=\mathbf A(s_{n+1})-\mathbf A(s_n)
+  :=\mathbf1_{\{n<\tau\}}\Bigl[\mathbf A(s_{n+1})-\mathbf A(s_n)
     -\bigl(p(s_{n+1})-p(s_n)\bigr)J
     +\frac{1-q}{|E_{\mathrm{disc}}(s_n)|}
-      \Bigl(\mathbf A_{\mathrm{disc}}(s_n)-\frac{d(s_n)}{\Binom{N}{2}}J\Bigr),
+      \Bigl(\mathbf A_{\mathrm{disc}}(s_n)-\frac{d(s_n)}{\Binom{N}{2}}J\Bigr)\Bigr],
 \]
 and, for each vertex $v$,
 \[
 \begin{aligned}
   \Delta^{\mathrm{deg}}_{n,v}
-  &:=\deg_v(s_{n+1})-\deg_v(s_n)
-    -(N-1)\bigl(p(s_{n+1})-p(s_n)\bigr)\\
-  &\qquad+\frac{1-q}{|E_{\mathrm{disc}}(s_n)|}
+  &:=\mathbf1_{\{n<\tau\}}\Bigl[\deg_v(s_{n+1})-\deg_v(s_n)\\
+  &\qquad-(N-1)\bigl(p(s_{n+1})-p(s_n)\bigr)
+    +\frac{1-q}{|E_{\mathrm{disc}}(s_n)|}
       \Bigl(\mathrm{discRowSum}_v(s_n)
-        -\frac{d(s_n)}{\Binom{N}{2}}(N-1)\Bigr).
+        -\frac{d(s_n)}{\Binom{N}{2}}(N-1)\Bigr)\Bigr].
 \end{aligned}
 \]
-Both are martingale increments along the stopped chain.  Here $E_{\mathrm{disc}}(s)$ is
+Both are martingale increments along the stopped chain (and vanish after the stopping
+time $\tau$).  Here $E_{\mathrm{disc}}(s)$ is
 the discordant edge set, $d(s)=|E_{\mathrm{disc}}(s)|$, and $\mathrm{discRowSum}_v(s)$
 is the number of discordant edges incident to $v$.  Off the stopping region
 $z_{\min}\in(\eta N,N/2]$ (the minority count never exceeds $N/2$), and the
@@ -465,8 +486,14 @@ The epoch bootstrap uses the sharp bounds, for $p\ge\eps$ and $L\le N^{3/2}$,
   \mathcal V_{D,v}\le \bar V_D:=\frac{128L}{\eps N\eta(1-\eta)}
   \quad\text{uniformly in }v .
 \]
-Exact constants matter for the schedule: per step the conditional second moment is at
-most $20N/|E_{\mathrm{disc}}|$ for the adjacency and $32N/|E_{\mathrm{disc}}|$ for the
+Exact constants matter for the schedule: uniformly choosing a discordant edge gives a
+conditional second moment of order $N/|E_{\mathrm{disc}}|$.  Indeed, the centered
+adjacency increment is built from rank-at-most-two edge updates; summing
+$(e_ue_v^\top+e_ve_u^\top)^2=e_ue_u^\top+e_ve_v^\top$ over the discordant edges gives
+a diagonal matrix with entries bounded by $2\,\mathrm{discRowSum}_v\le2N$, and dividing
+by the number of discordant edges gives the scale; the degree increment is analogous.
+This yields the explicit per-step bounds: the conditional second moment is at most
+$20N/|E_{\mathrm{disc}}|$ for the adjacency and $32N/|E_{\mathrm{disc}}|$ for the
 degree, and $|E_{\mathrm{disc}}|\ge pN^2\eta(1-\eta)/4$, so the cumulative variation is
 at most $80L/(\eps N\eta(1-\eta))$ and $128L/(\eps N\eta(1-\eta))$ respectively.  The
 sharp one-step jump bounds are
@@ -474,20 +501,20 @@ $\norm{\Delta^{\mathrm{adj}}_n}\le 8$ and $|\Delta^{\mathrm{deg}}_{n,v}|\le2$.  
 \[
   t_A=t_D=64\sqrt{\frac{\sqrt N\log N}{\eps\eta}},
 \]
-define the adjacency and degree events
+define the adjacency and degree concentration events
 \[
-  \mathcal E_A:=\Bigl\{\Bigl\|\sum_{n<L}\Delta^{\mathrm{adj}}_n\Bigr\|\ge t_A\Bigr\},
+  \mathcal B_{\mathrm{adj}}:=\Bigl\{\Bigl\|\sum_{n<L}\Delta^{\mathrm{adj}}_n\Bigr\|\ge t_A\Bigr\},
   \qquad
-  \mathcal E_D:=\bigcup_{v\in[N]}\Bigl\{\Bigl|\sum_{n<L}\Delta^{\mathrm{deg}}_{n,v}\Bigr|\ge t_D\Bigr\}.
+  \mathcal B_{\mathrm{deg}}:=\bigcup_{v\in\Lambda_N}\Bigl\{\Bigl|\sum_{n<L}\Delta^{\mathrm{deg}}_{n,v}\Bigr|\ge t_D\Bigr\}.
 \]
-Corollary~\ref{cor:kernel} (matrix case $d=N$ for $\mathcal E_A$, scalar case $d=1$
-per vertex with a union bound over $N$ vertices for $\mathcal E_D$) gives
+Corollary~\ref{cor:kernel} (matrix case $d=N$ for $\mathcal B_{\mathrm{adj}}$, scalar
+case $d=1$ per vertex with a union bound over $N$ vertices for $\mathcal B_{\mathrm{deg}}$) gives
 \[
-  \PP_{s_0}(\mathcal E_A)
+  \PP_{s_0}(\mathcal B_{\mathrm{adj}})
   \le \mathrm{err}_A:=2N\exp\!\left(-\frac{t_A^2}{2(\bar V_A+8t_A/3)}\right),
 \]
 \[
-  \PP_{s_0}(\mathcal E_D)
+  \PP_{s_0}(\mathcal B_{\mathrm{deg}})
   \le \mathrm{err}_D:=2N\exp\!\left(-\frac{t_D^2}{2(\bar V_D+2t_D/3)}\right).
 \]
 Here we used $\mathcal V_A\le\bar V_A$ and $\mathcal V_{D,v}\le\bar V_D$ pathwise, so
@@ -544,9 +571,9 @@ expansion
 \[
   W_v(s_n)=(1-\lambda_0)^nW_v(s_0)
   +\sum_{k<n}(1-\lambda_0)^{n-1-k}
-    \Bigl((\lambda_0-\lambda_k)W_v(s_k)+R_v(s_k)+\xi_{k,v}\Bigr),
+    \Bigl((\lambda_0-\lambda_k)W_v(s_k)+r_v(s_k)+\xi_{k,v}\Bigr),
 \]
-where $\lambda_k$ is the running contraction rate at $s_k$ and $R_v$ is the
+where $\lambda_k$ is the running contraction rate at $s_k$ and $r_v$ is the
 deterministic residual from the degree identity; the term
 $64(1+\gamma_t)$ is the jump budget $R_W$ for the forcing $\xi$, not a bound on the
 homogeneous multiplier.  The five resulting tail components are assembled into the
@@ -924,7 +951,7 @@ thresholds of Table~\ref{tab:tails}.  Then
 \end{align*}
 and
 \begin{align*}
-  \Delta d&= \frac{4(1-q)}{q}+\frac{1-q}{q}\,N t_{\mu c} \\
+  \Delta d&= \frac{4(1-q)}{q}+N t_{\mu c} \\
   &\quad+\frac{8(1-q)\gamma_tL}{N\eta(1-\eta)}
    +\frac{32(1-q)\left(2\gamma_t(2+\gamma_t)+\gamma\sqrt{2+\gamma_t}/\sqrt\eps\right)L}{\eps N\eta(1-\eta)} \\
   &\quad+\frac{32(1-q)(2+\gamma_t)}{\eps q\eta(1-\eta)}
@@ -935,9 +962,9 @@ and
    +\frac{16(1-q)(\gamma+N^{-1})L}{N\eta(1-\eta)} .
 \end{align*}
 Here $t_{\mu c}=8\sqrt{V_{\mu c}\log N}$ is the unscaled coordinate threshold of
-Table~\ref{tab:tails}; the factor $N$ in $(1-q)N t_{\mu c}/q$ is the scaling
-$qN/(1-q)$ arising from Section~\ref{sec:epoch} and matches the Lean
-\texttt{schedDeltaD} term.
+Table~\ref{tab:tails}.  The scaled coordinate threshold entering the Lean
+\texttt{schedDeltaD} term is $qN t_{\mu c}/(1-q)$; multiplying by $(1-q)/q$ gives its
+contribution $N t_{\mu c}$, as displayed.
 Grouping: $\Delta d_{\mathrm{prop}},\Delta A_{\mathrm{prop}}$ (the $\gamma,\gamma_t$
 summands after splitting off $N^{-1}$; $1/N$ parts absolute) are bounded by
 $(3/5)Q_k$, $(1/4)Q_k$.  The remaining terms are absolute; in particular the terms
@@ -956,8 +983,9 @@ inequality of Theorem~\ref{thm:mf} in the kernel form of Corollary~\ref{cor:kern
 Corollary~\ref{cor:kernel} separates the trivial zero-increment case and otherwise has
 a positive denominator; the paper never applies the bound with $R=0$.  The Lean
 interface allows $0\le R$ and $0\le V$ and treats the degenerate case by the total
-division convention; this is harmless for every application in this paper, where the
-jump budget is $R=8$ or $R=2$.
+division convention; this is harmless for every application in this paper, where
+$R>0$ (both $R\in\{8,2\}$ in Section~\ref{sec:epoch} and the five positive jump budgets
+of Table~\ref{tab:tails}).
 
 The tape argument of Section~\ref{sec:statement} is expository and is not the route
 checked in Lean, where the same conclusion is reached by a different route (survival
@@ -970,13 +998,13 @@ and terminal events of \cite[Definition~2.1]{EHS26} are implemented in
 Three passages are checked by reading rather than by Lean:
 \begin{enumerate}
 \item the derivation of the finite-kernel Corollary~\ref{cor:kernel} from Tropp's
-  published matrix Freedman theorem~\cite{Tro11};
-\item the identification of the model and terminal events of \cite{EHS26} with the
-  formal \texttt{State}, \texttt{stepPMF} and terminal-event definitions (the
-  measure-theoretic statement of this note's Theorem~\ref{thm:mf} is formalized in
-  Google DeepMind's \texttt{formal-papers} repository at commit
+  published matrix Freedman theorem~\cite{Tro11} (the measure-theoretic statement of
+  this note's Theorem~\ref{thm:mf} is formalized in Google DeepMind's
+  \texttt{formal-papers} repository at commit
   \codelink{https://github.com/google-deepmind/formal-papers/commit/e40841e338ca701766205118b02a9f4339ceef94}{e40841e}, but that development depends on the
   TauCeti library and is not imported here);
+\item the identification of the model and terminal events of \cite{EHS26} with the
+  formal \texttt{State}, \texttt{stepPMF} and terminal-event definitions;
 \item the elementary relabelling invariance: for a permutation $\pi$ of $\Lambda_N$ the
   kernel satisfies $\pi_*\PP_s=\PP_{\pi s}$, and the events and their probabilities
   agree for every balanced complete start.  EHS's chain is constant after absorption;
@@ -986,9 +1014,8 @@ Three passages are checked by reading rather than by Lean:
 \paragraph{Status map.}
 The repository is public at\\
 {\small\url{https://github.com/dsillman2000/OffendedVoterModelConjectures}.}\\
-The declaration links below are pinned to tag \texttt{ehs-comment-2026-12}, and in
-print the named file at that tag can be searched for the declaration name to recover
-the anchor.
+Declaration links are pinned to tag \texttt{ehs-comment-2026-12}; in print, search the
+named file at that tag for the declaration name to recover the anchor.
 
 \begin{table}[ht]
 \centering
@@ -1001,7 +1028,7 @@ the anchor.
 \hline
 $\mathrm{NDD}(q)$ (Thm.~\ref{thm:main}) & Proved from Cor.~\ref{cor:kernel} & \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L251}{noDenseDisconnection\_\allowbreak of\_freedman} & Freedman hyp. \\
 Lemma~\ref{lem:nearboundary} & Statement on paper; proof in Lean & \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/NearBoundaryExit.lean\#L1565}{nearBoundaryExitProp\_eventually} & --- \\
-Epoch bootstrap (Prop.~\ref{prop:epoch}) & Proved in Lean & \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochScheduleFinal.lean\#L367}{oneEpochBootstrapProp\_hMain}; \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{hMain\_of\_freedman} & Freedman hyp. \\
+Epoch bootstrap (Prop.~\ref{prop:epoch}) & Proved on paper (\S4.3) and in Lean & \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochScheduleFinal.lean\#L367}{oneEpochBootstrapProp\_hMain}; \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochConjecturesFinal.lean\#L25}{hMain\_of\_freedman} & Freedman hyp. \\
 Tropp $\to$ kernel (Cor.~\ref{cor:kernel}) & Paper-only bridge & \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/External/Matrix.lean\#L54}{External.Discrete\allowbreak MatrixFreedmanStatement} (assumed) & Tropp~\cite{Tro11} \\
 Tape inclusions (\S\ref{sec:statement}) & Paper-only exposition & --- (limit step: next row) & EHS tape~\cite[Remark~5.1]{EHS26} \\
 Sandwich $\Rightarrow$ conjectures & Prose \S\ref{sec:statement}; limit step Lean & \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/Conjectures.lean\#L386}{conj\_4\_1\_and\_4\_2\_of\_sandwich} & Sandwich hyps. \\
@@ -1010,8 +1037,7 @@ Model / terminal events & Paper-only bridge & \codelink{https://github.com/dsill
 Relabelling & Paper-only remark & --- & Symmetry \\
 \hline
 \end{tabular}
-\caption{Status map.  Rows marked paper-only are bridges checked by reading, not by
-Lean.  The Lean declarations remain the audit trail for the formalized chain.}
+\caption{Status map.  Paper-only rows are checked by reading, not Lean.}
 \label{tab:status}
 \end{table}
 
@@ -1029,19 +1055,17 @@ The drift tolerances $\Delta A,\Delta d$ of Appendix~\ref{app:drift} are
 \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochScheduleDrift.lean\#L53}{schedDeltaD},
 and the five tails of Table~\ref{tab:tails} assemble into
 \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/EpochDriftMassSharp.lean\#L69}{mass\_badDrift\_le}.
-A Rust Monte Carlo transcription (\texttt{sim/src/sim.rs}) is included only as a
-repository sanity check, not as part of the proof; its finite-$N$ numbers are not used
-here.  The Lean epoch Gronwall step carries an unused $+p_0\alpha$ slack on the left of
-its adjacency budget, which its proof discards immediately; the paper states the sharper
+A Rust Monte Carlo transcription (\texttt{sim/src/sim.rs}) is a repository sanity check
+only and is not used here.  The Lean epoch Gronwall step carries an unused $+p_0\alpha$
+slack in its adjacency budget, discarded by its proof; the paper states the sharper
 budget.  The constants $1024$, $1536$, $64$, $3/5$, $2/5$ and the $N^{3/8}$ bound are
 non-sharp bookkeeping; the induction stops at $K$, and the Lean schedule's post-$K$
 branch to $1/\eps_g$ is never invoked.
 
 \paragraph{AI authorship disclosure.}
-The literature review and iterative formalization used AI assistance: Gemini AI Chat
-and Academia Co-Scientist AI for the literature review, and Anomaly OpenCode (DeepSeek
-V4.1 Flash and Muse Ember 1.1) for the formalization, its review, and the preparation
-of this note.  The mathematical content and its verification remain the responsibility
-of the author.
+AI assistance was used for the literature review (Gemini AI Chat, Academia
+Co-Scientist AI) and for formalization, review and preparation of this note (Anomaly
+OpenCode: DeepSeek V4.1 Flash, Muse Ember 1.1).  The mathematical content and its
+verification remain the author's responsibility.
 
 \end{document}
