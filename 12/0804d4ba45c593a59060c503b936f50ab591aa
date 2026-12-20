@@ -1,0 +1,28 @@
+paper/main.tex
+  s_be6313ad29c965::t_4d9b84b118ce00 102-110,228,274,328-331,350-362
+  s_be6313ad29c965::t_67fb1e2948e391 254
+  s_be6313ad29c965::t_a035e79e331924 1001-1003,1006-1007
+  s_be6313ad29c965::t_3337a3ae70d4f7 954
+  s_be6313ad29c965::t_feb7531eb1dde7 2
+  s_be6313ad29c965::t_68ae69526e04c7 1017-1018,1040,1058-1060
+  s_be6313ad29c965::t_e90fcb57cd8803 32,1066-1069
+  s_be6313ad29c965::t_723d22cf0bc459 1031
+  s_be6313ad29c965::t_3e474287513849 986-988
+  s_be6313ad29c965::t_c903f97e680194 449,452,455,461-463,465,468-469,489-496,504,506,508,510-511,513,517,574,576,965-967
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "120804d4ba45c593a59060c503b936f50ab591aa",
+  "prompts": {},
+  "sessions": {
+    "s_be6313ad29c965": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6f9d3beaffddCggN5CyAf4gsv",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
