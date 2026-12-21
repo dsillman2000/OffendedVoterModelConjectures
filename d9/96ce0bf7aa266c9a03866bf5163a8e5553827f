@@ -1,0 +1,19 @@
+paper/main.tex
+  s_be6313ad29c965::t_4c6a59f383ef04 1067-1069
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d996ce0bf7aa266c9a03866bf5163a8e5553827f",
+  "prompts": {},
+  "sessions": {
+    "s_be6313ad29c965": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6f9d3beaffddCggN5CyAf4gsv",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
