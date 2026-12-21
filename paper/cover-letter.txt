@@ -12,9 +12,9 @@ verification is documented in an appendix to the note; there is no
 need to review the Lean development.
 
 The note uses the odd-mode series S rather than the printed series b:
-the printed exponent (j+1)^2 appears to be a typo for the odd-mode
-exponent (2j+1)^2 (at q = 1/2, S is approximately 0.10798 and b
-approximately 0.10796).
+the exponent (j+1)^2 printed in equation (3.1) appears to be a typo
+for the odd-mode exponent (2j+1)^2 (at q = 1/2, S is approximately
+0.10798 and b approximately 0.10796).
 
 I would be grateful for a brief reply on two points: (i) whether S is
 indeed the intended series in Conjecture 4.2, and (ii) whether you
