@@ -1,0 +1,23 @@
+paper/main.tex
+  s_be6313ad29c965::t_4658603de91bf2 142
+  s_be6313ad29c965::t_f4ab7d83f62ccd 1008
+  s_be6313ad29c965::t_a81011b8a28cf9 557,607,1037
+  s_be6313ad29c965::t_cd83b3cd1e2aa4 139
+  s_be6313ad29c965::t_6e1ddf3b77a495 1016
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a0841e38e98a1e6ae0280cdbf90798292c02399f",
+  "prompts": {},
+  "sessions": {
+    "s_be6313ad29c965": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6f9d3beaffddCggN5CyAf4gsv",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
