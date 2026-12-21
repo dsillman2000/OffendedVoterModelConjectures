@@ -11,21 +11,21 @@ which implies Conjecture 4.1 and Conjecture 4.2. The remaining Lean
 verification is documented in an appendix to the note; there is no
 need to review the Lean development.
 
-The note also proposes a small correction to equation (3.1): the
-printed exponent (j+1)^2 appears to be a typo for the odd-mode
-exponent (2j+1)^2, giving the series S rather than the printed b
-(they differ slightly; at q = 1/2, S is approximately 0.10798 and b
-approximately 0.10796). This is offered as a correction to the printed
-formula, not as a counterexample to the intended conjecture.
+The note uses the odd-mode series S rather than the printed series b:
+the printed exponent (j+1)^2 appears to be a typo for the odd-mode
+exponent (2j+1)^2 (at q = 1/2, S is approximately 0.10798 and b
+approximately 0.10796).
 
 I would be grateful for a brief reply on two points: (i) whether S is
-the intended series in Conjecture 4.2, and (ii) whether you would be
-willing to publish an erratum to equation (3.1). A few lines on either
-point would be very helpful.
+indeed the intended series in Conjecture 4.2, and (ii) whether you
+already know of a simpler or prior resolution of Conjectures 4.1 and
+4.2. A few lines on either point would be very helpful.
 
 In transparency: this note and the accompanying formalization were
-produced with AI assistance. The mathematical claims -- and any
-errors -- are my own responsibility.
+produced with AI assistance; the mathematical claims -- and any
+errors -- are my own responsibility. If the Lean formalization or the
+AI-assisted workflow happens to be of interest, I am happy to share
+notes on how it was put together.
 
 Thank you for your time and for a very enjoyable paper.
 
