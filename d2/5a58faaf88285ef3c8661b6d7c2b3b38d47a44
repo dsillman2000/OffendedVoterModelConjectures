@@ -1,0 +1,19 @@
+paper/cover-letter.txt
+  s_be6313ad29c965::t_7fdc909bbfb98e 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d25a58faaf88285ef3c8661b6d7c2b3b38d47a44",
+  "prompts": {},
+  "sessions": {
+    "s_be6313ad29c965": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6f9d3beaffddCggN5CyAf4gsv",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "dsillman2000 <dsillman2000@yahoo.com>"
+    }
+  }
+}
