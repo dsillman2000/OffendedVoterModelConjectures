@@ -136,10 +136,10 @@ theorem~\cite{Tro11}; the passage to the finite-kernel form of
 Corollary~\ref{cor:kernel} is proved on paper in Section~\ref{sec:tools}.  The
 Lean~4 formalization assumes Corollary~\ref{cor:kernel} as an explicit hypothesis and
 verifies the remaining chain, modulo the paper-only model and terminal-event
-identification and the elementary relabelling invariance described in
+identification and the elementary relabeling invariance described in
 Appendix~\ref{app:formalization}.  Those ingredients are bridges checked by reading, not
 hidden assumptions: they are listed explicitly in the appendices.  In particular,
-relabelling invariance is an elementary symmetry of the model, not an additional
+relabeling invariance is an elementary symmetry of the model, not an additional
 probabilistic hypothesis.
 
 \subsection{Why no dense disconnection implies the conjectures}
@@ -554,7 +554,7 @@ discordant edges at $v$ and $\mathbf1$ the all-ones vector,
   -\frac1{2N}\bigl(\mathbf1^\top E_A\mathbf1-\sigma^\top E_A\sigma\bigr).
 \]
 The first identity splits discordant adjacency into $\varphi\varphi^\top$ and matrix
-$\mu\varphi$ terms plus $O((\gamma+N^{-1})pN)$ error; the second splits centred degree
+$\mu\varphi$ terms plus $O((\gamma+N^{-1})pN)$ error; the second splits centered degree
 into $\mu\varphi$ drift, row term and global residual, and $\mu$ itself gives the
 $\mu$-stability tail.
 
@@ -604,7 +604,7 @@ total drift error is
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.35}
 \begin{tabular}{llll}
 \hline
 component & variance budget $V$ & jump budget $R$ & threshold \\
@@ -800,11 +800,9 @@ Quantifier order: fix $q\in(0,1)$ and density floor $\eps>0$ (wlog $\eps<1$); gi
 target error $\delta>0$, choose $\eta=\eta(q,\eps,\delta)$ below; schedule parameters
 are then determined by $q,\eps,\eta$; finally take $N\ge N_0(q,\eps,\eta,\delta)$.
 
-Let $T=KL$ (active steps; not $T_0$),
-\[
-  \mathrm{err}_A,\qquad \mathrm{err}_D,\qquad \mathrm{err}_{\mathrm{drift}},
-  \qquad e_N:=3Ne^{-\eps N/32}.
-\]
+Let $T=KL$ (active steps; not $T_0$) and $e_N:=3Ne^{-\eps N/32}$, with
+$\mathrm{err}_A,\mathrm{err}_D,\mathrm{err}_{\mathrm{drift}}$ as in
+Section~\ref{sec:epoch}.
 The stopped kernel freezes on the stopping region.  The mass of $\mathsf{DD}_N(\eps)$ is
 at most three terms:
 \begin{enumerate}
@@ -971,7 +969,10 @@ $(3/5)Q_k$, $(1/4)Q_k$.  The remaining terms are absolute; in particular the ter
 containing $\gamma_t$ alone or $1+\gamma_t$ (including the $32(1-q)(2+\gamma_t)$,
 $512(1-q)(1+\gamma_t)L$, and $8(1-q)(1+\gamma_t)L$ summands) are bounded using
 $\gamma_t\le1$ and absorbed into the $2/5$ slack, each being $O(N^{3/8})$ at schedule
-values.  The term $t_W$ is likewise absolute and $O(N^{3/8})$.
+values.  The $\Delta d$ summand containing $t_W$, namely
+$\frac{8(1-q)L\,t_W}{\eps N^2\eta(1-\eta)}$, is $O(\sqrt{\log N})=O(N^{3/8})$ at
+schedule values (although $t_W$ itself is $\Theta(\sqrt{N\log N})$); all remaining
+absolute summands are $O(N^{3/8})$.
 
 \section{Lean formalization and traceability}\label{app:formalization}
 
@@ -989,9 +990,8 @@ of Table~\ref{tab:tails}).
 
 The tape argument of Section~\ref{sec:statement} is expository and is not the route
 checked in Lean, where the same conclusion is reached by a different route (survival
-probability plus a binomial tail).  The earlier correspondence on the typo is separate
-from the formal proof.  The model states, adoption/deletion transitions, absorption,
-and terminal events of \cite[Definition~2.1]{EHS26} are implemented in
+probability plus a binomial tail).  The model states, adoption/deletion transitions,
+absorption, and terminal events of \cite[Definition~2.1]{EHS26} are implemented in
 \texttt{State.lean}, \texttt{Dynamics.lean}, and \texttt{Events.lean}.
 
 \paragraph{Paper-only bridges.}
@@ -1005,7 +1005,7 @@ Three passages are checked by reading rather than by Lean:
   TauCeti library and is not imported here);
 \item the identification of the model and terminal events of \cite{EHS26} with the
   formal \texttt{State}, \texttt{stepPMF} and terminal-event definitions;
-\item the elementary relabelling invariance: for a permutation $\pi$ of $\Lambda_N$ the
+\item the elementary relabeling invariance: for a permutation $\pi$ of $\Lambda_N$ the
   kernel satisfies $\pi_*\PP_s=\PP_{\pi s}$, and the events and their probabilities
   agree for every balanced complete start.  EHS's chain is constant after absorption;
   the Lean terminal events are defined at absorption and coincide with
@@ -1013,7 +1013,7 @@ Three passages are checked by reading rather than by Lean:
 \end{enumerate}
 \paragraph{Status map.}
 The repository is public at\\
-{\small\url{https://github.com/dsillman2000/OffendedVoterModelConjectures}.}\\
+{\small\url{https://github.com/dsillman2000/OffendedVoterModelConjectures}}\\
 Declaration links are pinned to tag \texttt{ehs-comment-2026-12}; in print, search the
 named file at that tag for the declaration name to recover the anchor.
 
@@ -1034,7 +1034,7 @@ Tape inclusions (\S\ref{sec:statement}) & Paper-only exposition & --- (limit ste
 Sandwich $\Rightarrow$ conjectures & Prose \S\ref{sec:statement}; limit step Lean & \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/Conjectures.lean\#L386}{conj\_4\_1\_and\_4\_2\_of\_sandwich} & Sandwich hyps. \\
 Survival + binomial & Lean route from $\mathrm{NDD}(q)$ & \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/Conjectures.lean\#L290}{conj\_\allowbreak 4\_1\_and\_4\_2\_of\_noDense\allowbreak Disconnection}; \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/PartialResults.lean\#L220}{theorem\_3\_1\_all\_N} & EHS Thm.~3.1 \\
 Model / terminal events & Paper-only bridge & \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/State.lean\#L46}{State}, \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/Dynamics.lean\#L73}{stepPMF}, \codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/Dynamics.lean\#L397}{probA}/\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/Dynamics.lean\#L403}{probB}/\codelink{https://github.com/dsillman2000/OffendedVoterModelConjectures/blob/ehs-comment-2026-12/OffendedVoterModel/Proof/Dynamics.lean\#L409}{probC} & EHS Def.~2.1, \S5 \\
-Relabelling & Paper-only remark & --- & Symmetry \\
+Relabeling & Paper-only remark & --- & Symmetry \\
 \hline
 \end{tabular}
 \caption{Status map.  Paper-only rows are checked by reading, not Lean.}
