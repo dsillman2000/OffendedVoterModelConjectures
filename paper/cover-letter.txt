@@ -27,7 +27,7 @@ errors -- are my own responsibility. If the Lean formalization or the
 AI-assisted workflow happens to be of interest, I am happy to share
 notes on how it was put together.
 
-Thank you for your time and for a very enjoyable paper.
+Thank you for your time and for a very thought-provoking paper.
 
 With best regards,
 David Sillman
